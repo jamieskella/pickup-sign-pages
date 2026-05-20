@@ -41,4 +41,4 @@ Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 # Language directories
-# /es/ /fr/ /pt/ /zh/ /ja/ /hi/ /ar/ /ko/ /de/ /it/ /ru/
+# /ar/ /de/ /es/ /fr/ /hi/ /hr/ /it/ /ja/ /ko/ /no/ /pt/ /ru/ /zh/

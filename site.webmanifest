@@ -1,0 +1,40 @@
+{
+  "name": "PickUp Sign",
+  "short_name": "PickUp Sign",
+  "description": "The simplest airport pickup sign app. Type a name, show it big.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["travel", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "itunes",
+      "url": "https://apps.apple.com/app/pickup-sign/id6762237559",
+      "id": "6762237559"
+    },
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=com.pickupsign.app",
+      "id": "com.pickupsign.app"
+    }
+  ],
+  "prefer_related_applications": true
+}

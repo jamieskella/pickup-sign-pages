@@ -26,8 +26,6 @@
   <link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/">
   <link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/">
   <link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/">
-  <link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/">
-  <link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/">
   <!-- Agent discovery -->
   <link rel="describedby" href="/llms.txt" type="text/plain">
   <link rel="sitemap" href="/sitemap.xml" type="application/xml">
@@ -70,6 +68,7 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <!-- Fonts -->
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
@@ -96,12 +95,36 @@
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Skella & Co Pty Ltd",
-    "url": "https://pick-up-sign.com",
+    "alternateName": "Skella & Co",
+    "legalName": "Skella & Co Pty Ltd",
+    "identifier": "ACN 624 414 179",
+    "url": "https://skella.com.au/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://pick-up-sign.com/app-icon.png",
+      "width": 512,
+      "height": 512
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "Jamie Skella"
+    },
     "address": {
       "@type": "PostalAddress",
+      "addressLocality": "Adelaide",
       "addressRegion": "South Australia",
       "addressCountry": "AU"
-    }
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "hello@skella.com.au",
+      "availableLanguage": ["English"]
+    },
+    "sameAs": [
+      "https://apps.apple.com/app/pickup-sign/id6762237559",
+      "https://play.google.com/store/apps/details?id=com.pickupsign.app"
+    ]
   }
   </script>
 
@@ -118,21 +141,55 @@
     "operatingSystem": ["iOS 16.0 or later", "Android 8.0 or later"],
     "availableOnDevice": ["iPhone", "iPad", "Android phone", "Android tablet"],
     "inLanguage": ["en", "es", "fr", "pt", "zh", "ja", "hi", "ar", "ko", "de", "it", "ru", "no", "hr"],
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD",
-      "category": "free"
-    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "PickUp Sign (free)",
+        "price": "0",
+        "priceCurrency": "USD",
+        "category": "free",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Colour Themes (in-app subscription)",
+        "description": "Optional annual subscription that unlocks 22 premium background colours. Black and white remain free.",
+        "price": "0.99",
+        "priceCurrency": "USD",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "0.99",
+          "priceCurrency": "USD",
+          "billingDuration": "P1Y",
+          "unitCode": "ANN",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1,
+            "unitCode": "ANN"
+          }
+        },
+        "availability": "https://schema.org/InStock"
+      }
+    ],
     "author": {
+      "@type": "Organization",
+      "name": "Skella & Co Pty Ltd"
+    },
+    "publisher": {
       "@type": "Organization",
       "name": "Skella & Co Pty Ltd"
     },
     "url": "https://pick-up-sign.com",
     "downloadUrl": ["https://apps.apple.com/app/pickup-sign/id6762237559", "https://play.google.com/store/apps/details?id=com.pickupsign.app"],
     "installUrl": "https://apps.apple.com/app/pickup-sign/id6762237559",
-    "softwareVersion": "1.0",
+    "softwareVersion": "1.0.5",
     "datePublished": "2026-04-16",
+    "fileSize": "18.5MB",
+    "isAccessibleForFree": true,
+    "audience": {
+      "@type": "Audience",
+      "audienceType": "Chauffeurs, private drivers, hotel staff, tour guides, event greeters"
+    },
     "featureList": [
       "Full-screen name display with maximum text size",
       "Automatic screen wake lock, screen never dims or locks",
@@ -143,7 +200,7 @@
       "22 premium background colours",
       "Automatic WCAG text contrast",
       "Portrait and landscape orientation",
-      "12 language support",
+      "14 language support",
       "Name persists across app launches"
     ],
     "keywords": "pickup sign, airport sign, name board, chauffeur sign, meet and greet, driver sign, digital name display, limo sign, taxi sign, reception sign"
@@ -155,6 +212,10 @@
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [".hero__sub", ".faq__answer", ".faq__question"]
+    },
     "mainEntity": [
       {
         "@type": "Question",
@@ -255,6 +316,79 @@
     ]
   }
   </script>
+
+  <!-- Schema.org: HowTo (Open / Type / Show) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to use PickUp Sign",
+    "description": "Three steps to turn your phone into a full-screen pickup name board.",
+    "totalTime": "PT15S",
+    "tool": {
+      "@type": "HowToTool",
+      "name": "iPhone, iPad, or Android phone or tablet with PickUp Sign installed"
+    },
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Open",
+        "text": "Launch PickUp Sign. No login, no setup, no permissions.",
+        "url": "https://pick-up-sign.com/#how-it-works"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Type",
+        "text": "Enter the name. Smart word-wrap handles any length.",
+        "url": "https://pick-up-sign.com/#how-it-works"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Show",
+        "text": "Full-screen display. Brightness maxed. Screen stays awake.",
+        "url": "https://pick-up-sign.com/#how-it-works"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Schema.org: Product (Colour Themes subscription) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Colour Themes for PickUp Sign",
+    "description": "Optional in-app subscription that adds 22 premium background colours to PickUp Sign. Black and white backgrounds remain free.",
+    "brand": {
+      "@type": "Brand",
+      "name": "PickUp Sign"
+    },
+    "category": "Mobile app subscription",
+    "isRelatedTo": {
+      "@type": "MobileApplication",
+      "name": "PickUp Sign",
+      "url": "https://pick-up-sign.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0.99",
+      "priceCurrency": "USD",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "0.99",
+        "priceCurrency": "USD",
+        "billingDuration": "P1Y",
+        "unitCode": "ANN"
+      },
+      "availability": "https://schema.org/InStock",
+      "url": "https://apps.apple.com/app/pickup-sign/id6762237559"
+    }
+  }
+  </script>
+  <link rel="alternate" type="application/atom+xml" title="PickUp Sign blog feed" href="/feed.xml">
 </head>
 <body>
 
@@ -323,7 +457,7 @@
             <span class="hero__heading--accent">Their name.<br>Your screen.</span>
           </h1>
           <p class="hero__sub">The simplest airport pickup sign. Type a name, show it big. Screen stays awake, brightness at max. No ads. Works offline.</p>
-          <div class="hero__actions" id="main">
+          <div class="hero__actions">
             <a href="https://apps.apple.com/app/pickup-sign/id6762237559" target="_blank" rel="noopener noreferrer" class="app-badge app-badge--ios" aria-label="Download on the App Store">
               <img src="./app-store-badge.svg" alt="Download on the App Store" height="50">
             </a>
