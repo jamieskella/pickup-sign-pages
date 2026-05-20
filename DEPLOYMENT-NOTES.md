@@ -1,44 +1,49 @@
 # Deployment notes for pick-up-sign.com
 
-## Outstanding: AASA Content-Type (your action — Cloudflare DNS)
+## AASA — not applicable for this site
 
-`/.well-known/apple-app-site-association` is currently served by GitHub Pages
-with `Content-Type: application/octet-stream`. iOS 13+ silently rejects this
-and Universal Links break — the file might as well not exist.
+The skill flags GitHub Pages serving `/.well-known/apple-app-site-association`
+as `application/octet-stream` (which iOS 13+ silently rejects). On Vercel-hosted
+Skella projects, this is fixed with a `_headers` file or `vercel.json` header
+override.
 
-GitHub Pages itself cannot override response headers. The fix lives at
-Cloudflare (your DNS layer for pick-up-sign.com).
+This site is GitHub Pages without a proxy in front, and the AASA file is shipped
+mostly for completeness — Universal Links aren't a live priority for PickUp Sign.
+If/when the site moves to Vercel, the fix is one entry in `vercel.json`:
 
-### One-time setup in the Cloudflare dashboard
-
-1. **Cloudflare dashboard** → pick-up-sign.com → **Rules** → **Transform Rules**
-   → **Modify Response Header** → **Create rule**.
-2. **Rule name:** `AASA Content-Type`
-3. **When incoming requests match:**
-   - Field: `URI Path`
-   - Operator: `equals`
-   - Value: `/.well-known/apple-app-site-association`
-4. **Then... modify response header:**
-   - Operation: `Set static`
-   - Header name: `Content-Type`
-   - Value: `application/json`
-5. **Save and deploy.**
-
-### Verify after deploying the rule
-
-```bash
-curl -sI https://pick-up-sign.com/.well-known/apple-app-site-association \
-  | grep -i content-type
-# Expected: content-type: application/json
+```json
+{
+  "headers": [
+    {
+      "source": "/.well-known/apple-app-site-association",
+      "headers": [{ "key": "Content-Type", "value": "application/json" }]
+    }
+  ]
+}
 ```
 
-Once that returns `application/json`, Universal Links work. Until then, app
-deep links from Safari, Messages, and Mail will fall back to opening the
-website instead of the app.
+Until then, deep links from Safari/Messages/Mail fall back to opening the
+website, which is acceptable.
 
-## Outstanding: nothing else
+## Post-deploy validation
 
-Everything else in this PR is live the moment GitHub Pages publishes the
-merge commit. Run the post-deploy validation script (`PR description → 4.
-Post-deploy validation`) on `main` after merge and the discovery surface is
-complete.
+After merging this PR, GitHub Pages will rebuild in ~1-2 minutes. Then run:
+
+```bash
+for url in \
+  "https://pick-up-sign.com/.well-known/gpc.json" \
+  "https://pick-up-sign.com/.well-known/tdmrep.json" \
+  "https://pick-up-sign.com/.well-known/dnt-policy.txt" \
+  "https://pick-up-sign.com/.well-known/ai-plugin.json" \
+  "https://pick-up-sign.com/.well-known/agent-skills" \
+  "https://pick-up-sign.com/.well-known/api-catalog" \
+  "https://pick-up-sign.com/openapi.json" \
+  "https://pick-up-sign.com/discovery-manifest.json" \
+  "https://pick-up-sign.com/sitemap.xml" ; do
+  read code ct < <(curl -s -o /dev/null -w "%{http_code} %{content_type}" -L "$url")
+  printf "%-65s  %s  %s\n" "$url" "$code" "$ct"
+done
+```
+
+Every URL should report `200` and a non-`text/html` Content-Type matching
+`/discovery-manifest.json`.
