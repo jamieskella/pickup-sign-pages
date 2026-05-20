@@ -1,0 +1,28 @@
+{
+  "product": "PickUp Sign",
+  "site": "https://pick-up-sign.com",
+  "generated_at": "2026-05-20",
+  "artefacts": [
+    { "path": "/robots.txt",                              "content_type": "text/plain",                "category": "robots" },
+    { "path": "/sitemap.xml",                             "content_type": "application/xml",           "category": "sitemap" },
+    { "path": "/feed.xml",                                "content_type": "application/atom+xml",      "category": "feed" },
+    { "path": "/llms.txt",                                "content_type": "text/plain",                "category": "llms" },
+    { "path": "/llms-full.txt",                           "content_type": "text/plain",                "category": "llms" },
+    { "path": "/humans.txt",                              "content_type": "text/plain",                "category": "identity" },
+    { "path": "/openapi.json",                            "content_type": "application/json",          "category": "api" },
+    { "path": "/site.webmanifest",                        "content_type": "application/manifest+json", "category": "manifest" },
+    { "path": "/og-default.png",                          "content_type": "image/png",                 "category": "image" },
+    { "path": "/favicon.ico",                             "content_type": "image/x-icon",              "category": "image" },
+    { "path": "/favicon.svg",                             "content_type": "image/svg+xml",             "category": "image" },
+    { "path": "/apple-touch-icon.png",                    "content_type": "image/png",                 "category": "image" },
+    { "path": "/.well-known/security.txt",                "content_type": "text/plain",                "category": "well-known" },
+    { "path": "/.well-known/apple-app-site-association",  "content_type": "application/json",          "category": "well-known", "note": "MUST be application/json, not octet-stream. Cloudflare Transform Rule required on GitHub Pages." },
+    { "path": "/.well-known/agent-skills",                "content_type": "application/json",          "category": "well-known" },
+    { "path": "/.well-known/api-catalog",                 "content_type": "application/linkset+json",  "category": "well-known" },
+    { "path": "/.well-known/ai-plugin.json",              "content_type": "application/json",          "category": "well-known" },
+    { "path": "/.well-known/tdmrep.json",                 "content_type": "application/json",          "category": "well-known" },
+    { "path": "/.well-known/gpc.json",                    "content_type": "application/json",          "category": "well-known" },
+    { "path": "/.well-known/dnt-policy.txt",              "content_type": "text/plain",                "category": "well-known" },
+    { "path": "/d02ded79384fb0d8e860b1338d00563d.txt",    "content_type": "text/plain",                "category": "indexnow" }
+  ]
+}

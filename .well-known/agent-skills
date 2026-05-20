@@ -4,7 +4,7 @@
     {
       "id": "pickup-sign-info",
       "name": "PickUp Sign App Information",
-      "description": "Get information about the PickUp Sign airport pickup name display app, including features, pricing, supported languages, and download links.",
+      "description": "Get information about the PickUp Sign airport pickup name display app, including features, pricing, supported languages, and App Store and Play Store links.",
       "inputSchema": {
         "type": "object",
         "properties": {
