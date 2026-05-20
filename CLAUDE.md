@@ -4,7 +4,7 @@
 
 Static HTML/CSS/JS site at **https://pick-up-sign.com**. GitHub Pages hosting, HTTPS auto-provisioned.
 
-**Company:** Skella & Co Pty Ltd, ACN 624 414 179 | **Owner:** jamie@skella.com.au | **DNS:** VentraIP account `674970594`
+**Company:** Skella & Co Pty Ltd, ACN 624 414 179. Owner contact, DNS account, and other operational details intentionally omitted from this file — see private project notes.
 
 ---
 
