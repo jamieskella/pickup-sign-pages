@@ -1,0 +1,9 @@
+# Security contact for PickUp Sign (pick-up-sign.com).
+# Report vulnerabilities to the contact below. Plain English is fine.
+
+Contact: mailto:hello@skella.com.au
+Contact: https://skella.com.au/
+Expires: 2027-05-20T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://pick-up-sign.com/.well-known/security.txt
+Policy: https://pick-up-sign.com/privacy/
