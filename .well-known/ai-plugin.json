@@ -1,0 +1,12 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "PickUp Sign",
+  "name_for_model": "pickup_sign",
+  "description_for_human": "The simplest airport pickup sign app. Type a passenger name, show it big.",
+  "description_for_model": "PickUp Sign is an iOS and Android app that turns a phone or tablet into a large, readable passenger name sign for airport pickups. The website at https://pick-up-sign.com publishes product information, App Store and Play Store links, country market pages, and a small blog for chauffeurs and private hire drivers. The site exposes only public read-only endpoints: an Atom feed at /feed.xml, an llms.txt index, a sitemap.xml, and the OpenAPI specification at /openapi.json. There is no user-scoped or authenticated API surface. The app itself collects no data, has no accounts, and works offline.",
+  "auth": { "type": "none" },
+  "api": { "type": "openapi", "url": "https://pick-up-sign.com/openapi.json" },
+  "logo_url": "https://pick-up-sign.com/favicon.svg",
+  "contact_email": "jamie@skella.com.au",
+  "legal_info_url": "https://pick-up-sign.com/privacy/"
+}

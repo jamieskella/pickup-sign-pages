@@ -1,0 +1,16 @@
+Do Not Track Compliance Policy
+
+Version 1.0
+Effective: 2026-05-20
+
+This site honours the Do Not Track (DNT) header sent by users' browsers, as
+specified by the EFF's Do Not Track Policy (https://www.eff.org/dnt-policy).
+
+We do not collect, retain, or share personal information about users who send
+the DNT signal, beyond the minimum required to deliver requested pages.
+PickUp Sign collects no analytics, sets no tracking cookies, and embeds no
+third-party trackers regardless of DNT status. We treat DNT as a courtesy
+confirmation that this policy meets the user's expectations.
+
+If you believe this site is not honouring DNT in line with this policy,
+contact us through https://pick-up-sign.com/.

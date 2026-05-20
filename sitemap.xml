@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/0.9">
   <url>
     <loc>https://pick-up-sign.com/</loc>
     <lastmod>2026-05-14</lastmod>
@@ -463,6 +464,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/en-chauffeur-professionalism.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/it/blog/chauffeur-professionalism/</loc>
@@ -476,6 +480,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/it-chauffeur-professionalism.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/es/blog/chauffeur-professionalism/</loc>
@@ -489,6 +496,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/es-chauffeur-professionalism.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/fr/blog/chauffeur-professionalism/</loc>
@@ -502,6 +512,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/fr-chauffeur-professionalism.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/de/blog/chauffeur-professionalism/</loc>
@@ -515,6 +528,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/de-chauffeur-professionalism.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/ru/blog/chauffeur-professionalism/</loc>
@@ -528,6 +544,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/ru-chauffeur-professionalism.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/blog/pickup-sign-etiquette/</loc>
@@ -541,6 +560,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/en-pickup-sign-etiquette.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/it/blog/pickup-sign-etiquette/</loc>
@@ -554,6 +576,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/it-pickup-sign-etiquette.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/es/blog/pickup-sign-etiquette/</loc>
@@ -567,6 +592,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/es-pickup-sign-etiquette.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/fr/blog/pickup-sign-etiquette/</loc>
@@ -580,6 +608,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/fr-pickup-sign-etiquette.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/de/blog/pickup-sign-etiquette/</loc>
@@ -593,6 +624,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/de-pickup-sign-etiquette.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/</loc>
@@ -606,6 +640,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/ru-pickup-sign-etiquette.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/</loc>
@@ -619,6 +656,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/en-best-apps-for-airport-chauffeurs-2026.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/it/blog/best-apps-for-airport-chauffeurs-2026/</loc>
@@ -632,6 +672,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/it-best-apps-for-airport-chauffeurs-2026.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/es/blog/best-apps-for-airport-chauffeurs-2026/</loc>
@@ -645,6 +688,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/es-best-apps-for-airport-chauffeurs-2026.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/fr/blog/best-apps-for-airport-chauffeurs-2026/</loc>
@@ -658,6 +704,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/fr-best-apps-for-airport-chauffeurs-2026.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/</loc>
@@ -671,6 +720,9 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/de-best-apps-for-airport-chauffeurs-2026.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/</loc>
@@ -684,5 +736,8 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
+      <image:image>
+      <image:loc>https://pick-up-sign.com/og/blog/ru-best-apps-for-airport-chauffeurs-2026.png</image:loc>
+    </image:image>
   </url>
 </urlset>
