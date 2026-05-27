@@ -8,7 +8,7 @@ This `llms.txt` is the short index. For the full reference (features, pricing, F
 
 - [Home](https://pick-up-sign.com/): What PickUp Sign does, how it works, FAQ.
 - [Privacy Policy](https://pick-up-sign.com/privacy/): No data collection, no tracking, no analytics.
-- [Sitemap](https://pick-up-sign.com/sitemap.xml): Machine-readable site index with hreflang for all 14 locales.
+- [Sitemap](https://pick-up-sign.com/sitemap.xml): Machine-readable site index with hreflang for all 21 locales.
 - [Atom feed](https://pick-up-sign.com/feed.xml): Blog content feed.
 
 ## Downloads
@@ -18,7 +18,7 @@ This `llms.txt` is the short index. For the full reference (features, pricing, F
 
 ## Localised homepages
 
-PickUp Sign publishes the site in 14 languages. Each locale is self-canonical with hreflang.
+PickUp Sign publishes the site in 21 languages. Each locale is self-canonical with hreflang.
 
 - [English](https://pick-up-sign.com/)
 - [Spanish](https://pick-up-sign.com/es/)
@@ -34,6 +34,13 @@ PickUp Sign publishes the site in 14 languages. Each locale is self-canonical wi
 - [Russian](https://pick-up-sign.com/ru/)
 - [Norwegian](https://pick-up-sign.com/no/)
 - [Croatian](https://pick-up-sign.com/hr/)
+- [Turkish](https://pick-up-sign.com/tr/)
+- [Dutch](https://pick-up-sign.com/nl/)
+- [Polish](https://pick-up-sign.com/pl/)
+- [Greek](https://pick-up-sign.com/el/)
+- [Czech](https://pick-up-sign.com/cs/)
+- [Danish](https://pick-up-sign.com/da/)
+- [Swedish](https://pick-up-sign.com/sv/)
 
 ## Country market pages
 
@@ -68,6 +75,16 @@ Verified pickup zone guides per major airport for chauffeur work.
 - [Melbourne Tullamarine (MEL)](https://pick-up-sign.com/airport-pickup-sign/melbourne-tullamarine/)
 - [Auckland (AKL)](https://pick-up-sign.com/airport-pickup-sign/auckland/)
 - [Dublin (DUB)](https://pick-up-sign.com/airport-pickup-sign/dublin/)
+- [Istanbul (IST)](https://pick-up-sign.com/airport-pickup-sign/istanbul/)
+- [Istanbul Sabiha Gokcen (SAW)](https://pick-up-sign.com/airport-pickup-sign/istanbul-sabiha-gokcen/)
+- [Amsterdam Schiphol (AMS)](https://pick-up-sign.com/airport-pickup-sign/amsterdam-schiphol/)
+- [Paris Charles de Gaulle (CDG)](https://pick-up-sign.com/airport-pickup-sign/paris-charles-de-gaulle/)
+- [Frankfurt (FRA)](https://pick-up-sign.com/airport-pickup-sign/frankfurt/)
+- [Munich (MUC)](https://pick-up-sign.com/airport-pickup-sign/munich/)
+- [Warsaw Chopin (WAW)](https://pick-up-sign.com/airport-pickup-sign/warsaw-chopin/)
+- [Athens (ATH)](https://pick-up-sign.com/airport-pickup-sign/athens/)
+- [Prague Vaclav Havel (PRG)](https://pick-up-sign.com/airport-pickup-sign/prague-vaclav-havel/)
+- [Copenhagen Kastrup (CPH)](https://pick-up-sign.com/airport-pickup-sign/copenhagen-kastrup/)
 
 ## Blog
 
