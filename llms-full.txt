@@ -16,18 +16,18 @@ PickUp Sign is a free app for iPhone, iPad, and Android that displays a passenge
 - No ads, ever.
 - No tracking, no analytics, no data collection.
 - Free colours: black and white background, with automatic WCAG-compliant text contrast.
-- Optional subscription: US$0.99/year for 22 premium background colours ("Colour Themes"). Auto-renewing, with 7-day grace period and 30-day account hold.
+- Optional subscription unlocks 22 premium background colours ("Colour Themes"). Auto-renewing annual subscription, with 7-day grace period and 30-day account hold.
 - Available in 21 languages: English, Spanish, French, Portuguese, Chinese, Japanese, Hindi, Arabic, Korean, German, Italian, Russian, Norwegian, Croatian, Turkish, Dutch, Polish, Greek, Czech, Danish, Swedish.
 - Made in Adelaide, South Australia, by Skella & Co Pty Ltd (ACN 624 414 179). A Skella & Co Project.
 
 ## Pricing
 
-| Plan | Price | What you get |
-|---|---|---|
-| Free | US$0 forever | Full app, all core features, black and white backgrounds, no ads, no time limit. |
-| Colour Themes (optional) | US$0.99 / year | Adds 22 premium background colours (auto-renewing annual subscription). |
+| Plan | What you get |
+|---|---|
+| Free | Full app, all core features, black and white backgrounds, no ads. |
+| Colour Themes (optional subscription) | Adds 22 premium background colours (auto-renewing annual subscription). |
 
-There is no free trial gating, no usage cap on the free tier, no "premium" features hidden behind a paywall beyond the colour palette. The app is genuinely free for the job it does. Cancel the subscription and you keep the free black/white sign forever.
+The core app is free to download and use. The optional Colour Themes subscription adds premium background colours and is the only paid feature. Cancel the subscription and you keep the free black/white sign.
 
 ## Use Cases
 
@@ -44,7 +44,7 @@ There is no free trial gating, no usage cap on the free tier, no "premium" featu
 
 | Approach | Pros | Cons |
 |---|---|---|
-| **PickUp Sign** | Free, full-screen, screen stays awake, max brightness, 12 languages, no ads, no internet. | None known for the core use case. |
+| **PickUp Sign** | Free to use, full-screen, screen stays awake, max brightness, 21 languages, no ads, no internet. | None known for the core use case. |
 | Handwritten cardboard/paper | Zero setup, no tech. | Reads as unprofessional. Cannot update if the booking changes. Bad for low light. Wastes paper. |
 | Printed A4 sheet from PC | Looks polished. | Requires printer and time. Cannot update on the fly. Inconvenient at the airport. |
 | Generic note-taking apps | Already on your phone. | Screen dims and locks mid-pickup. Text rarely fills the screen. UI clutter visible alongside the name. |
@@ -54,7 +54,7 @@ There is no free trial gating, no usage cap on the free tier, no "premium" featu
 ## Frequently Asked Questions
 
 **Is PickUp Sign really free?**
-Yes. The core app is free forever. No trials, no caps, no time limits. The only paid feature is the optional Colour Themes subscription at US$0.99/year, which adds 22 background colours. Black and white backgrounds remain free.
+Yes. The core app is free to download and use, with no ads. The only paid feature is the optional Colour Themes subscription, which adds 22 background colours. Black and white backgrounds remain free.
 
 **Which devices does it work on?**
 iPhone, iPad, and Android phones and tablets. Latest stable iOS build is v1.0.5.
