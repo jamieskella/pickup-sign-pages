@@ -70,6 +70,15 @@ All pages include `hreflang` tags; `x-default` → English. Each locale is self-
 - **Testimonials are intentionally rough** — missing apostrophes, lowercase, no punctuation. Do not correct them.
 - **Footer:** `footer__company` ("A Skella & Co Project") links to `https://skella.com.au/` in a new tab, colour inherited (not blue). `footer__copy` copyright line is NOT linked. These survive i18n regeneration — do not strip them.
 
+### Phone first screen
+
+Home pages move to this layout language by language with `python3 _tools/first-screen.py <languages>`. All 21 sets of words are in that script. Like the label script, its master copy is in the project's shared files, `website-tools/first-screen.py`. English, Spanish and French go first. The rest stay on the old layout for about four weeks as a comparison, then run it with `all`.
+
+- Order on phones: headline (what it is), tagline, the sign, store badge, rating, details.
+- iPhone, iPad and Android visitors see their own store's badge, with the other store as a small link. Computers see both.
+- When no store badge is on screen, a bar with the badge appears at the bottom.
+- Ratings are the real store ratings, set by hand in the script. Check them before each roll-out. They are never put in JSON-LD.
+
 ### Phone mockup name formats
 
 | Context | Name |
