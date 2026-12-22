@@ -49,10 +49,11 @@ Every clickable store link carries a label for the page and position it sits in,
 
 The 22 airport guides, `/airport-pickup-sign/`, `/airport-sign-on-phone/` and `/blog/funny-airport-signs/` are generated. **Don't edit their HTML.** The scripts are in the project's shared files, `website-tools/airport-guides/`. Copy that folder to `_tools/airport-guides/`, then from the repo root:
 
-1. `python3 _tools/airport-guides/build.py` builds the guides from `guides_data.py`. `pages.py` builds the other two. Add `--pictures` to redraw the pictures.
+1. `python3 _tools/airport-guides/build.py` builds the guides. The writing is in `guide_text.py`, the checked facts and sources are in `guides_data.py`, and the build stops if the writing uses a number the facts don't have. `pages.py` builds the other two. `blog_posts.py` holds the three chauffeur posts in all six languages. Add `--pictures` to redraw the pictures.
 2. `python3 _tools/label-store-links.py`
 3. `python3 _tools/build-sitemap.py` (also in `website-tools/`). It sets `lastmod` only for pages whose content changed.
 
+- **It must not read as AI-written.** Jamie said the first December 2026 version did. Each guide has its own shape, so don't make them match or add a section to all 22. Write like one person talking to another. Dry jokes are welcome, made-up experiences aren't. Avoid lists of three, closing one-liners, tidy paired sentences and FAQs that repeat the page. Write each language fresh.
 - Every airport fact needs a source linked on the page. Airport pages first, car companies only when named as the source in the text. Move `CHECKED` forward only after re-reading the sources. Recheck about every three months: in December 2026 half the old guides were wrong.
 - Styles for these pages are in `guides.css`, copy buttons in `guides.js`.
 - `after-publish.yml` runs after each push to `main`. It waits for the site to publish, checks every page and picture, then sends changed pages to IndexNow. A red run means something live is broken.
