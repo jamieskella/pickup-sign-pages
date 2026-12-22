@@ -38,7 +38,8 @@ Every page, language and machine file (`llms-full.txt`, JSON-LD) must agree with
 Every clickable store link carries a label for the page and position it sits in, such as `home-hero` or `airport-lhr-end`. After adding or regenerating a page, run `python3 _tools/label-store-links.py`. It is safe to re-run, and `--check` reports pages that still need labels.
 
 - Google Play reports the labels as UTM campaigns (Play Console, Acquisition reports).
-- App Store Connect reports them as campaigns only once `APPLE_PROVIDER_TOKEN` in that script is filled in. It shows a campaign after five first-time downloads.
+- App Store Connect reports them as campaigns (Analytics, Acquisition, Campaigns), using Apple's number for this account, `pt=128761784`. It shows a campaign after five first-time downloads.
+- The script isn't in this repo, because `_tools/` is ignored. The master copy is in the project's shared files, `website-tools/label-store-links.py`. Copy it into `_tools/` to run it.
 - Store URLs in JSON-LD, `sameAs`, `rel="me"` and `llms.txt` stay unlabelled.
 
 ---
