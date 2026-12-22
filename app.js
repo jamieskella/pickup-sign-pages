@@ -99,8 +99,9 @@
       var dismissed = sessionStorage.getItem('lang_dismissed');
       if (!dismissed) {
         var names = {en:'English',es:'Español',fr:'Français',pt:'Português',zh:'中文',ja:'日本語',hi:'हिन्दी',ar:'العربية',ko:'한국어',de:'Deutsch',it:'Italiano',ru:'Русский'};
-        var url = browserLang === 'en' ? '/' : '/' + browserLang + '/';
-        if (currentLang !== 'en') url = '../' + (browserLang === 'en' ? '' : browserLang + '/');
+        // Go to this page in the visitor's language if it exists, otherwise to that language's home page.
+        var samePage = document.querySelector('.lang-switch__dropdown a[hreflang="' + browserLang + '"]');
+        var url = samePage ? samePage.getAttribute('href') : (browserLang === 'en' ? '/' : '/' + browserLang + '/');
         var bar = document.createElement('div');
         bar.className = 'lang-suggest';
         bar.innerHTML = '<a href="' + url + '">' + names[browserLang] + '</a><button aria-label="Dismiss">&times;</button>';

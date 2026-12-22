@@ -747,6 +747,13 @@
   <url>
     <loc>https://pick-up-sign.com/blog/funny-airport-signs/</loc>
     <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/funny-airport-signs/"/>
     <image:image><image:loc>https://pick-up-sign.com/images/funny-airport-signs/dads-taxi-no-refunds.jpg</image:loc></image:image>
     <image:image><image:loc>https://pick-up-sign.com/images/funny-airport-signs/your-bag-went-to-perth.jpg</image:loc></image:image>
     <image:image><image:loc>https://pick-up-sign.com/images/funny-airport-signs/the-dog-missed-you-more.jpg</image:loc></image:image>
@@ -792,6 +799,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
   </url>
   <url>
+    <loc>https://pick-up-sign.com/de/blog/funny-airport-signs/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/funny-airport-signs/"/>
+    <image:image><image:loc>https://pick-up-sign.com/images/de/funny-airport-signs/hier-gibt-es-richtiges-brot.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/de/funny-airport-signs/puenktlicher-als-die-bahn.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/de/funny-airport-signs/du-warst-mit-putzen-dran.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/de/funny-airport-signs/dein-pfand-steht-noch-da.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/de/funny-airport-signs/umarmt-wird-im-auto.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/de/funny-airport-signs/oma-hat-gekocht-fuer-zwoelf.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/de/funny-airport-signs/willkommen-im-funkloch.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://pick-up-sign.com/de/blog/pickup-sign-etiquette/</loc>
     <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
@@ -823,6 +848,25 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/es/blog/funny-airport-signs/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/funny-airport-signs/"/>
+    <image:image><image:loc>https://pick-up-sign.com/images/es/funny-airport-signs/ya-he-avisado-a-tu-madre.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/es/funny-airport-signs/hay-tortilla-en-casa.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/es/funny-airport-signs/y-mi-iman-de-nevera.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/es/funny-airport-signs/he-regado-las-plantas-una-vez.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/es/funny-airport-signs/el-parking-va-por-minutos.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/es/funny-airport-signs/devuelveme-la-sudadera.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/es/funny-airport-signs/manana-trabajas.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/es/funny-airport-signs/llevo-aqui-desde-ayer.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/es/blog/pickup-sign-etiquette/</loc>
@@ -858,6 +902,25 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
   </url>
   <url>
+    <loc>https://pick-up-sign.com/fr/blog/funny-airport-signs/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/funny-airport-signs/"/>
+    <image:image><image:loc>https://pick-up-sign.com/images/fr/funny-airport-signs/escale-chez-mamie.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/fr/funny-airport-signs/jai-fini-la-serie-sans-toi.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/fr/funny-airport-signs/le-chat-ta-remplace.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/fr/funny-airport-signs/tas-rapporte-quoi.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/fr/funny-airport-signs/pas-de-greve-aujourdhui.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/fr/funny-airport-signs/le-parking-coute-un-bras.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/fr/funny-airport-signs/bronzage-suspect.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/fr/funny-airport-signs/ta-mere-a-fait-un-gratin.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://pick-up-sign.com/fr/blog/pickup-sign-etiquette/</loc>
     <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
@@ -891,6 +954,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
   </url>
   <url>
+    <loc>https://pick-up-sign.com/it/blog/funny-airport-signs/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/funny-airport-signs/"/>
+    <image:image><image:loc>https://pick-up-sign.com/images/it/funny-airport-signs/la-nonna-ha-buttato-la-pasta.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/it/funny-airport-signs/comera-il-caffe-li.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/it/funny-airport-signs/sono-in-doppia-fila.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/it/funny-airport-signs/ananas-sulla-pizza-confessa.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/it/funny-airport-signs/sei-giorni-sei-valigie.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/it/funny-airport-signs/il-cane-ha-scelto-me.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/it/funny-airport-signs/hai-mangiato.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://pick-up-sign.com/it/blog/pickup-sign-etiquette/</loc>
     <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
@@ -900,6 +981,14 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/ja/blog/airport-welcome-board/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/ja/airport-welcome-board/tanaka-sama.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/ja/airport-welcome-board/ms-taylor-ja.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/ja/airport-welcome-board/okaeri-misoshiru.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/ja/airport-welcome-board/omiyage-uketori.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/</loc>
@@ -922,6 +1011,25 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/ru/blog/funny-airport-signs/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/funny-airport-signs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/funny-airport-signs/"/>
+    <image:image><image:loc>https://pick-up-sign.com/images/ru/funny-airport-signs/borshch-stynet.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/ru/funny-airport-signs/magnitik-privyoz.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/ru/funny-airport-signs/kot-protiv-no-zahodi.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/ru/funny-airport-signs/dacha-sama-sebya-ne-vskopaet.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/ru/funny-airport-signs/odna-sumka-govorila-ona.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/ru/funny-airport-signs/parkovka-platnaya-begom.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/ru/funny-airport-signs/taksi-svoim-dorozhe.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/ru/funny-airport-signs/shapku-nadel.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/</loc>
