@@ -66,6 +66,21 @@
     }, { passive: true });
   }
 
+  /* ---- Store button that stays in reach on phones ---- */
+  const storeBar = document.getElementById('storeBar');
+  if (storeBar && 'IntersectionObserver' in window) {
+    // Show the bar only while none of the page's own store badges are on screen.
+    const onScreen = new Set();
+    const badgeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) onScreen.add(entry.target);
+        else onScreen.delete(entry.target);
+      });
+      storeBar.hidden = onScreen.size > 0;
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.hero__actions').forEach(el => badgeObserver.observe(el));
+  }
+
   /* ---- Language switcher ---- */
   const langBtn = document.querySelector('.lang-switch__btn');
   const langDropdown = document.querySelector('.lang-switch__dropdown');

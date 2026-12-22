@@ -1246,6 +1246,166 @@
 }
 
 /* ============================================================
+   FIRST SCREEN AND IN-REACH STORE BUTTON
+   Added per language by _tools/first-screen.py. The os-ios and
+   os-android classes are set in <head> before the page draws.
+   ============================================================ */
+.hero__tagline {
+  margin-top: var(--space-4);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text);
+}
+.hero--first-screen .hero__heading {
+  font-size: clamp(2.1rem, 1rem + 3.4vw, 4.25rem);
+}
+.hero__other,
+.hero__other-link {
+  display: none;
+}
+.hero__rating {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  margin-top: var(--space-3);
+}
+.hero__other-link,
+.hero__rating-link {
+  padding: var(--space-2) 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-underline-offset: 3px;
+}
+.hero__rating-link {
+  text-decoration: none;
+}
+.hero__rating-link span {
+  color: var(--color-accent);
+}
+.os-ios .hero--first-screen .hero__other,
+.os-android .hero--first-screen .hero__other {
+  display: block;
+}
+.os-ios .hero__other-link--android,
+.os-android .hero__other-link--ios {
+  display: inline-block;
+}
+.os-ios .hero--first-screen .app-badge--android,
+.os-android .hero--first-screen .app-badge--ios,
+.os-ios .store-bar .app-badge--android,
+.os-android .store-bar .app-badge--ios,
+.os-ios .hero__rating-link--android,
+.os-android .hero__rating-link--ios {
+  display: none;
+}
+
+.store-bar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* Headline, sign, store button, then the details. */
+  .hero--first-screen {
+    padding: var(--space-6) 0 var(--space-12);
+  }
+  .hero--first-screen .hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    text-align: center;
+  }
+  .hero--first-screen .hero__content {
+    display: contents;
+  }
+  .hero--first-screen .hero__heading {
+    font-size: clamp(1.75rem, 8.6vw, 2.4rem);
+  }
+  .hero--first-screen .hero__tagline {
+    margin-top: var(--space-2);
+  }
+  .hero--first-screen .hero__mockups {
+    order: 1;
+    margin-top: var(--space-5);
+  }
+  .hero--first-screen .phone-mockup__frame-landscape {
+    width: min(320px, calc(100vw - 2 * var(--space-5)));
+  }
+  .hero--first-screen .hero__actions {
+    order: 2;
+    margin-top: var(--space-5);
+  }
+  .hero--first-screen .hero__rating {
+    order: 3;
+    justify-content: center;
+    margin-top: var(--space-1);
+  }
+  .hero--first-screen .hero__other {
+    order: 5;
+    margin-top: var(--space-2);
+  }
+  .hero--first-screen .hero__sub {
+    order: 4;
+    margin-top: var(--space-2);
+  }
+  .os-ios .hero--first-screen .app-badge--ios img {
+    height: 54px;
+    width: auto;
+  }
+  .os-android .hero--first-screen .app-badge--android img {
+    height: 54px;
+  }
+
+  .os-ios .store-bar:not([hidden]),
+  .os-android .store-bar:not([hidden]) {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5) calc(var(--space-3) + env(safe-area-inset-bottom));
+    background: rgba(10, 10, 10, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--color-border);
+  }
+  /* Keep the last footer line clear of the bar. */
+  .os-ios body:has(.store-bar) .footer,
+  .os-android body:has(.store-bar) .footer {
+    padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+  }
+  .store-bar__app {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+  .store-bar__icon {
+    flex-shrink: 0;
+    border-radius: 9px;
+  }
+  .store-bar__text {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--color-text-muted);
+  }
+  .store-bar__text strong {
+    display: block;
+    color: var(--color-text);
+  }
+  .store-bar__actions {
+    flex-shrink: 0;
+  }
+  .store-bar .app-badge--ios img,
+  .store-bar .app-badge--android img {
+    height: 44px;
+    width: auto;
+  }
+}
+
+/* ============================================================
    ARTICLE-BODY (blog posts, long-form content pages)
    Used on /blog/* and any page that ships a long-form <article>.
    Inherits design tokens; do not duplicate the FAQ or hero typography.
