@@ -15,8 +15,8 @@ PickUp Sign is a free app for iPhone, iPad, and Android that displays a passenge
 - Last-used name persists across app launches.
 - No ads, ever.
 - No tracking, no analytics, no data collection.
-- Free colours: black and white background, with automatic WCAG-compliant text contrast.
-- Optional subscription unlocks 22 premium background colours ("Colour Themes"). Auto-renewing annual subscription, with 7-day grace period and 30-day account hold.
+- Free colour: black background, with automatic WCAG-compliant text contrast.
+- Optional subscription adds 21 more background colours, 22 in total ("Colour Themes"). Auto-renewing annual subscription, with 7-day grace period and 30-day account hold.
 - Available in 21 languages: English, Spanish, French, Portuguese, Chinese, Japanese, Hindi, Arabic, Korean, German, Italian, Russian, Norwegian, Croatian, Turkish, Dutch, Polish, Greek, Czech, Danish, Swedish.
 - Made in Adelaide, South Australia, by Skella & Co Pty Ltd (ACN 624 414 179). A Skella & Co Project.
 
@@ -24,10 +24,10 @@ PickUp Sign is a free app for iPhone, iPad, and Android that displays a passenge
 
 | Plan | What you get |
 |---|---|
-| Free | Full app, all core features, black and white backgrounds, no ads. |
-| Colour Themes (optional subscription) | Adds 22 premium background colours (auto-renewing annual subscription). |
+| Free | Full app, all core features, black background, no ads. |
+| Colour Themes (optional subscription) | Adds 21 more background colours (auto-renewing annual subscription). |
 
-The core app is free to download and use. The optional Colour Themes subscription adds premium background colours and is the only paid feature. Cancel the subscription and you keep the free black/white sign.
+The core app is free to download and use. The optional Colour Themes subscription adds premium background colours and is the only paid feature. Cancel the subscription and you keep the free black sign.
 
 ## Use Cases
 
@@ -54,7 +54,7 @@ The core app is free to download and use. The optional Colour Themes subscriptio
 ## Frequently Asked Questions
 
 **Is PickUp Sign really free?**
-Yes. The core app is free to download and use, with no ads. The only paid feature is the optional Colour Themes subscription, which adds 22 background colours. Black and white backgrounds remain free.
+Yes. The core app is free to download and use, with no ads. The only paid feature is the optional Colour Themes subscription, which adds 21 background colours. The black background remains free.
 
 **Which devices does it work on?**
 iPhone, iPad, and Android phones and tablets. Latest stable iOS build is v1.0.5.
