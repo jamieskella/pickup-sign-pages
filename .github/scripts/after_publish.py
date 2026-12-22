@@ -85,9 +85,10 @@ def main():
         code, _, _ = fetch(SITE + path)
         if code != 404:
             problems.append(f"{path} answered {code}, expected 404")
+    guide = pathlib.Path("airport-pickup-sign/madrid-barajas/index.html").read_bytes()
     for agent in AGENTS:
         code, _, body = fetch(f"{SITE}/airport-pickup-sign/madrid-barajas/", agent)
-        if code != 200 or b"Hall 6" not in body:
+        if code != 200 or body != guide:
             problems.append(f"{agent} can't read the Madrid guide ({code})")
     print(f"Checked {len(pages)} pages and {len(cards | set(images))} pictures")
 
