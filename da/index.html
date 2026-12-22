@@ -38,9 +38,7 @@
  <link rel="describedby" href="/llms.txt" type="text/plain">
  <link rel="sitemap" href="/sitemap.xml" type="application/xml">
  <link rel="privacy-policy" href="/privacy/">
- <link rel="alternate" href="/llms.txt" type="text/markdown">
-
- <!-- Open Graph -->
+  <!-- Open Graph -->
  <meta property="og:type" content="website">
  <meta property="og:title" content="Gratis lufthavnsafhentningsskilt-app | iPhone og Android | PickUp Sign">
  <meta property="og:description" content="Gratis app der viser en passagers navn i fuld skærm. Maksimal lysstyrke, skærmen forbliver tændt. iPhone, iPad og Android.">
@@ -137,7 +135,7 @@
  "operatingSystem": ["iOS 16.0 or later", "Android 7.0 or later"],
  "availableOnDevice": [
  "iPhone",
- "iPad"
+ "iPad", "Android phone", "Android tablet"
  ],
  "inLanguage": [
  "en",
@@ -202,105 +200,106 @@
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- {
- "@type": "Question",
- "name": "Hvordan virker PickUp Sign?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Åbn appen, skriv et navn og tryk på Vis. Din telefon bliver til et fuldskærms skilt med navnet så stort som muligt. Skærmen forbliver tændt, og lysstyrken sættes automatisk på maks."
- }
- },
- {
- "@type": "Question",
- "name": "Virker det offline?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ja. PickUp Sign virker fuldt offline. Ingen internetforbindelse er påkrævet. Alt kører lokalt på din enhed."
- }
- },
- {
- "@type": "Question",
- "name": "Forbliver min skærm tændt?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ja. Mens et navn vises, forbliver skærmen tændt, og lysstyrken er på maks. Du behøver ikke røre skærmen for at holde den vågen."
- }
- },
- {
- "@type": "Question",
- "name": "Hvordan ændrer jeg baggrundsfarven?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Tryk på farvevælger-ikonet i bunden af skærmen. Sort er gratis. Det valgfrie farveabonnement giver 21 farver mere."
- }
- },
- {
- "@type": "Question",
- "name": "Hvilke sprog understøttes?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "PickUp Sign understøtter 21 sprog, herunder engelsk, spansk, fransk, tysk, italiensk, portugisisk, japansk, koreansk, kinesisk (forenklet), arabisk og hindi. Den smarte linjeombrydning virker med alle understøttede skriftsystemer."
- }
- },
- {
- "@type": "Question",
- "name": "Er PickUp Sign gratis?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ja. Kernefunktionerne (skrive navn, fuldskærmsvisning, skærmen forbliver tændt og maksimal lysstyrke) er helt gratis. Det valgfrie farveabonnement giver 21 farver mere."
- }
- },
- {
- "@type": "Question",
- "name": "Hvordan gendanner jeg mit køb?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Åbn appen, tryk på farvevælger-ikonet og derefter på \"Gendan køb\". Dit køb gendannes automatisk via dit Apple ID eller din Google-konto, alt efter hvor du oprindeligt købte."
- }
- },
- {
- "@type": "Question",
- "name": "Virker det på iPad?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ja. PickUp Sign virker på iPad og udnytter den større skærm fuldt ud til at vise navne endnu større og mere synligt."
- }
- },
- {
- "@type": "Question",
- "name": "Findes det på Android?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ja. PickUp Sign er tilgængelig på Android. Installer den fra Google Play."
- }
- },
- {
- "@type": "Question",
- "name": "Indsamler PickUp Sign mine data?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Nej. PickUp Sign indsamler absolut ingen personlige data. Navne gemmes kun på din enhed og sendes aldrig til nogen server. Ingen analytics, ingen sporing, ingen reklamer."
- }
- },
- {
- "@type": "Question",
- "name": "Er der reklamer?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Nej. Der er ingen reklamer i PickUp Sign, og det kommer der heller ikke. Når du holder et skilt op i en lufthavn, er det sidste, du har brug for, en banner-reklame, der dækker nogens navn. Dit skilt er det eneste på skærmen."
- }
- },
- {
- "@type": "Question",
- "name": "Hvorfor ikke bare bruge en anden navneskilt-app?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Normalt dæmper og låser en telefon skærmen, mens du holder den op. PickUp Sign holder automatisk skærmen vågen og skruer lysstyrken op til 100 %, så snart du viser et navn. Ingen pillen ved indstillinger, ingen overraskende skærmlås midt i en afhentning. Og nul reklamer."
- }
- }
- ]
+  {
+   "@type": "Question",
+   "name": "Hvordan virker PickUp Sign?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tryk på skærmen, skriv et navn og bekræft på tastaturet. Din telefon bliver til et fuldskærms skilt med navnet så stort som muligt. Skærmen forbliver tændt, og lysstyrken sættes automatisk på maks."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Virker det offline?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. PickUp Sign virker fuldt offline. Ingen internetforbindelse er påkrævet. Alt kører lokalt på din enhed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Forbliver min skærm tændt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Mens et navn vises, forbliver skærmen tændt, og lysstyrken er på maks. Du behøver ikke røre skærmen for at holde den vågen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvordan ændrer jeg baggrundsfarven?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tryk på farvevælger-ikonet i bunden af skærmen. Sort er gratis. Det valgfrie farveabonnement giver 21 farver mere."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvilke sprog understøttes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "PickUp Sign understøtter 21 sprog, herunder engelsk, spansk, fransk, tysk, italiensk, portugisisk, japansk, koreansk, kinesisk (forenklet), arabisk og hindi. Den smarte linjeombrydning virker med alle understøttede skriftsystemer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Er PickUp Sign gratis?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Kernefunktionerne (skrive navn, fuldskærmsvisning, skærmen forbliver tændt og maksimal lysstyrke) er helt gratis. Det valgfrie farveabonnement giver 21 farver mere."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvordan gendanner jeg mit køb?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Åbn appen, tryk på farvevælger-ikonet og derefter på \"Gendan køb\". Dit køb gendannes automatisk via dit Apple ID eller din Google-konto, alt efter hvor du oprindeligt købte."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Virker det på iPad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. PickUp Sign virker på iPad og udnytter den større skærm fuldt ud til at vise navne endnu større og mere synligt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Findes det på Android?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. PickUp Sign er tilgængelig på Android. Installer den fra Google Play."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Indsamler PickUp Sign mine data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nej. PickUp Sign indsamler absolut ingen personlige data. Navne gemmes kun på din enhed og sendes aldrig til nogen server. Ingen analytics, ingen sporing, ingen reklamer. Privatlivspolitik"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Er der reklamer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nej. Der er ingen reklamer i PickUp Sign, og det kommer der heller ikke. Når du holder et skilt op i en lufthavn, er det sidste, du har brug for, en banner-reklame, der dækker nogens navn. Dit skilt er det eneste på skærmen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvorfor ikke bare bruge en anden navneskilt-app?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Normalt dæmper og låser en telefon skærmen, mens du holder den op. PickUp Sign holder automatisk skærmen vågen og skruer lysstyrken op til 100 %, så snart du viser et navn. Ingen pillen ved indstillinger, ingen overraskende skærmlås midt i en afhentning. Og nul reklamer."
+   }
+  }
+ ],
+ "inLanguage": "da"
 }
- </script>
+</script>
  <link rel="alternate" type="application/atom+xml" title="PickUp Sign blog feed" href="/feed.xml">
 </head>
 <body>
@@ -673,7 +672,7 @@
  <div class="faq__list reveal">
  <details class="faq__item">
  <summary class="faq__question">Hvordan virker PickUp Sign?</summary>
- <div class="faq__answer"><p>Åbn appen, skriv et navn og tryk på Vis. Din telefon bliver til et fuldskærms skilt med navnet så stort som muligt. Skærmen forbliver tændt, og lysstyrken sættes automatisk på maks.</p></div>
+ <div class="faq__answer"><p>Tryk på skærmen, skriv et navn og bekræft på tastaturet. Din telefon bliver til et fuldskærms skilt med navnet så stort som muligt. Skærmen forbliver tændt, og lysstyrken sættes automatisk på maks.</p></div>
  </details>
  <details class="faq__item">
  <summary class="faq__question">Virker det offline?</summary>

@@ -1,44 +1,5 @@
+# Every crawler is welcome, including the ones that train and power AI answers.
 User-agent: *
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-User-agent: Bytespider
 Allow: /
 
 Sitemap: https://pick-up-sign.com/sitemap.xml
-
-# Cloudflare Content Signals Policy
-# As a condition of accessing this website, you agree to these content signals:
-# (a) content-signal=yes means allowed for that use
-# (b) content-signal=no means not allowed for that use
-# Signals:
-# search - build a search index and show results
-# ai-input - use content as live input for AI answers
-# ai-train - train or fine-tune AI models
-
-User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=no
-Allow: /
-
-# Language directories
-# /ar/ /cs/ /da/ /de/ /el/ /es/ /fr/ /hi/ /hr/ /it/ /ja/ /ko/ /nl/ /no/ /pl/ /pt/ /ru/ /sv/ /tr/ /zh/

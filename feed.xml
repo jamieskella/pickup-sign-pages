@@ -5,7 +5,7 @@
   <link rel="self" href="https://pick-up-sign.com/feed.xml" type="application/atom+xml"/>
   <link rel="alternate" href="https://pick-up-sign.com/blog/" type="text/html"/>
   <id>https://pick-up-sign.com/blog/</id>
-  <updated>2026-05-14T00:00:00Z</updated>
+  <updated>2026-12-22T00:00:00Z</updated>
   <icon>https://pick-up-sign.com/app-icon.png</icon>
   <logo>https://pick-up-sign.com/app-icon.png</logo>
   <rights>© Skella &amp; Co Pty Ltd</rights>
@@ -15,6 +15,19 @@
     <email>hello@skella.com.au</email>
   </author>
   <generator uri="https://pick-up-sign.com/">PickUp Sign static site</generator>
+
+  <entry>
+    <title>50 funny airport sign ideas</title>
+    <link rel="alternate" type="text/html" href="https://pick-up-sign.com/blog/funny-airport-signs/"/>
+    <id>https://pick-up-sign.com/blog/funny-airport-signs/</id>
+    <published>2026-12-22T00:00:00Z</published>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary type="text">Funny airport pickup signs for partners, friends, parents, kids and colleagues, with pictures.</summary>
+    <author>
+      <name>Jamie Skella</name>
+      <uri>https://skella.com.au/</uri>
+    </author>
+  </entry>
 
   <entry>
     <title>Looking professional as a chauffeur: the small details that matter</title>
@@ -34,7 +47,7 @@
     <link rel="alternate" type="text/html" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
     <id>https://pick-up-sign.com/blog/pickup-sign-etiquette/</id>
     <published>2026-05-14T00:00:00Z</published>
-    <updated>2026-05-14T00:00:00Z</updated>
+    <updated>2026-12-22T00:00:00Z</updated>
     <summary type="text">What goes on a passenger pickup sign, what does not, and the common mistakes drivers make at the arrivals hall.</summary>
     <author>
       <name>Jamie Skella</name>
@@ -47,7 +60,7 @@
     <link rel="alternate" type="text/html" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
     <id>https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/</id>
     <published>2026-05-14T00:00:00Z</published>
-    <updated>2026-05-14T00:00:00Z</updated>
+    <updated>2026-12-22T00:00:00Z</updated>
     <summary type="text">An honest review of the apps that genuinely help chauffeurs and private hire drivers at airports: pickup sign apps, flight trackers, navigation, expense, and dispatch.</summary>
     <author>
       <name>Jamie Skella</name>

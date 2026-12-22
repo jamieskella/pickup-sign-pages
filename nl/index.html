@@ -38,9 +38,7 @@
  <link rel="describedby" href="/llms.txt" type="text/plain">
  <link rel="sitemap" href="/sitemap.xml" type="application/xml">
  <link rel="privacy-policy" href="/privacy/">
- <link rel="alternate" href="/llms.txt" type="text/markdown">
-
- <!-- Open Graph -->
+  <!-- Open Graph -->
  <meta property="og:type" content="website">
  <meta property="og:title" content="Gratis luchthaven-naambord-app | iPhone en Android | PickUp Sign">
  <meta property="og:description" content="Gratis app die de naam van een passagier op een volledig scherm toont. Maximale helderheid, scherm blijft aan. iPhone, iPad en Android.">
@@ -137,7 +135,7 @@
  "operatingSystem": ["iOS 16.0 or later", "Android 7.0 or later"],
  "availableOnDevice": [
  "iPhone",
- "iPad"
+ "iPad", "Android phone", "Android tablet"
  ],
  "inLanguage": [
  "en",
@@ -202,105 +200,106 @@
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- {
- "@type": "Question",
- "name": "Hoe werkt PickUp Sign?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Open de app, typ een naam en tik op Tonen. Je telefoon wordt een schermvullend bord met de naam zo groot mogelijk weergegeven. Het scherm blijft aan en de helderheid wordt automatisch op maximaal gezet."
- }
- },
- {
- "@type": "Question",
- "name": "Werkt het offline?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ja. PickUp Sign werkt volledig offline. Geen internetverbinding nodig. Alles draait lokaal op je apparaat."
- }
- },
- {
- "@type": "Question",
- "name": "Blijft mijn scherm aan?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ja. Zolang er een naam wordt getoond blijft het scherm aan en staat de helderheid op maximaal. Je hoeft niet op het scherm te tikken om het wakker te houden."
- }
- },
- {
- "@type": "Question",
- "name": "Hoe verander ik de achtergrondkleur?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Tik op het kleurkiezericoon onderaan het scherm. Zwart is gratis. Het optionele kleurenabonnement voegt 21 extra kleuren toe."
- }
- },
- {
- "@type": "Question",
- "name": "Welke talen worden ondersteund?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "PickUp Sign ondersteunt 21 talen, waaronder Engels, Spaans, Frans, Duits, Italiaans, Portugees, Japans, Koreaans, Chinees (Vereenvoudigd), Arabisch en Hindi. De slimme regelafbreking werkt met alle ondersteunde schriften."
- }
- },
- {
- "@type": "Question",
- "name": "Is PickUp Sign gratis?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ja. De kernfuncties (naam typen, volledig scherm, scherm blijft aan en maximale helderheid) zijn volledig gratis. Het optionele kleurenabonnement voegt 21 extra kleuren toe."
- }
- },
- {
- "@type": "Question",
- "name": "Hoe herstel ik mijn aankoop?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Open de app, tik op het kleurkiezericoon en daarna op \"Aankopen herstellen\". Je aankoop wordt automatisch hersteld via je Apple ID of Google-account, afhankelijk van waar je hem oorspronkelijk hebt gekocht."
- }
- },
- {
- "@type": "Question",
- "name": "Werkt het op de iPad?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ja. PickUp Sign werkt op de iPad en maakt volledig gebruik van het grotere scherm om namen nog groter en duidelijker te tonen."
- }
- },
- {
- "@type": "Question",
- "name": "Is het beschikbaar op Android?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ja. PickUp Sign is beschikbaar voor Android. Installeer hem via Google Play."
- }
- },
- {
- "@type": "Question",
- "name": "Verzamelt PickUp Sign mijn gegevens?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Nee. PickUp Sign verzamelt absoluut geen persoonlijke gegevens. Namen worden alleen op je apparaat opgeslagen en nooit naar een server gestuurd. Geen analytics, geen tracking, geen reclame."
- }
- },
- {
- "@type": "Question",
- "name": "Zijn er advertenties?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Nee. Er zijn geen advertenties in PickUp Sign en die komen er ook nooit. Als je op een luchthaven een bord omhoog houdt, is het laatste wat je nodig hebt een banner-advertentie die iemands naam verbergt. Je bord is het enige op het scherm."
- }
- },
- {
- "@type": "Question",
- "name": "Waarom niet gewoon een andere naambord-app gebruiken?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Normaal dimt en vergrendelt een telefoon het scherm terwijl je hem omhoog houdt. PickUp Sign houdt het scherm automatisch wakker en draait de helderheid op 100% zodra je een naam toont. Geen gepruts met instellingen, geen schermvergrendeling midden in een afhaling. En nul advertenties."
- }
- }
- ]
+  {
+   "@type": "Question",
+   "name": "Hoe werkt PickUp Sign?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tik op het scherm, typ een naam en bevestig op het toetsenbord. Je telefoon wordt een schermvullend bord met de naam zo groot mogelijk weergegeven. Het scherm blijft aan en de helderheid wordt automatisch op maximaal gezet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Werkt het offline?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. PickUp Sign werkt volledig offline. Geen internetverbinding nodig. Alles draait lokaal op je apparaat."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Blijft mijn scherm aan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Zolang er een naam wordt getoond blijft het scherm aan en staat de helderheid op maximaal. Je hoeft niet op het scherm te tikken om het wakker te houden."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe verander ik de achtergrondkleur?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tik op het kleurkiezericoon onderaan het scherm. Zwart is gratis. Het optionele kleurenabonnement voegt 21 extra kleuren toe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Welke talen worden ondersteund?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "PickUp Sign ondersteunt 21 talen, waaronder Engels, Spaans, Frans, Duits, Italiaans, Portugees, Japans, Koreaans, Chinees (Vereenvoudigd), Arabisch en Hindi. De slimme regelafbreking werkt met alle ondersteunde schriften."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is PickUp Sign gratis?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. De kernfuncties (naam typen, volledig scherm, scherm blijft aan en maximale helderheid) zijn volledig gratis. Het optionele kleurenabonnement voegt 21 extra kleuren toe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe herstel ik mijn aankoop?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open de app, tik op het kleurkiezericoon en daarna op \"Aankopen herstellen\". Je aankoop wordt automatisch hersteld via je Apple ID of Google-account, afhankelijk van waar je hem oorspronkelijk hebt gekocht."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Werkt het op de iPad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. PickUp Sign werkt op de iPad en maakt volledig gebruik van het grotere scherm om namen nog groter en duidelijker te tonen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is het beschikbaar op Android?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. PickUp Sign is beschikbaar voor Android. Installeer hem via Google Play."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Verzamelt PickUp Sign mijn gegevens?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nee. PickUp Sign verzamelt absoluut geen persoonlijke gegevens. Namen worden alleen op je apparaat opgeslagen en nooit naar een server gestuurd. Geen analytics, geen tracking, geen reclame. Privacybeleid"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Zijn er advertenties?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nee. Er zijn geen advertenties in PickUp Sign en die komen er ook nooit. Als je op een luchthaven een bord omhoog houdt, is het laatste wat je nodig hebt een banner-advertentie die iemands naam verbergt. Je bord is het enige op het scherm."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Waarom niet gewoon een andere naambord-app gebruiken?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Normaal dimt en vergrendelt een telefoon het scherm terwijl je hem omhoog houdt. PickUp Sign houdt het scherm automatisch wakker en draait de helderheid op 100% zodra je een naam toont. Geen gepruts met instellingen, geen schermvergrendeling midden in een afhaling. En nul advertenties."
+   }
+  }
+ ],
+ "inLanguage": "nl"
 }
- </script>
+</script>
  <link rel="alternate" type="application/atom+xml" title="PickUp Sign blog feed" href="/feed.xml">
 </head>
 <body>
@@ -673,7 +672,7 @@
  <div class="faq__list reveal">
  <details class="faq__item">
  <summary class="faq__question">Hoe werkt PickUp Sign?</summary>
- <div class="faq__answer"><p>Open de app, typ een naam en tik op Tonen. Je telefoon wordt een schermvullend bord met de naam zo groot mogelijk weergegeven. Het scherm blijft aan en de helderheid wordt automatisch op maximaal gezet.</p></div>
+ <div class="faq__answer"><p>Tik op het scherm, typ een naam en bevestig op het toetsenbord. Je telefoon wordt een schermvullend bord met de naam zo groot mogelijk weergegeven. Het scherm blijft aan en de helderheid wordt automatisch op maximaal gezet.</p></div>
  </details>
  <details class="faq__item">
  <summary class="faq__question">Werkt het offline?</summary>

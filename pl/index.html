@@ -38,9 +38,7 @@
  <link rel="describedby" href="/llms.txt" type="text/plain">
  <link rel="sitemap" href="/sitemap.xml" type="application/xml">
  <link rel="privacy-policy" href="/privacy/">
- <link rel="alternate" href="/llms.txt" type="text/markdown">
-
- <!-- Open Graph -->
+  <!-- Open Graph -->
  <meta property="og:type" content="website">
  <meta property="og:title" content="Darmowa aplikacja tabliczki lotniskowej | iPhone i Android | PickUp Sign">
  <meta property="og:description" content="Darmowa aplikacja, która pokazuje imię pasażera na pełnym ekranie. Maksymalna jasność, ekran nie gaśnie. iPhone, iPad i Android.">
@@ -137,7 +135,7 @@
  "operatingSystem": ["iOS 16.0 or later", "Android 7.0 or later"],
  "availableOnDevice": [
  "iPhone",
- "iPad"
+ "iPad", "Android phone", "Android tablet"
  ],
  "inLanguage": [
  "en",
@@ -202,105 +200,106 @@
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- {
- "@type": "Question",
- "name": "Jak działa PickUp Sign?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Otwórz aplikację, wpisz imię i dotknij Pokaż. Twój telefon zamienia się w pełnoekranową tabliczkę z imieniem tak dużym, jak to możliwe. Ekran zostaje włączony, a jasność jest automatycznie ustawiana na maksimum."
- }
- },
- {
- "@type": "Question",
- "name": "Czy działa offline?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Tak. PickUp Sign działa całkowicie offline. Połączenie z internetem nie jest wymagane. Wszystko działa lokalnie na twoim urządzeniu."
- }
- },
- {
- "@type": "Question",
- "name": "Czy mój ekran zostaje włączony?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Tak. Podczas wyświetlania imienia ekran pozostaje włączony, a jasność ustawiona jest na maksimum. Nie musisz dotykać ekranu, żeby utrzymać go w stanie aktywności."
- }
- },
- {
- "@type": "Question",
- "name": "Jak zmienić kolor tła?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Dotknij ikony wyboru koloru u dołu ekranu. Czarny jest za darmo. Opcjonalna subskrypcja kolorów dodaje 21 kolejnych kolorów."
- }
- },
- {
- "@type": "Question",
- "name": "Jakie języki są obsługiwane?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "PickUp Sign obsługuje 21 języków, w tym angielski, hiszpański, francuski, niemiecki, włoski, portugalski, japoński, koreański, chiński (uproszczony), arabski i hindi. Inteligentne zawijanie działa ze wszystkimi obsługiwanymi systemami pisma."
- }
- },
- {
- "@type": "Question",
- "name": "Czy PickUp Sign jest darmowy?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Tak. Główne funkcje (wpisywanie imienia, pełny ekran, ekran zostaje włączony i maksymalna jasność) są całkowicie darmowe. Opcjonalna subskrypcja kolorów dodaje 21 kolejnych kolorów."
- }
- },
- {
- "@type": "Question",
- "name": "Jak przywrócić zakup?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Otwórz aplikację, dotknij ikony wyboru koloru, a następnie \"Przywróć zakupy\". Twój zakup zostanie automatycznie przywrócony przez Apple ID lub konto Google, zależnie od tego, gdzie pierwotnie został dokonany."
- }
- },
- {
- "@type": "Question",
- "name": "Czy działa na iPadzie?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Tak. PickUp Sign działa na iPadzie i w pełni wykorzystuje większy ekran, by wyświetlać imiona jeszcze większe i bardziej widoczne."
- }
- },
- {
- "@type": "Question",
- "name": "Czy jest dostępny na Androida?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Tak. PickUp Sign jest dostępny na Androida. Zainstaluj go z Google Play."
- }
- },
- {
- "@type": "Question",
- "name": "Czy PickUp Sign zbiera moje dane?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Nie. PickUp Sign nie zbiera absolutnie żadnych danych osobowych. Imiona są zapisywane tylko na twoim urządzeniu i nigdy nie są wysyłane na żaden serwer. Bez analityki, bez śledzenia, bez reklam."
- }
- },
- {
- "@type": "Question",
- "name": "Czy są reklamy?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Nie. W PickUp Sign nie ma reklam i nigdy nie będzie. Kiedy trzymasz tabliczkę na lotnisku, ostatnie czego potrzebujesz to baner reklamowy zasłaniający czyjeś imię. Twoja tabliczka to jedyne, co widać na ekranie."
- }
- },
- {
- "@type": "Question",
- "name": "Czemu nie użyć innej aplikacji do tabliczek z imionami?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Telefon zwykle przygasza i blokuje ekran, gdy trzymasz go w górze. PickUp Sign automatycznie utrzymuje ekran włączony i podkręca jasność na 100% w momencie wyświetlenia imienia. Bez bawienia się ustawieniami, bez niespodziewanych zablokowań ekranu w środku odbioru. I zero reklam."
- }
- }
- ]
+  {
+   "@type": "Question",
+   "name": "Jak działa PickUp Sign?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dotknij ekranu, wpisz imię i zatwierdź na klawiaturze. Twój telefon zamienia się w pełnoekranową tabliczkę z imieniem tak dużym, jak to możliwe. Ekran zostaje włączony, a jasność jest automatycznie ustawiana na maksimum."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy działa offline?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tak. PickUp Sign działa całkowicie offline. Połączenie z internetem nie jest wymagane. Wszystko działa lokalnie na twoim urządzeniu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy mój ekran zostaje włączony?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tak. Podczas wyświetlania imienia ekran pozostaje włączony, a jasność ustawiona jest na maksimum. Nie musisz dotykać ekranu, żeby utrzymać go w stanie aktywności."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak zmienić kolor tła?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dotknij ikony wyboru koloru u dołu ekranu. Czarny jest za darmo. Opcjonalna subskrypcja kolorów dodaje 21 kolejnych kolorów."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jakie języki są obsługiwane?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "PickUp Sign obsługuje 21 języków, w tym angielski, hiszpański, francuski, niemiecki, włoski, portugalski, japoński, koreański, chiński (uproszczony), arabski i hindi. Inteligentne zawijanie działa ze wszystkimi obsługiwanymi systemami pisma."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy PickUp Sign jest darmowy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tak. Główne funkcje (wpisywanie imienia, pełny ekran, ekran zostaje włączony i maksymalna jasność) są całkowicie darmowe. Opcjonalna subskrypcja kolorów dodaje 21 kolejnych kolorów."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak przywrócić zakup?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otwórz aplikację, dotknij ikony wyboru koloru, a następnie \"Przywróć zakupy\". Twój zakup zostanie automatycznie przywrócony przez Apple ID lub konto Google, zależnie od tego, gdzie pierwotnie został dokonany."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy działa na iPadzie?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tak. PickUp Sign działa na iPadzie i w pełni wykorzystuje większy ekran, by wyświetlać imiona jeszcze większe i bardziej widoczne."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy jest dostępny na Androida?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tak. PickUp Sign jest dostępny na Androida. Zainstaluj go z Google Play."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy PickUp Sign zbiera moje dane?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nie. PickUp Sign nie zbiera absolutnie żadnych danych osobowych. Imiona są zapisywane tylko na twoim urządzeniu i nigdy nie są wysyłane na żaden serwer. Bez analityki, bez śledzenia, bez reklam. Polityka prywatności"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy są reklamy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nie. W PickUp Sign nie ma reklam i nigdy nie będzie. Kiedy trzymasz tabliczkę na lotnisku, ostatnie czego potrzebujesz to baner reklamowy zasłaniający czyjeś imię. Twoja tabliczka to jedyne, co widać na ekranie."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czemu nie użyć innej aplikacji do tabliczek z imionami?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Telefon zwykle przygasza i blokuje ekran, gdy trzymasz go w górze. PickUp Sign automatycznie utrzymuje ekran włączony i podkręca jasność na 100% w momencie wyświetlenia imienia. Bez bawienia się ustawieniami, bez niespodziewanych zablokowań ekranu w środku odbioru. I zero reklam."
+   }
+  }
+ ],
+ "inLanguage": "pl"
 }
- </script>
+</script>
  <link rel="alternate" type="application/atom+xml" title="PickUp Sign blog feed" href="/feed.xml">
 </head>
 <body>
@@ -673,7 +672,7 @@
  <div class="faq__list reveal">
  <details class="faq__item">
  <summary class="faq__question">Jak działa PickUp Sign?</summary>
- <div class="faq__answer"><p>Otwórz aplikację, wpisz imię i dotknij Pokaż. Twój telefon zamienia się w pełnoekranową tabliczkę z imieniem tak dużym, jak to możliwe. Ekran zostaje włączony, a jasność jest automatycznie ustawiana na maksimum.</p></div>
+ <div class="faq__answer"><p>Dotknij ekranu, wpisz imię i zatwierdź na klawiaturze. Twój telefon zamienia się w pełnoekranową tabliczkę z imieniem tak dużym, jak to możliwe. Ekran zostaje włączony, a jasność jest automatycznie ustawiana na maksimum.</p></div>
  </details>
  <details class="faq__item">
  <summary class="faq__question">Czy działa offline?</summary>

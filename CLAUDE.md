@@ -29,6 +29,7 @@ Every page, language and machine file (`llms-full.txt`, JSON-LD) must agree with
 | Requirements | iOS 16.0 or later, Android 7.0 or later |
 | Price | Never stated on the site. The stores show the local price. |
 | App version, file size | Never stated on the site or in JSON-LD. They go stale with every release. |
+| How it works | Tap the screen, type a name, confirm on the keyboard. There is no "Show" button. |
 | Other apps | No claims about what competitors do or don't do. |
 
 ---
@@ -41,6 +42,22 @@ Every clickable store link carries a label for the page and position it sits in,
 - App Store Connect reports them as campaigns (Analytics, Acquisition, Campaigns), using Apple's number for this account, `pt=128761784`. It shows a campaign after five first-time downloads.
 - The script isn't in this repo, because `_tools/` is ignored. The master copy is in the project's shared files, `website-tools/label-store-links.py`. Copy it into `_tools/` to run it.
 - Store URLs in JSON-LD, `sameAs`, `rel="me"` and `llms.txt` stay unlabelled.
+
+---
+
+## Airport Guides and Generated Pages
+
+The 22 airport guides, `/airport-pickup-sign/`, `/airport-sign-on-phone/` and `/blog/funny-airport-signs/` are generated. **Don't edit their HTML.** The scripts are in the project's shared files, `website-tools/airport-guides/`. Copy that folder to `_tools/airport-guides/`, then from the repo root:
+
+1. `python3 _tools/airport-guides/build.py` builds the guides from `guides_data.py`. `pages.py` builds the other two. Add `--pictures` to redraw the pictures.
+2. `python3 _tools/label-store-links.py`
+3. `python3 _tools/build-sitemap.py` (also in `website-tools/`). It sets `lastmod` only for pages whose content changed.
+
+- Every airport fact needs a source linked on the page. Airport pages first, car companies only when named as the source in the text. Move `CHECKED` forward only after re-reading the sources. Recheck about every three months: in December 2026 half the old guides were wrong.
+- Styles for these pages are in `guides.css`, copy buttons in `guides.js`.
+- `after-publish.yml` runs after each push to `main`. It waits for the site to publish, checks every page and picture, then sends changed pages to IndexNow. A red run means something live is broken.
+- `robots.txt` welcomes every crawler, AI training included. Don't add `ai-train=no` or `tdmrep.json` back without asking Jamie.
+- Removed in December 2026 because nothing reads them or they described things that don't exist: `openapi.json`, `ai-plugin.json`, `agent-skills`, `api-catalog`, `mcp/`, `dnt-policy.txt`, `humans.txt`, `apple-app-site-association` (the app has no universal links).
 
 ---
 

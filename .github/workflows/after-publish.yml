@@ -1,0 +1,33 @@
+name: Check the live site and tell search engines
+
+# Waits for GitHub Pages to publish, checks every address in the sitemap, then
+# sends the changed pages to IndexNow (Bing, Yandex and others; Google doesn't use it).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all_pages:
+        description: Send every page to IndexNow, not just the changed ones
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: after-publish
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 .github/scripts/after_publish.py
+        env:
+          BEFORE: ${{ github.event.before }}
+          ALL_PAGES: ${{ inputs.all_pages }}
