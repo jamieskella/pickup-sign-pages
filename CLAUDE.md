@@ -18,14 +18,39 @@ Static HTML/CSS/JS site at **https://pick-up-sign.com**. GitHub Pages hosting, H
 
 ---
 
+## Product Facts
+
+Every page, language and machine file (`llms-full.txt`, JSON-LD) must agree with these. When one changes, change it in all 21 languages.
+
+| Fact | Correct wording |
+|---|---|
+| Colours | 22 background colours. **Black is the only free one.** The optional Colour Themes subscription adds the other 21. White is not free. |
+| Languages | 21. Chinese is Simplified only. |
+| Requirements | iOS 16.0 or later, Android 7.0 or later |
+| Price | Never stated on the site. The stores show the local price. |
+| App version, file size | Never stated on the site or in JSON-LD. They go stale with every release. |
+| Other apps | No claims about what competitors do or don't do. |
+
+---
+
+## Store Links
+
+Every clickable store link carries a label for the page and position it sits in, such as `home-hero` or `airport-lhr-end`. After adding or regenerating a page, run `python3 _tools/label-store-links.py`. It is safe to re-run, and `--check` reports pages that still need labels.
+
+- Google Play reports the labels as UTM campaigns (Play Console, Acquisition reports).
+- App Store Connect reports them as campaigns only once `APPLE_PROVIDER_TOKEN` in that script is filled in. It shows a campaign after five first-time downloads.
+- Store URLs in JSON-LD, `sameAs`, `rel="me"` and `llms.txt` stay unlabelled.
+
+---
+
 ## Localisation
 
-12 languages: English `/` (root), Spanish `/es/`, French `/fr/`, Portuguese `/pt/`, Chinese `/zh/`, Japanese `/ja/`, Hindi `/hi/`, Arabic `/ar/`, Korean `/ko/`, German `/de/`, Italian `/it/`, Russian `/ru/`.
+21 languages: English `/` (root), Spanish `/es/`, French `/fr/`, Portuguese `/pt/`, Chinese `/zh/`, Japanese `/ja/`, Hindi `/hi/`, Arabic `/ar/`, Korean `/ko/`, German `/de/`, Italian `/it/`, Russian `/ru/`, Norwegian `/no/`, Croatian `/hr/`, Turkish `/tr/`, Dutch `/nl/`, Polish `/pl/`, Greek `/el/`, Czech `/cs/`, Danish `/da/`, Swedish `/sv/`.
 
 **Generator:** `~/.openclaw/workspace/tools/pickup-sign-i18n/i18n-bundle/generate-i18n-pages.py`
 **Translations:** `~/.openclaw/workspace/tools/pickup-sign-i18n/i18n-bundle/translations/{lang}.json`
 
-Run `python3 generate-i18n-pages.py` from the bundle dir with `pickup-sign-pages/` as a sibling. Fully idempotent — strips existing hreflang/lang-switch before inserting fresh ones. Safe to re-run.
+Run `python3 generate-i18n-pages.py` from the bundle dir with `pickup-sign-pages/` as a sibling. It strips existing hreflang/lang-switch before inserting fresh ones. **Its translation files predate the December 2026 fact corrections and cover 12 languages, so a re-run brings back the wrong colour and language claims and drops the store link labels.** Correct the translation files against Product Facts first. The same applies to the one-off `_tools/_gen-*` and `_tools/_patch-*` scripts.
 
 Arabic page (`/ar/`) requires `dir="rtl"` on `<html>` and loads `rtl.css`. Confirm both are present after any regeneration.
 
