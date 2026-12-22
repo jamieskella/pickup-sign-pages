@@ -38,9 +38,7 @@
  <link rel="describedby" href="/llms.txt" type="text/plain">
  <link rel="sitemap" href="/sitemap.xml" type="application/xml">
  <link rel="privacy-policy" href="/privacy/">
- <link rel="alternate" href="/llms.txt" type="text/markdown">
-
- <!-- Open Graph -->
+  <!-- Open Graph -->
  <meta property="og:type" content="website">
  <meta property="og:title" content="Bezplatná aplikace pro vyzvedávací cedulku na letišti | iPhone a Android | PickUp Sign">
  <meta property="og:description" content="Bezplatná aplikace, která zobrazí jméno cestujícího na celou obrazovku. Maximální jas, obrazovka nezhasne. iPhone, iPad a Android.">
@@ -137,7 +135,7 @@
  "operatingSystem": ["iOS 16.0 or later", "Android 7.0 or later"],
  "availableOnDevice": [
  "iPhone",
- "iPad"
+ "iPad", "Android phone", "Android tablet"
  ],
  "inLanguage": [
  "en",
@@ -202,105 +200,106 @@
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- {
- "@type": "Question",
- "name": "Jak PickUp Sign funguje?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Otevři aplikaci, napiš jméno a klepni na Zobrazit. Tvůj telefon se stane celoobrazovkovou cedulkou s tak velkým jménem, jak je to možné. Obrazovka zůstane svítit a jas se automaticky nastaví na maximum."
- }
- },
- {
- "@type": "Question",
- "name": "Funguje offline?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ano. PickUp Sign funguje zcela offline. Není potřeba žádné internetové připojení. Vše běží lokálně na tvém zařízení."
- }
- },
- {
- "@type": "Question",
- "name": "Zůstane moje obrazovka svítit?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ano. Po dobu zobrazení jména zůstane obrazovka svítit a jas bude na maximu. Nemusíš se obrazovky dotýkat, aby zůstala vzhůru."
- }
- },
- {
- "@type": "Question",
- "name": "Jak změním barvu pozadí?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Klepni na ikonu výběru barvy ve spodní části obrazovky. Černá je zdarma. Volitelné předplatné barev přidá dalších 21 barev."
- }
- },
- {
- "@type": "Question",
- "name": "Jaké jazyky jsou podporovány?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "PickUp Sign podporuje 21 jazyků, včetně angličtiny, španělštiny, francouzštiny, němčiny, italštiny, portugalštiny, japonštiny, korejštiny, čínštiny (zjednodušené), arabštiny a hindštiny. Chytré zalamování funguje se všemi podporovanými písmovými systémy."
- }
- },
- {
- "@type": "Question",
- "name": "Je PickUp Sign zdarma?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ano. Hlavní funkce (psaní jména, celá obrazovka, obrazovka zůstane svítit a maximální jas) jsou zcela zdarma. Volitelné předplatné barev přidá dalších 21 barev."
- }
- },
- {
- "@type": "Question",
- "name": "Jak obnovím svůj nákup?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Otevři aplikaci, klepni na ikonu výběru barvy a pak na \"Obnovit nákupy\". Tvůj nákup se automaticky obnoví přes tvé Apple ID nebo Google účet, podle toho, kde jsi nákup původně provedl."
- }
- },
- {
- "@type": "Question",
- "name": "Funguje na iPadu?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ano. PickUp Sign funguje na iPadu a plně využívá větší obrazovku pro ještě větší a viditelnější zobrazení jmen."
- }
- },
- {
- "@type": "Question",
- "name": "Je dostupný na Androidu?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ano. PickUp Sign je dostupný pro Android. Stáhni ho z Google Play."
- }
- },
- {
- "@type": "Question",
- "name": "Sbírá PickUp Sign moje data?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ne. PickUp Sign nesbírá absolutně žádná osobní data. Jména se ukládají pouze na tvém zařízení a nikdy se neodesílají na žádný server. Bez analytiky, bez sledování, bez reklam."
- }
- },
- {
- "@type": "Question",
- "name": "Jsou v aplikaci reklamy?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Ne. V PickUp Sign nejsou žádné reklamy a nikdy nebudou. Když držíš cedulku na letišti, poslední věc, kterou potřebuješ, je banner zakrývající něčí jméno. Tvoje cedulka je jediná věc na obrazovce."
- }
- },
- {
- "@type": "Question",
- "name": "Proč nepoužít jinou aplikaci na cedulky se jmény?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "Telefon běžně ztlumí a zamkne obrazovku, zatímco ho držíš nahoře. PickUp Sign automaticky udržuje obrazovku vzhůru a vytočí jas na 100 % ve chvíli, kdy zobrazíš jméno. Žádné šťourání v nastavení, žádné překvapivé zamykání obrazovky uprostřed vyzvedávání. A nula reklam."
- }
- }
- ]
+  {
+   "@type": "Question",
+   "name": "Jak PickUp Sign funguje?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Klepni na obrazovku, napiš jméno a potvrď na klávesnici. Tvůj telefon se stane celoobrazovkovou cedulkou s tak velkým jménem, jak je to možné. Obrazovka zůstane svítit a jas se automaticky nastaví na maximum."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Funguje offline?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ano. PickUp Sign funguje zcela offline. Není potřeba žádné internetové připojení. Vše běží lokálně na tvém zařízení."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Zůstane moje obrazovka svítit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ano. Po dobu zobrazení jména zůstane obrazovka svítit a jas bude na maximu. Nemusíš se obrazovky dotýkat, aby zůstala vzhůru."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak změním barvu pozadí?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Klepni na ikonu výběru barvy ve spodní části obrazovky. Černá je zdarma. Volitelné předplatné barev přidá dalších 21 barev."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jaké jazyky jsou podporovány?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "PickUp Sign podporuje 21 jazyků, včetně angličtiny, španělštiny, francouzštiny, němčiny, italštiny, portugalštiny, japonštiny, korejštiny, čínštiny (zjednodušené), arabštiny a hindštiny. Chytré zalamování funguje se všemi podporovanými písmovými systémy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Je PickUp Sign zdarma?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ano. Hlavní funkce (psaní jména, celá obrazovka, obrazovka zůstane svítit a maximální jas) jsou zcela zdarma. Volitelné předplatné barev přidá dalších 21 barev."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak obnovím svůj nákup?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otevři aplikaci, klepni na ikonu výběru barvy a pak na \"Obnovit nákupy\". Tvůj nákup se automaticky obnoví přes tvé Apple ID nebo Google účet, podle toho, kde jsi nákup původně provedl."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Funguje na iPadu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ano. PickUp Sign funguje na iPadu a plně využívá větší obrazovku pro ještě větší a viditelnější zobrazení jmen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Je dostupný na Androidu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ano. PickUp Sign je dostupný pro Android. Stáhni ho z Google Play."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sbírá PickUp Sign moje data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ne. PickUp Sign nesbírá absolutně žádná osobní data. Jména se ukládají pouze na tvém zařízení a nikdy se neodesílají na žádný server. Bez analytiky, bez sledování, bez reklam. Zásady ochrany soukromí"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jsou v aplikaci reklamy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ne. V PickUp Sign nejsou žádné reklamy a nikdy nebudou. Když držíš cedulku na letišti, poslední věc, kterou potřebuješ, je banner zakrývající něčí jméno. Tvoje cedulka je jediná věc na obrazovce."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Proč nepoužít jinou aplikaci na cedulky se jmény?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Telefon běžně ztlumí a zamkne obrazovku, zatímco ho držíš nahoře. PickUp Sign automaticky udržuje obrazovku vzhůru a vytočí jas na 100 % ve chvíli, kdy zobrazíš jméno. Žádné šťourání v nastavení, žádné překvapivé zamykání obrazovky uprostřed vyzvedávání. A nula reklam."
+   }
+  }
+ ],
+ "inLanguage": "cs"
 }
- </script>
+</script>
  <link rel="alternate" type="application/atom+xml" title="PickUp Sign blog feed" href="/feed.xml">
 </head>
 <body>
@@ -673,7 +672,7 @@
  <div class="faq__list reveal">
  <details class="faq__item">
  <summary class="faq__question">Jak PickUp Sign funguje?</summary>
- <div class="faq__answer"><p>Otevři aplikaci, napiš jméno a klepni na Zobrazit. Tvůj telefon se stane celoobrazovkovou cedulkou s tak velkým jménem, jak je to možné. Obrazovka zůstane svítit a jas se automaticky nastaví na maximum.</p></div>
+ <div class="faq__answer"><p>Klepni na obrazovku, napiš jméno a potvrď na klávesnici. Tvůj telefon se stane celoobrazovkovou cedulkou s tak velkým jménem, jak je to možné. Obrazovka zůstane svítit a jas se automaticky nastaví na maximum.</p></div>
  </details>
  <details class="faq__item">
  <summary class="faq__question">Funguje offline?</summary>

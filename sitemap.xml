@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/0.9">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://pick-up-sign.com/</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
@@ -22,481 +20,29 @@
     <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
     <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-
     <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-
     <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-
     <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-
     <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-
     <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-
     <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
   </url>
   <url>
-    <loc>https://pick-up-sign.com/es/</loc>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-
-    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-
-    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-
-    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-
-    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-
-    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-
-    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/london-heathrow-airport-pickup-sign.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://pick-up-sign.com/fr/</loc>
+    <loc>https://pick-up-sign.com/airport-sign-on-phone/</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-
-    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-
-    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-
-    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-
-    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-
-    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-
-    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/pt/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-
-    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-
-    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-
-    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-
-    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-
-    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-
-    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/zh/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-
-    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-
-    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-
-    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-
-    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-
-    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-
-    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/ja/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-
-    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-
-    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-
-    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-
-    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-
-    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-
-    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/hi/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-
-    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-
-    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-
-    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-
-    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-
-    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-
-    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-sign-on-phone.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-sign-two-lines.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-sign-yellow.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/ar/</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-
-    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-
-    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-
-    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-
-    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-
-    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-
-    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/ko/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-
-    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-
-    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-
-    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-
-    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-
-    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-
-    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/de/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-
-    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-
-    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-
-    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-
-    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-
-    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-
-    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/it/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-
-    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-
-    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-
-    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-
-    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-
-    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-
-    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/ru/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-
-    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-
-    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-
-    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-
-    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-
-    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-
-    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/no/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-
-    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-
-    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-
-    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-
-    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-
-    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-
-    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/hr/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-
-    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-
-    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-
-    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-
-    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-
-    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-
-    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/tr/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
@@ -521,94 +67,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
   </url>
   <url>
-    <loc>https://pick-up-sign.com/nl/</loc>
+    <loc>https://pick-up-sign.com/blog/</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/pl/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/el/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
-    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
-    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
-    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
   </url>
   <url>
     <loc>https://pick-up-sign.com/cs/</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
@@ -635,8 +99,6 @@
   <url>
     <loc>https://pick-up-sign.com/da/</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
@@ -661,10 +123,338 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
   </url>
   <url>
-    <loc>https://pick-up-sign.com/sv/</loc>
+    <loc>https://pick-up-sign.com/de-de/</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/de/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/el/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/en-au/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/en-gb/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/en-ie/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/en-nz/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/en-sg/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/en-us/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/es-es/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/es/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/fr-fr/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/fr/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/hi/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/hr/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/it-it/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/it/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/ja-jp/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/ja/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/ko/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/nl/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/no/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/pl/</loc>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
@@ -691,244 +481,261 @@
   <url>
     <loc>https://pick-up-sign.com/privacy/</loc>
     <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://pick-up-sign.com/en-au/</loc>
+    <loc>https://pick-up-sign.com/pt/</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
   </url>
   <url>
-    <loc>https://pick-up-sign.com/en-sg/</loc>
+    <loc>https://pick-up-sign.com/ru/</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
   </url>
   <url>
-    <loc>https://pick-up-sign.com/en-nz/</loc>
+    <loc>https://pick-up-sign.com/sv/</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
   </url>
   <url>
-    <loc>https://pick-up-sign.com/en-ie/</loc>
+    <loc>https://pick-up-sign.com/tr/</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
   </url>
   <url>
-    <loc>https://pick-up-sign.com/en-gb/</loc>
+    <loc>https://pick-up-sign.com/zh/</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/it-it/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/es-es/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/en-us/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/fr-fr/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/de-de/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/ja-jp/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/sydney-kingsford-smith/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/melbourne-tullamarine/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/auckland/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/dublin/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/istanbul/</loc>
-    <lastmod>2026-05-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/airport-pickup-sign/istanbul/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/airport-pickup-sign/istanbul/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/istanbul-sabiha-gokcen/</loc>
-    <lastmod>2026-05-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/airport-pickup-sign/istanbul-sabiha-gokcen/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/airport-pickup-sign/istanbul-sabiha-gokcen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://pick-up-sign.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://pick-up-sign.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pick-up-sign.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://pick-up-sign.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pick-up-sign.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pick-up-sign.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://pick-up-sign.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://pick-up-sign.com/hr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://pick-up-sign.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://pick-up-sign.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://pick-up-sign.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://pick-up-sign.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pick-up-sign.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://pick-up-sign.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://pick-up-sign.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/"/>
   </url>
   <url>
     <loc>https://pick-up-sign.com/airport-pickup-sign/amsterdam-schiphol/</loc>
-    <lastmod>2026-05-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/airport-pickup-sign/amsterdam-schiphol/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/airport-pickup-sign/amsterdam-schiphol/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/paris-charles-de-gaulle/</loc>
-    <lastmod>2026-05-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/airport-pickup-sign/paris-charles-de-gaulle/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/airport-pickup-sign/paris-charles-de-gaulle/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/frankfurt/</loc>
-    <lastmod>2026-05-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/airport-pickup-sign/frankfurt/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/airport-pickup-sign/frankfurt/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/munich/</loc>
-    <lastmod>2026-05-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/airport-pickup-sign/munich/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/airport-pickup-sign/munich/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/warsaw-chopin/</loc>
-    <lastmod>2026-05-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/airport-pickup-sign/warsaw-chopin/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/airport-pickup-sign/warsaw-chopin/"/>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/amsterdam-schiphol-airport-pickup-sign.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/airport-pickup-sign/athens/</loc>
-    <lastmod>2026-05-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/airport-pickup-sign/athens/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/airport-pickup-sign/athens/"/>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/athens-airport-pickup-sign.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/prague-vaclav-havel/</loc>
-    <lastmod>2026-05-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/airport-pickup-sign/prague-vaclav-havel/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/airport-pickup-sign/prague-vaclav-havel/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/copenhagen-kastrup/</loc>
-    <lastmod>2026-05-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/airport-pickup-sign/copenhagen-kastrup/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/airport-pickup-sign/copenhagen-kastrup/"/>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/london-heathrow/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/singapore-changi/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/new-york-jfk/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/los-angeles-lax/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/rome-fiumicino/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/milan-malpensa/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/airport-pickup-sign/madrid-barajas/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/auckland/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/auckland-airport-pickup-sign.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/airport-pickup-sign/barcelona-el-prat/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/barcelona-el-prat-airport-pickup-sign.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://pick-up-sign.com/blog/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/copenhagen-kastrup/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/copenhagen-kastrup-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/dublin/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/dublin-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/frankfurt/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/frankfurt-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/istanbul-sabiha-gokcen/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/istanbul-sabiha-gokcen-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/istanbul/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/istanbul-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/london-heathrow/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/london-heathrow-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/los-angeles-lax/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/los-angeles-lax-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/madrid-barajas/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/madrid-barajas-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/melbourne-tullamarine/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/melbourne-tullamarine-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/milan-malpensa/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/milan-malpensa-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/munich/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/munich-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/new-york-jfk/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/new-york-jfk-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/paris-charles-de-gaulle/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/paris-charles-de-gaulle-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/prague-vaclav-havel/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/prague-vaclav-havel-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/rome-fiumicino/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/rome-fiumicino-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/singapore-changi/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/singapore-changi-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/sydney-kingsford-smith/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/sydney-kingsford-smith-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/airport-pickup-sign/warsaw-chopin/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/airport-signs/warsaw-chopin-airport-pickup-sign.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
   </url>
   <url>
     <loc>https://pick-up-sign.com/blog/chauffeur-professionalism/</loc>
     <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/chauffeur-professionalism/"/>
@@ -936,63 +743,46 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/en-chauffeur-professionalism.png</image:loc>
-    </image:image>
   </url>
   <url>
-    <loc>https://pick-up-sign.com/it/blog/chauffeur-professionalism/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/it-chauffeur-professionalism.png</image:loc>
-    </image:image>
+    <loc>https://pick-up-sign.com/blog/funny-airport-signs/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://pick-up-sign.com/images/funny-airport-signs/dads-taxi-no-refunds.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/funny-airport-signs/your-bag-went-to-perth.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/funny-airport-signs/the-dog-missed-you-more.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/funny-airport-signs/short-stay-parking-run.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/funny-airport-signs/still-has-my-charger.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/funny-airport-signs/said-pack-light.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/funny-airport-signs/i-brought-snacks.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/funny-airport-signs/mums-favourite.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/funny-airport-signs/14-hours-in-economy.jpg</image:loc></image:image>
+    <image:image><image:loc>https://pick-up-sign.com/images/funny-airport-signs/one-way-ticket-right.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://pick-up-sign.com/es/blog/chauffeur-professionalism/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/es-chauffeur-professionalism.png</image:loc>
-    </image:image>
+    <loc>https://pick-up-sign.com/blog/pickup-sign-etiquette/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
   </url>
   <url>
-    <loc>https://pick-up-sign.com/fr/blog/chauffeur-professionalism/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/fr-chauffeur-professionalism.png</image:loc>
-    </image:image>
+    <loc>https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
   </url>
   <url>
     <loc>https://pick-up-sign.com/de/blog/chauffeur-professionalism/</loc>
     <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/chauffeur-professionalism/"/>
@@ -1000,15 +790,131 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/de-chauffeur-professionalism.png</image:loc>
-    </image:image>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/de/blog/pickup-sign-etiquette/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/es/blog/best-apps-for-airport-chauffeurs-2026/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/es/blog/chauffeur-professionalism/</loc>
+    <lastmod>2026-05-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/es/blog/pickup-sign-etiquette/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/fr/blog/best-apps-for-airport-chauffeurs-2026/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/fr/blog/chauffeur-professionalism/</loc>
+    <lastmod>2026-05-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/fr/blog/pickup-sign-etiquette/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/it/blog/best-apps-for-airport-chauffeurs-2026/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/it/blog/chauffeur-professionalism/</loc>
+    <lastmod>2026-05-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/it/blog/pickup-sign-etiquette/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
+  </url>
+  <url>
+    <loc>https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
   </url>
   <url>
     <loc>https://pick-up-sign.com/ru/blog/chauffeur-professionalism/</loc>
     <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/chauffeur-professionalism/"/>
@@ -1016,95 +922,10 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/chauffeur-professionalism/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/chauffeur-professionalism/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/ru-chauffeur-professionalism.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/blog/pickup-sign-etiquette/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/en-pickup-sign-etiquette.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/it/blog/pickup-sign-etiquette/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/it-pickup-sign-etiquette.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/es/blog/pickup-sign-etiquette/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/es-pickup-sign-etiquette.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/fr/blog/pickup-sign-etiquette/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/fr-pickup-sign-etiquette.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/de/blog/pickup-sign-etiquette/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/de-pickup-sign-etiquette.png</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/pickup-sign-etiquette/"/>
@@ -1112,104 +933,5 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/pickup-sign-etiquette/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/pickup-sign-etiquette/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/ru-pickup-sign-etiquette.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/en-best-apps-for-airport-chauffeurs-2026.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/it/blog/best-apps-for-airport-chauffeurs-2026/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/it-best-apps-for-airport-chauffeurs-2026.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/es/blog/best-apps-for-airport-chauffeurs-2026/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/es-best-apps-for-airport-chauffeurs-2026.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/fr/blog/best-apps-for-airport-chauffeurs-2026/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/fr-best-apps-for-airport-chauffeurs-2026.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/de-best-apps-for-airport-chauffeurs-2026.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/</loc>
-    <lastmod>2026-05-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://pick-up-sign.com/it/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://pick-up-sign.com/es/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://pick-up-sign.com/fr/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://pick-up-sign.com/de/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pick-up-sign.com/ru/blog/best-apps-for-airport-chauffeurs-2026/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/"/>
-      <image:image>
-      <image:loc>https://pick-up-sign.com/og/blog/ru-best-apps-for-airport-chauffeurs-2026.png</image:loc>
-    </image:image>
   </url>
 </urlset>

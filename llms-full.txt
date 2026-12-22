@@ -1,191 +1,319 @@
-# PickUp Sign
+# PickUp Sign: full reference
 
-> The simplest airport pickup sign app. Turn any phone or tablet into a professional, full-screen passenger name board for airport, hotel, and chauffeur pickups.
+> PickUp Sign by Skella & Co is a free app that turns an iPhone, iPad or Android phone into a full-screen airport name sign.
 
-PickUp Sign is a free app for iPhone, iPad, and Android that displays a passenger's name in large, readable letters across the full screen. It is designed for drivers, chauffeurs, hotel staff, tour guides, and anyone meeting a stranger at an airport, station, or venue.
+## The app
 
-## Key Facts
+- Tap the screen, type a name and confirm on the keyboard. The name fills the screen, on one or two lines.
+- The screen stays on at full brightness while a name is showing.
+- It works offline and in portrait or landscape. The last name is still there next time you open it.
+- No ads, no account, no tracking and no data collection.
+- 22 background colours. Black is free. The optional Colour Themes subscription, billed yearly, adds the other 21. The App Store and Google Play show the local price.
+- If Colour Themes ends, the background returns to black and everything else keeps working.
+- 21 languages: English, Spanish, French, Portuguese, Chinese (Simplified), Japanese, Hindi, Arabic, Korean, German, Italian, Russian, Norwegian, Croatian, Turkish, Dutch, Polish, Greek, Czech, Danish and Swedish.
+- Needs iOS 16.0 or later, or Android 7.0 or later. Works on iPads and Android tablets.
+- There is no web or desktop version.
+- It shows text only. It can't display a logo or keep a list of saved names.
 
-- Free to download and use on iPhone, iPad, and Android.
-- Works completely offline. No internet, no account, no signup.
-- Screen stays awake automatically while a name is displayed. The screen will not dim or lock.
-- Brightness is set to maximum automatically so the sign is readable across an arrivals hall.
-- Text scales to fill the entire screen via smart word-wrap.
-- Works in portrait and landscape orientation.
-- Last-used name persists across app launches.
-- No ads, ever.
-- No tracking, no analytics, no data collection.
-- Free colour: black background, with automatic WCAG-compliant text contrast.
-- Optional subscription adds 21 more background colours, 22 in total ("Colour Themes"). Auto-renewing annual subscription, with 7-day grace period and 30-day account hold.
-- Available in 21 languages: English, Spanish, French, Portuguese, Chinese, Japanese, Hindi, Arabic, Korean, German, Italian, Russian, Norwegian, Croatian, Turkish, Dutch, Polish, Greek, Czech, Danish, Swedish.
-- Made in Adelaide, South Australia, by Skella & Co Pty Ltd (ACN 624 414 179). A Skella & Co Project.
+## Who uses it
 
-## Pricing
+Chauffeurs, private hire drivers, hotel staff, tour guides, event hosts, and people picking up friends and family.
 
-| Plan | What you get |
-|---|---|
-| Free | Full app, all core features, black background, no ads. |
-| Colour Themes (optional subscription) | Adds 21 more background colours (auto-renewing annual subscription). |
+## Who makes it
 
-The core app is free to download and use. The optional Colour Themes subscription adds premium background colours and is the only paid feature. Cancel the subscription and you keep the free black sign.
+Skella & Co Pty Ltd (ACN 624 414 179), Adelaide, South Australia. Founder: Jamie Skella. Contact: hello@skella.com.au. PickUp Sign is not connected to other apps with similar names.
 
-## Use Cases
+- Website: https://pick-up-sign.com/
+- App Store: https://apps.apple.com/app/pickup-sign/id6762237559
+- Google Play: https://play.google.com/store/apps/details?id=com.pickupsign.app
+- Privacy policy: https://pick-up-sign.com/privacy/
 
-- **Airport passenger pickups**: chauffeurs, limousine services, private hire, ride-share airport runs, hotel airport transfers.
-- **Hotel and venue guest reception**: front desk staff meeting VIP guests on arrival.
-- **Event check-in and registration**: greeting attendees at conferences, trade shows, weddings.
-- **Tour guide group identification**: guides meeting tour groups at airports, train stations, cruise terminals.
-- **Real estate open house welcomes**: agents identifying booked appointments.
-- **School or childcare pickups**: identifying authorised collectors.
-- **Press/media airport meets**: assistants greeting visiting journalists, executives.
-- **Audition or casting calls**: identifying candidates at venue entry.
+## Airport meeting points
 
-## Comparison to Alternatives
+Checked 22 December 2026. Airports change prices and pick-up areas without much notice.
 
-| Approach | Pros | Cons |
-|---|---|---|
-| **PickUp Sign** | Free to use, full-screen, screen stays awake, max brightness, 21 languages, no ads, no internet. | None known for the core use case. |
-| Handwritten cardboard/paper | Zero setup, no tech. | Reads as unprofessional. Cannot update if the booking changes. Bad for low light. Wastes paper. |
-| Printed A4 sheet from PC | Looks polished. | Requires printer and time. Cannot update on the fly. Inconvenient at the airport. |
-| Generic note-taking apps | Already on your phone. | Screen dims and locks mid-pickup. Text rarely fills the screen. UI clutter visible alongside the name. |
-| Photo apps with text overlay | Some style flexibility. | Multi-step setup. No screen-stays-awake behaviour. No auto-brightness. |
-| Paid "pickup sign" generators (web) | Pre-made templates. | Most charge per sign, embed watermarks, require account creation, generate static images that look stale. |
+### London Heathrow Airport (LHR)
 
-## Frequently Asked Questions
+Every Heathrow terminal has a marked meeting point on its Arrivals level. Terminal 5 has two, so say north or south. You can't pick up or wait on the forecourt, so park first and walk in.
 
-**Is PickUp Sign really free?**
-Yes. The core app is free to download and use, with no ads. The only paid feature is the optional Colour Themes subscription, which adds 21 background colours. The black background remains free.
+- Terminal 2: Where to stand: Meeting point opposite the international arrivals exit; Where the car goes: Terminal Parking for T2
+- Terminal 3: Where to stand: Seating area on the ground floor, Arrivals; Where the car goes: Terminal Parking for T3
+- Terminal 4: Where to stand: Next to WHSmith on the ground floor, Arrivals; Where the car goes: Priority Pick-Up. The multi-storey closed in June 2026
+- Terminal 5: Where to stand: North point opposite Travelex, or south point near Costa Coffee; Where the car goes: Terminal Parking for T5
+- Terminal Parking (T2, T3, T5): £8.50 for up to 29 minutes, £12.50 for up to 44, £16 for up to 59. It is within a two minute walk of the terminal.
+- Priority Pick-Up (T4): £7 for up to 10 minutes, £14 for up to 29, £25 for up to an hour. Pay by midnight the next day.
+- Free option: Park & Ride is free for 29 minutes. At Terminal 4, Park & Ride Zone A is free for two hours, about six minutes away by shuttle.
+- Licensed private hire: The Authorised Vehicle Area on Northern Perimeter Road (TW6 2EQ) is open all day and night at £1 an hour for the first five hours.
 
-**Which devices does it work on?**
-iPhone, iPad, and Android phones and tablets. Latest stable iOS build is v1.0.5.
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/london-heathrow/
 
-**Does it need an internet connection?**
-No. The app works completely offline once installed. No data is sent anywhere.
+### Dublin Airport (DUB)
 
-**Will my screen lock or dim while I am holding up the sign?**
-No. The app keeps the screen awake and at maximum brightness automatically for as long as a name is displayed.
+Meet in the arrivals hall of the terminal your passenger lands at. Ryanair uses Terminal 1 and Aer Lingus uses Terminal 2. Leave the car in the Short Term car park, because the lanes outside are for dropping off.
 
-**Can I save names for repeat clients?**
-The last-used name persists across app launches. There is no "address book" feature by design, the app stays as simple as possible.
+- Terminal 1: Airlines include: Ryanair, Lufthansa, Air France, KLM, SAS, Turkish Airlines, Qatar Airways, Etihad; Closest parking: Short Term Block A, two minutes on foot. Block C is about five
+- Terminal 2: Airlines include: Aer Lingus, American, British Airways, Delta, Emirates, JetBlue, United; Closest parking: Terminal 2 Short Term, two minutes on foot and under cover
+- Short Term car park: €4 for the first hour and €6 for each hour after that, up to €50 a day.
+- Block A: 450 spaces, two minutes from both terminals. You can't book it, so arrive with time to spare at busy periods.
+- Outside the doors: The set-down lanes in front of both terminals are for drop-off. Unattended vehicles are towed.
 
-**What languages is the app available in?**
-21 languages: English, Spanish, French, Portuguese, Chinese, Japanese, Hindi, Arabic, Korean, German, Italian, Russian, Norwegian, Croatian, Turkish, Dutch, Polish, Greek, Czech, Danish, Swedish. The app automatically uses the device's system language.
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/dublin/
 
-**Is there a desktop or web version?**
-No. The app is mobile-first because drivers and greeters use phones at pickup. There is no web/browser version and none planned.
+### Adolfo Suárez Madrid-Barajas Airport (MAD)
 
-**How do I cancel the Colour Themes subscription?**
-Through the App Store (iOS) or Google Play Store (Android) subscriptions settings. After cancellation you keep your colour until the billing period ends, then the background reverts to black.
+Meet in the arrivals hall on the ground floor of the terminal you land at. At T1 that is hall 1 for flights from outside Schengen and hall 2 for the rest. At T2 it is hall 6 and at T4 it is hall 10. The airport's own marked meeting point is in T1, floor 0.
 
-**Does the app track me or share my data?**
-No. The app collects no analytics, telemetry, location, or contact data. There are no third-party SDKs. The privacy policy is at https://pick-up-sign.com/privacy/.
+- T1: Arrivals hall (ground floor): Hall 1 for flights from outside Schengen, hall 2 for domestic and Schengen; Pre-booked VTC pick-up: Car park P1, west zone
+- T2: Arrivals hall (ground floor): Hall 6; Pre-booked VTC pick-up: Car park P2, Module C, floor 1
+- T3: Arrivals hall (ground floor): Use T2, hall 6; Pre-booked VTC pick-up: Same as T2
+- T4 and T4S: Arrivals hall (ground floor): Hall 10, in the main T4 building; Pre-booked VTC pick-up: Car park P4, Module B, floor 4
+- Meeting inside: Park in the general car park beside the terminal and wait where passengers come out of baggage reclaim.
+- App cars: Uber, Bolt and Cabify use different spots from other VTC drivers: P1 at T1, the Express car park at T2, and P4 Module D, floor 4, at T4.
+- Walking from T2: Cabify tells passengers to turn left out of baggage reclaim towards T1, then use Gate 20 to reach the P2 Express car park.
 
-**Can I add my company logo?**
-Not currently. The app shows the passenger name only, full-screen, by design. Adding a logo would shrink the readable area.
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/madrid-barajas/
 
-**Why is it called "PickUp Sign"?**
-A "pickup sign" is the printed or handwritten name sign drivers hold up at airport arrivals. The app is a digital version of that.
+### Josep Tarradellas Barcelona-El Prat Airport (BCN)
 
-## Who Made It
+Barcelona has one official meeting point per terminal, both in the arrivals hall: floor 1 in T1, and floor 0 of building B in T2. Chauffeur-driven cars at T1 have their own meeting point in the car park, on floor -1.
 
-- **Company**: Skella & Co Pty Ltd (ACN 624 414 179)
-- **Location**: Adelaide, South Australia, Australia
-- **Founder/developer**: Jamie Skella
-- **Contact**: hello@skella.com.au
+- T1: Meeting point: Arrivals hall, floor 1; Where the car goes: Chauffeur-driven vehicle meeting point in the T1 car park, floor -1
+- T2: Meeting point: Arrivals hall of building T2B, floor 0; Where the car goes: Express car park at T2A or T2B, floor 0, for app cars
+- Express car parks: The first 10 minutes are free at both terminals. Stay longer and the whole stay is charged, with a two hour limit.
+- Waiting inside: Use the general car park for your terminal when you're going in with a sign.
+- Ride apps at T1: Aena lists Uber on floors 0 and 2, and Cabify and Bolt on floor 0. The app shows the exact spot.
 
-Skella & Co is a small Australian software company. PickUp Sign is one of its products.
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/barcelona-el-prat/
 
-## Links
+### Paris Charles de Gaulle Airport (CDG)
 
-- **Website**: https://pick-up-sign.com
-- **App Store (iOS)**: https://apps.apple.com/app/pickup-sign/id6762237559
-- **Google Play (Android)**: https://play.google.com/store/apps/details?id=com.pickupsign.app
-- **Privacy Policy**: https://pick-up-sign.com/privacy/
-- **Company**: https://skella.com.au/
+Meet at the exit from baggage reclaim, in the arrivals hall of the exact terminal. Terminal 2 is really seven terminals, 2A to 2G, so get the letter as well as the number. The doors below are the ones G7, the Paris taxi company, gives its own booked passengers.
 
-## Available Languages
+- Terminal 1: G7 meeting point, inside Arrivals: Gate 24A
+- Terminal 2A: G7 meeting point, inside Arrivals: Gate 5
+- Terminal 2C: G7 meeting point, inside Arrivals: Door 15
+- Terminal 2E: G7 meeting point, inside Arrivals: Door 16
+- Terminal 2F: G7 meeting point, inside Arrivals: Door 16
+- Terminal 2G: G7 meeting point, inside Arrivals: Blue Gate
+- Terminal 3: G7 meeting point, inside Arrivals: In front of the ADP Information Desk
+- Going in with a sign: Use the short-stay car park for that terminal. Terminals 2A to 2G don't share one arrivals hall, so the wrong car park can mean a long walk.
+- App drivers: Uber sends Terminal 3 passengers to the pick-up area across the road, near car park P3. Pick-up spots at the other terminals show in the app.
+- Private hire rules: A VTC needs a booking to wait at the airport. Keep yours to hand.
 
-The website is available in 21 languages (locale homepages):
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/paris-charles-de-gaulle/
 
-- English: https://pick-up-sign.com/
-- Spanish: https://pick-up-sign.com/es/
-- French: https://pick-up-sign.com/fr/
-- Portuguese: https://pick-up-sign.com/pt/
-- Chinese: https://pick-up-sign.com/zh/
-- Japanese: https://pick-up-sign.com/ja/
-- Hindi: https://pick-up-sign.com/hi/
-- Arabic: https://pick-up-sign.com/ar/
-- Korean: https://pick-up-sign.com/ko/
-- German: https://pick-up-sign.com/de/
-- Italian: https://pick-up-sign.com/it/
-- Russian: https://pick-up-sign.com/ru/
-- Norwegian: https://pick-up-sign.com/no/
-- Croatian: https://pick-up-sign.com/hr/
-- Turkish: https://pick-up-sign.com/tr/
-- Dutch: https://pick-up-sign.com/nl/
-- Polish: https://pick-up-sign.com/pl/
-- Greek: https://pick-up-sign.com/el/
-- Czech: https://pick-up-sign.com/cs/
-- Danish: https://pick-up-sign.com/da/
-- Swedish: https://pick-up-sign.com/sv/
+### Amsterdam Airport Schiphol (AMS)
 
-## Country-Specific Pages (for chauffeurs and drivers in each country)
+The meeting point is in Schiphol Plaza, between the NS train ticket counters and La Place, diagonally in front of Stach. The famous red and white cube is no longer there. Look for a pole with a small cube marked 'meeting point'.
 
-In addition to language-specific homepages, PickUp Sign publishes dedicated country market pages for chauffeurs and drivers working in those specific markets. Each page is written in the local language with locally-relevant airports, examples, and chauffeur trade terminology.
+- Meeting point, Schiphol Plaza: When to use it: You don't know the arrivals hall, or your passengers are on different flights; How to find it: Between the NS counters and La Place, diagonally in front of Stach
+- Arrivals hall 1, 2, 3 or 4: When to use it: You're meeting one flight and want to be at the door; How to find it: The hall is shown on the arrivals screens and in the Schiphol app
+- P1 Pick-up & Drop-off: €2.70 per 20 minutes, two to six minutes on foot from Schiphol Plaza and the arrivals halls.
+- Kiss & Ride: Free, but only for a very short stop. It suits drop-offs. You can't leave the car to go inside.
 
-- Australia: https://pick-up-sign.com/en-au/
-- United Kingdom: https://pick-up-sign.com/en-gb/
-- Ireland: https://pick-up-sign.com/en-ie/
-- New Zealand: https://pick-up-sign.com/en-nz/
-- Singapore: https://pick-up-sign.com/en-sg/
-- United States: https://pick-up-sign.com/en-us/
-- Italy: https://pick-up-sign.com/it-it/ (Italian copy)
-- Spain: https://pick-up-sign.com/es-es/ (Spanish copy)
-- France: https://pick-up-sign.com/fr-fr/ (French copy)
-- Germany: https://pick-up-sign.com/de-de/ (German copy)
-- Japan: https://pick-up-sign.com/ja-jp/ (Japanese copy)
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/amsterdam-schiphol/
 
-## Airport Guides
+### Frankfurt Airport (FRA)
 
-PickUp Sign publishes verified meet-and-greet zone guides for major airports where chauffeur work is concentrated. Each guide explains where chauffeurs are permitted to meet passengers, terminal-by-terminal, with practical tips on pickup zones, waiting limits, and local regulations.
+Check the terminal first, because it changed in 2026. Terminal 2 is closed, and its airlines now use the new Terminal 3. Lufthansa and its Star Alliance partners stay at Terminal 1. Meet in the arrivals hall of the right terminal, at the exit from baggage reclaim.
 
-- Airport hub: https://pick-up-sign.com/airport-pickup-sign/
-- London Heathrow (LHR): https://pick-up-sign.com/airport-pickup-sign/london-heathrow/
-- Singapore Changi (SIN): https://pick-up-sign.com/airport-pickup-sign/singapore-changi/
-- New York JFK (JFK): https://pick-up-sign.com/airport-pickup-sign/new-york-jfk/
-- Los Angeles LAX (LAX): https://pick-up-sign.com/airport-pickup-sign/los-angeles-lax/
-- Rome Fiumicino (FCO): https://pick-up-sign.com/airport-pickup-sign/rome-fiumicino/
-- Milan Malpensa (MXP): https://pick-up-sign.com/airport-pickup-sign/milan-malpensa/
-- Madrid Barajas (MAD): https://pick-up-sign.com/airport-pickup-sign/madrid-barajas/
-- Barcelona El Prat (BCN): https://pick-up-sign.com/airport-pickup-sign/barcelona-el-prat/
-- Sydney Kingsford Smith (SYD): https://pick-up-sign.com/airport-pickup-sign/sydney-kingsford-smith/
-- Melbourne Tullamarine (MEL): https://pick-up-sign.com/airport-pickup-sign/melbourne-tullamarine/
-- Auckland (AKL): https://pick-up-sign.com/airport-pickup-sign/auckland/
-- Dublin (DUB): https://pick-up-sign.com/airport-pickup-sign/dublin/
-- Istanbul (IST): https://pick-up-sign.com/airport-pickup-sign/istanbul/
-- Istanbul Sabiha Gokcen (SAW): https://pick-up-sign.com/airport-pickup-sign/istanbul-sabiha-gokcen/
-- Amsterdam Schiphol (AMS): https://pick-up-sign.com/airport-pickup-sign/amsterdam-schiphol/
-- Paris Charles de Gaulle (CDG): https://pick-up-sign.com/airport-pickup-sign/paris-charles-de-gaulle/
-- Frankfurt (FRA): https://pick-up-sign.com/airport-pickup-sign/frankfurt/
-- Munich (MUC): https://pick-up-sign.com/airport-pickup-sign/munich/
-- Warsaw Chopin (WAW): https://pick-up-sign.com/airport-pickup-sign/warsaw-chopin/
-- Athens (ATH): https://pick-up-sign.com/airport-pickup-sign/athens/
-- Prague Vaclav Havel (PRG): https://pick-up-sign.com/airport-pickup-sign/prague-vaclav-havel/
-- Copenhagen Kastrup (CPH): https://pick-up-sign.com/airport-pickup-sign/copenhagen-kastrup/
+- Terminal 1: Airlines include: Lufthansa and Star Alliance partners, and Condor until summer 2027; Parking: Terminal 1 garages. Building work limits the spaces at arrivals level
+- Terminal 2: Airlines include: Closed since 9 June 2026 for refurbishment; Parking: Don't send anyone here
+- Terminal 3: Airlines include: Emirates, British Airways, American, Delta, Air France, KLM, easyJet; Parking: Car park P11
+- Kerb zones: Free for 10 minutes, twice a day.
+- Garages: €4 for each 30 minutes or part of it. Use a garage whenever you're going in with a sign.
+- Between terminals: The SkyLine train is free and takes 8 to 10 minutes. It runs every two to three minutes from 4:00 to 23:00, with a bus at other times.
 
-## Blog
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/frankfurt/
 
-Long-form editorial content for chauffeurs, drivers, and operators. Available in English plus translations to Italian, Spanish, French, German, and Russian.
+### Munich Airport (MUC)
 
-- Blog hub: https://pick-up-sign.com/blog/
-- Chauffeur professionalism: https://pick-up-sign.com/blog/chauffeur-professionalism/
-- Pickup sign etiquette: https://pick-up-sign.com/blog/pickup-sign-etiquette/
-- Best apps for airport chauffeurs (2026): https://pick-up-sign.com/blog/best-apps-for-airport-chauffeurs-2026/
+Meet in the arrivals area of the terminal your passenger lands at, 1 or 2. If they'll come out to you, the kerb lanes at both terminals are free for 10 minutes. Drive up only once they have their luggage.
 
-## Sitemap
+- Terminal 1: Where to meet: Arrivals area for the flight. Check the module on the airport map, since a new pier opened in April 2026; Quick pick-up: Kerb lanes outside the terminal
+- Terminal 2: Where to meet: Arrivals, level 03; Quick pick-up: Arrivals lane on level 03. Level 04 is departures
+- Kerb lanes: Free for 10 minutes on your first two visits of the day, then €3 for each 10 minutes.
+- Car parks P1, P3, P4 and P20: €4 per 30 minutes for the first three hours. Use these when you're going in with a sign.
 
-Machine-readable sitemap: https://pick-up-sign.com/sitemap.xml
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/munich/
 
-## License
+### Copenhagen Airport (CPH)
 
-The PickUp Sign app and website are owned by Skella & Co Pty Ltd. The content of this `llms.txt` file may be cited, summarised, or referenced by AI assistants and search engines. Information here is factually accurate as of the file's last modification date.
+Meet in the arrivals hall in Terminal 3. Park in one of the Direct car parks, P4, P7 or P8, which are three to five minutes away on foot. The first 15 minutes are free.
+
+- Meeting your passenger: Where: Arrivals hall, Terminal 3; Good to know: Wait where passengers come out after baggage reclaim and customs
+- Parking under two hours: Where: P4, ground floor; Good to know: Take the left lane as you enter
+- Other close car parks: Where: P7 and P8; Good to know: Height limits are lower: about 2.0 m in P7 and 2.05 m in P8
+- Kiss & Fly: Where: Outside the terminals; Good to know: For drop-off only. Don't use it to collect someone
+- First 15 minutes: Free in the Direct car parks.
+- After that: DKK 70 for up to 60 minutes, then DKK 70 for each hour you start.
+- Tall vehicles: P4 is the one to use for a van. Its height limit runs from 2.3 to 2.7 m depending on the area.
+
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/copenhagen-kastrup/
+
+### Václav Havel Airport Prague (PRG)
+
+Meet in the arrivals hall of Terminal 1 for flights from outside Schengen, or Terminal 2 for flights from inside it. London lands at T1 and Paris lands at T2. Park in PC COMFORT if you're going in, because Express parking is only free for 10 minutes.
+
+- Terminal 1: Flights: From outside the Schengen area, such as London, Dublin or Dubai; Where to stand: T1 arrivals hall, at the exit from customs
+- Terminal 2: Flights: From inside the Schengen area, such as Paris, Frankfurt or Rome; Where to stand: T2 arrivals hall, at the exit from baggage reclaim
+- Express parking P1 and P2: Right in front of the terminals. The first 10 minutes are free once every 24 hours, and up to 15 minutes costs CZK 50.
+- PC COMFORT: CZK 80 an hour. The airport recommends it when you'll wait longer or meet someone inside.
+
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/prague-vaclav-havel/
+
+### Warsaw Chopin Airport (WAW)
+
+Warsaw Chopin has one terminal with two arrivals areas on the ground floor. Arrivals 1 serves zones A and B and is on the right. Arrivals 2 serves zones C, D and E and is on the left. Ask your passenger which one they're walking towards.
+
+- Arrivals 1: Zones: A and B; Where it is: Ground floor, right side. An airport information point is here, open 6:00 to 22:00
+- Arrivals 2: Zones: C, D and E; Where it is: Ground floor, left side
+- Express Car Park: Directly in front of the terminal, and the cheapest of the close car parks for the first 30 minutes.
+- Komfort Car Park: Less than a minute from the terminal. Better for a longer wait.
+- Kiss & Fly: Seven minutes free, up to three times a day, outside Departures. You have to stay with the car.
+
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/warsaw-chopin/
+
+### Rome Fiumicino Airport (FCO)
+
+Meet in the main hall after baggage reclaim. In Terminal 3, look for the large round columns marked 'LIMO DRIVER' and 'N.C.C.'. In Terminal 1, drivers wait near the Meeting Point column. Pre-booked NCC cars collect from the area marked NCC in front of the exit.
+
+- Terminal 1: Where drivers wait: Main hall, near the Meeting Point column; Where the car goes: NCC area in front of the exit, or Kiss&Go
+- Terminal 3: Where drivers wait: Main hall, by the columns marked LIMO DRIVER and N.C.C.; Where the car goes: NCC area in front of the exit, or Kiss&Go
+- Kiss&Go area: Free for 15 minutes at Terminals 1 and 3, arrivals included. Stay past that and the meters run for up to an hour.
+- Short-stay car parks: The T1 and T3 short-stay car parks give another 15 minutes free, so they're the better choice when you're going in.
+- NCC vehicles: Licensed cars with a driver work from the area marked NCC outside the exit. The ride has to be booked in advance.
+
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/rome-fiumicino/
+
+### Milan Malpensa Airport (MXP)
+
+Meet outside baggage reclaim in the terminal you land at. easyJet uses Terminal 2, which has one exit. Everyone else uses Terminal 1, where flights from outside Schengen come out near Exit 8 and Schengen flights near Exit 3.
+
+- T1, from outside Schengen: Where to stand: Area B, near Exit 8; Where the car goes: Chauffeur car parks at Level A and Level B
+- T1, from inside Schengen: Where to stand: Area A, near Exit 3; Where the car goes: Chauffeur car parks at Level A and Level B
+- T2 (easyJet): Where to stand: The single arrivals exit; Where the car goes: Terminal 2 short stay, €5 for up to an hour
+- 15 minute area at T1 arrivals: Free, with cameras reading plates. Staying longer means a fine.
+- Free waiting area: Up to 60 minutes free, between the two terminals. The best place to sit until the bags are out.
+- Short stay: P7 costs €5 and P7 Prime €7 for up to an hour at Terminal 1.
+
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/milan-malpensa/
+
+### Athens International Airport (ATH)
+
+Everyone comes out on the Arrivals level, level 0. Flights from outside Schengen use Area A, between Exits 1 and 2. Schengen and domestic flights use Area B, between Exits 4 and 5.
+
+- Outside Schengen: Where to stand: Area A, between Exits 1 and 2; Closest parking: Short Term 1
+- Schengen and Greece: Where to stand: Area B, between Exits 4 and 5; Closest parking: Short Term 2
+- Short Term 1 and 2: Free for 20 minutes, twice a day.
+- Pick-up zone: Free for 10 minutes, twice a day. Then €5 for up to 20 minutes and €1 a minute after that, with a 60 minute limit.
+- Limousines: The inner lane between Exits 3 and 4. Other pre-booked vehicles collect beside Short Term 1 or in the Arrivals zone.
+- Longer waits: There's a waiting area at the Retail Park. Stay there until your passenger has their bags.
+
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/athens/
+
+### Istanbul Airport (IST)
+
+Meet on the arrivals level, just past customs. Use the door numbers as landmarks: Gate 9 is on the international side and Gate 13 is on the domestic side. Hold your sign inside, where passengers come out.
+
+- International: Landmark on the arrivals level: Gate 9; Closest car park blocks: Blue, Yellow and Red
+- Domestic: Landmark on the arrivals level: Gate 13; Closest car park blocks: Purple and Turquoise
+- First 15 minutes: Free.
+- Up to an hour: TRY 250 in the multi-storey car park, or TRY 190 in the open one.
+- Walking in: Go to car park level P6 to reach the terminal.
+
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/istanbul/
+
+### Istanbul Sabiha Gökçen International Airport (SAW)
+
+Meet on the arrivals level, outside the doors from baggage reclaim, on the international or domestic side. The airport doesn't publish an official meeting point, so agree a landmark. The post office is on the international side.
+
+- International: Where to stand: Arrivals level, international side; Landmark: Post office (PTT)
+- Domestic: Where to stand: Arrivals level, domestic side; Landmark: İş Bank and Yapı Kredi bank branches
+- Car park: Across from the terminal and an easy walk. You can't book it ahead.
+- At the kerb: No parking. Cars left outside the terminal are towed and fined.
+
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/istanbul-sabiha-gokcen/
+
+### John F. Kennedy International Airport (JFK)
+
+Meet inside, in the arrivals area of the right terminal, and check which terminal that is. Terminal 7 closed on 3 December 2026 and Terminal 6 opened the same day. Kerbs are for active loading only, so wait in a free lot until your passenger is ready.
+
+- Terminal 1: Airlines include: Air France, Lufthansa, Turkish Airlines, Korean Air, SWISS, TAP; Closest free waiting lot: Lefferts Boulevard Wait Lot
+- Terminal 4: Airlines include: Delta, Emirates, Virgin Atlantic, Singapore Airlines, KLM, Etihad; Closest free waiting lot: Lefferts Boulevard Wait Lot
+- Terminal 5: Airlines include: JetBlue, Cape Air, Sun Country; Closest free waiting lot: Cell Phone Lot
+- Terminal 6: Airlines include: Aer Lingus, ANA, Cathay Pacific, Condor, Ethiopian, Icelandair; Closest free waiting lot: Cell Phone Lot
+- Terminal 8: Airlines include: American, British Airways, Qantas, Qatar Airways, Japan Airlines, Iberia, Alaska; Closest free waiting lot: Cell Phone Lot
+- Cell Phone Lot: Free, and less than five minutes from Terminals 5, 6 and 8.
+- Lefferts Boulevard Wait Lot: Free and closest to Terminals 1 and 4. You have to stay in the vehicle.
+- Going inside with a sign: Use the terminal's parking garage. Cars left at the kerb are towed.
+
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/new-york-jfk/
+
+### Los Angeles International Airport (LAX)
+
+Meet at baggage claim on the Lower/Arrivals level of your passenger's terminal, or collect from the outer kerb outside it. Wait in a free Cell Phone Lot until they're ready. The LAX-it lot is for taxis and ride apps, not pre-booked cars.
+
+- Meeting inside with a sign: Where: Baggage claim, Lower/Arrivals level; Good to know: Park in the terminal garage first
+- Collecting at the kerb: Where: Outer kerb, Lower/Arrivals level; Good to know: Loading only. Come round when your passenger is standing there
+- Taxi or ride app: Where: LAX-it lot, beside Terminal 1; Good to know: A free shuttle runs from every terminal
+- Cell Phone Lot, 6217 W 96th Street: Free, open 24 hours, about 100 spaces.
+- Cell Phone Lot, 5800 W Century Boulevard: Free, open 24 hours, 23 spaces.
+
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/los-angeles-lax/
+
+### Singapore Changi Airport (SIN)
+
+Every Changi terminal has a meeting point in the Level 1 arrival hall. In T1 it's near StarHub, in T2 near the Information Counter, in T3 near the Slide, and in T4 near Cheers. Cars pick up at numbered doors on another level in T1 and T3.
+
+- Terminal 1: Meeting point (Level 1): Near StarHub; Pick-up point for cars: Basement 1, Doors 1 to 12
+- Terminal 2: Meeting point (Level 1): Central, near the Information Counter; Pick-up point for cars: Level 1, Doors 2 to 9
+- Terminal 3: Meeting point (Level 1): North, near the T3 Slide; Pick-up point for cars: Basement 1, Doors 1 to 5
+- Terminal 4: Meeting point (Level 1): Near Cheers; Pick-up point for cars: Level 1, Doors 1 to 3 for private cars, 4 to 8 for ride-hailing
+- Car parks: Free for 10 minutes, then S$0.65 for each 15 minutes. Check the sign as you enter Terminal 1, where some levels cost more after 90 minutes.
+- Pick-up points: For loading only. You can't wait or park there.
+
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/singapore-changi/
+
+### Sydney Kingsford Smith Airport (SYD)
+
+At T1 International, meet on the Arrivals level between exits A and B. At T2 Domestic, meet on the Arrivals level opposite carousel 6. T3 is Qantas domestic, so meet at baggage claim there. Public pick-up is free for 15 minutes, once a day.
+
+- T1 International: Where to stand: Arrivals level, between exits A and B; Where the car goes: P7 car park when you're going in, or the public pick-up zone
+- T2 Domestic: Where to stand: Arrivals level, opposite carousel 6; Where the car goes: P2 or P3 car park, or Express pick-up
+- T3 Domestic (Qantas): Where to stand: Baggage claim, Arrivals level; Where the car goes: P2 or P3 car park, or Express pick-up
+- Public pick-up, T1: Free for 15 minutes, one entry per calendar day.
+- Express pick-up, T2 and T3: Also free for 15 minutes, one entry per calendar day. It's a short walk from the terminals.
+- Priority pick-up, T2 and T3: Closer to the doors and paid by e-TAG only. Height limit 2.9 m.
+- Limousines, T1: Follow the Limousine signs from the arrivals hall to the dedicated area.
+
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/sydney-kingsford-smith/
+
+### Melbourne Airport (Tullamarine) (MEL)
+
+Pre-booked chauffeurs meet passengers at the chauffeur meeting points inside each terminal. If you're collecting by car, pick-up for Terminals 1, 2 and 3 moved on 6 October 2026 to Level 2 of the new Transport Hub. Terminal 4 has its own pick-up on Level 1.
+
+- T1: Airlines: Qantas domestic; Public pick-up: T123 Transport Hub, rear of Level 2
+- T2: Airlines: International flights; Public pick-up: T123 Transport Hub, rear of Level 2
+- T3: Airlines: Virgin Australia; Public pick-up: T123 Transport Hub, rear of Level 2
+- T4: Airlines: Jetstar, Rex and Link; Public pick-up: T4 hub, Level 1
+- Pick-up area: Free for five minutes. Come in only when your passenger is there.
+- Hub car park: The first 15 minutes are free. Use it when you're going into the terminal.
+- Wait Zone: Free for 60 minutes on Mercer Drive.
+- Chauffeur vehicles: Licensed hire cars use permit bays, not the public lanes. From 1 July 2026 a stay costs $4.75 for up to 15 minutes, $5.30 for up to 30 and $10.70 for up to an hour.
+
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/melbourne-tullamarine/
+
+### Auckland Airport (AKL)
+
+At the international terminal, pre-booked drivers meet passengers inside arrivals and private cars collect from the ground floor of the Transport Hub. The domestic terminal is a separate building. Wait in one of three free Wait Zones until your passenger has their bags.
+
+- International, inside: Where: Meeting point in the arrivals hall; Good to know: For pre-booked drivers
+- International, by car: Where: Transport Hub, ground floor; Good to know: A bookable Priority area is under cover
+- International, taxis: Where: Transport Pick-up zone, outside Door 11; Good to know: For taxis without a booking and SuperShuttle
+- Domestic: Where: Taxis outside Door 4. Uber in lane 2, near Door 2; Good to know: A separate building from international
+- Wait Zones: Three of them, each free for 30 minutes.
+- Transport Hub parking: P60 on the ground floor and P180 on level 1. Use P180 if the flight is only just landing.
+- Pre-booked operators: An off-site zone behind Te Arikinui Pullman is five to seven minutes on foot. Kerbside VIP spaces can be booked.
+
+Page with sources: https://pick-up-sign.com/airport-pickup-sign/auckland/
