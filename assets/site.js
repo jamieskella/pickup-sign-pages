@@ -72,6 +72,7 @@
   layout();
   addEventListener('scroll', place, { passive: true });
   addEventListener('resize', layout);
+  addEventListener('load', layout);
   if ('ResizeObserver' in window) new ResizeObserver(layout).observe(document.body);
 
   /* section links go straight there, rather than running through everything in between */

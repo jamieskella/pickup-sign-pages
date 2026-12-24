@@ -502,9 +502,10 @@
     } else if (level > best && ++steady > 3) { steady = 0; climbed = true; level--; }
     if (level !== was) { seen = 1500; size(); }
   }
+  var boxW = 0, boxH = 0;
   function size() {
     small = innerWidth < 760;
-    var d = Math.min(devicePixelRatio || 1, SHARP[level] * (small ? 1.15 : 1)), w = canvas.clientWidth, h = canvas.clientHeight;
+    var d = Math.min(devicePixelRatio || 1, SHARP[level] * (small ? 1.15 : 1)), w = boxW = canvas.clientWidth, h = boxH = canvas.clientHeight;
     W = Math.max(1, Math.round(w * d)); H = Math.max(1, Math.round(h * d));
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
     measure();
@@ -731,7 +732,10 @@
   addEventListener('scroll', wake, { passive: true });
   addEventListener('resize', function () { size(); wake(); });
   document.addEventListener('visibilitychange', wake);
-  if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); wake(); }).observe(document.body);
+  // Safari can run this before the styles arrive, when the canvas is still 300 by 150, so its size is followed rather than read once
+  function fit() { if (canvas.clientWidth !== boxW || canvas.clientHeight !== boxH) size(); else measure(); wake(); }
+  if ('ResizeObserver' in window) { var watch = new ResizeObserver(fit); watch.observe(document.body); watch.observe(canvas); }
+  addEventListener('load', fit); addEventListener('pageshow', fit);
   if (matchMedia('(hover: hover)').matches) {
     addEventListener('pointermove', function (e) {
       pointer = [e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2]; if (!lastU || !cur) return;
