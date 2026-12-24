@@ -122,7 +122,7 @@ All pages include `hreflang` tags; `x-default` → English. Each locale is self-
 - **Google Search Console:** meta tag `content="ejWFzr8iY0uzBv1Js8k1pKQPFldJk3htjXQhQB-CeZg"` — do not remove.
 - **Bing Webmaster Tools:** meta tag `content="299649B124E5D9AF5DEA553996F388E9"` — do not remove.
 - **GSC "Alternative page with proper canonical tag"** for `/<locale>/index.html` URLs is expected and benign. GitHub Pages returns 200 for both `/<locale>/` and `/<locale>/index.html`; canonical points to the clean path; Google honours it. No action needed.
-- OG image: `og-image-v3.jpg` (1200×630). If replacing, bump the filename suffix (`v4`, etc.) — do not overwrite in place. Social platforms cache by URL.
+- OG image: `og-image-v4.jpg` (1200×630). If replacing, bump the filename suffix (`v5`, etc.) — do not overwrite in place. Social platforms cache by URL.
 
 ---
 
