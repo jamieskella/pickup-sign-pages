@@ -88,6 +88,8 @@ All pages include `hreflang` tags; `x-default` → English. Each locale is self-
 - **Sign pictures and link preview cards** are drawn in the hall: serve the site on port 8080, then `node _tools/draw-signs.js _tools/signs.json`. Japanese signs need Noto Sans JP Black installed.
 - The four scripts and word files are in the shared `website-tools/` folder, like the others.
 - **`.flat,.footer{opacity:.999}` in `home.css` is deliberate.** Fully opaque layers over the hall made Chromium clip it upside down.
+- **The sign finds its own space.** `measure()` in `hall.js` works out the free area beside or above the words, and the camera steps back until the sign fits. After changing any homepage wording or type size, run `website-tools/layout-checks/` (window sizes from 320 to 3440 pixels wide, all 21 languages). Jamie found a headline overlap that checking only a few window widths had missed.
+- **Icons:** `app-icon.png`, `apple-touch-icon.png` and `favicon.svg` are the app's real icon, copied from the app repo.
 - No WebGL (or no `crowd.bin`) shows a still picture of the hall. `node _tools/draw-posters.js` draws the two stills. Reduced motion stops the crowd and jumps between scenes.
 - **No em dashes anywhere.** Use periods, commas, pipes, or parentheses. (See Slop Cop below.)
 - **Copy perspective:** drivers displaying passenger names. Tagline "Their name. Your screen." Write from the driver's POV. Do not flip.

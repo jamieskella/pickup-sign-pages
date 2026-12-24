@@ -29,9 +29,9 @@ body{background:#fff;color:#000}
 /* reading */
 .guide-section,.features,.faq{padding:clamp(56px,7vw,120px) var(--gut)}
 .guide-section+.guide-section{padding-top:0}
-.guide-body,.article-body,.faq .container--narrow{width:min(100%,50rem);margin-inline-start:clamp(0px,24vw,460px);font-size:clamp(18px,1.4vw,22px);line-height:1.58}
+.guide-body,.article-body,.faq .container--narrow{width:min(100%,50rem);margin-inline-start:min(24vw,460px,max(0px,100% - 50rem));font-size:clamp(18px,1.4vw,22px);line-height:1.58}
 .features .article-body,.features .guide-body{margin-inline-start:0;width:100%}
-.features .container--narrow{width:min(100%,50rem);margin-inline-start:clamp(0px,24vw,460px)}
+.features .container--narrow{width:min(100%,50rem);margin-inline-start:min(24vw,460px,max(0px,100% - 50rem))}
 .article-body :is(p,ul,ol,figure){margin-bottom:1.1em}
 .article-body :is(ul,ol){padding-inline-start:1.25em}
 .article-body li{margin-bottom:.5em}

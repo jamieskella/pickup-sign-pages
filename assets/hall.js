@@ -331,6 +331,8 @@
     gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, art); gl.generateMipmap(gl.TEXTURE_2D);
   }
 
+  var rtl = root.dir === 'rtl';                     // Arabic reads from the right, so the phone moves to the left
+
   /* ---------- scenes: where the camera stands and how bright the sign is ----------
      eye, at: camera and what it looks at. d / m: where the phone sits on wide and narrow screens (-1 to 1),
      then how much the text side fades out. far: extra distance on narrow screens. */
@@ -352,9 +354,30 @@
   var covers = [].slice.call(document.querySelectorAll('[data-cover]')), coverY = [];
   var name0 = canvas.dataset.name || 'Mr Smith', name1 = canvas.dataset.name2 || 'J. Smith', hint = canvas.dataset.hint || 'Tap to enter name';
 
+  function top(e) { var t = 0; for (; e; e = e.offsetParent) t += e.offsetTop; return t; }   // where it sits on the page, whatever it's animating
+  function lines(els) {                            // left and right edge of the words themselves
+    var l = 1e9, r = -1e9;
+    els.forEach(function (e) {
+      for (var t = document.createTreeWalker(e, 4), n; n = t.nextNode();) {   // text only, because a block's own box is as wide as its column
+        var g = document.createRange(); g.selectNodeContents(n); [].forEach.call(g.getClientRects(), function (q) { if (q.width > 2) { l = Math.min(l, q.left); r = Math.max(r, q.right); } });
+      }
+      var b = e.querySelector('img'); if (b) { b = b.getBoundingClientRect(); l = Math.min(l, b.left); r = Math.max(r, b.right); }
+    });
+    return [l, r];
+  }
+  function beside(els, top, bottom) { var x = lines(els), w = innerWidth; return rtl ? [10, top, x[0] - 22, bottom] : [x[1] + 22, top, w - 10, bottom]; }
+  function room(b) { return Math.min(b[2] - b[0], (b[3] - b[1]) * 2.1); }   // how wide a sign fits in there
   function measure() {
-    var y = scrollY;
-    beats.forEach(function (b) { var r = b.el.getBoundingClientRect(); b.y = r.top + y + r.height / 2; var h = b.el.querySelector('h1,h2,h3'); b.top = h ? h.getBoundingClientRect().top + y : b.y; });
+    var y = scrollY, w = innerWidth, h = innerHeight, tall = w / h <= 1 || w <= 760, head = 76;
+    beats.forEach(function (b, i) {
+      var el = b.el, h1 = el.querySelector('h1'), words = [].slice.call(el.querySelectorAll('h1,h2,h3,p,.n,.app-badge')).filter(function (e) { return e.offsetParent; }), start = top(el), from = Math.min.apply(0, words.map(top));
+      b.y = start + el.offsetHeight / 2; b.end = start + el.offsetHeight; b.top = from;
+      // the free space for the sign, as left, top, right, bottom on the screen
+      if (h1) {
+        var above = [10, head, w - 10, from - 26], side = beside([h1], head, Math.min(top(el.querySelector('.hero__side')) - 26, h * .72));
+        b.box = !tall && room(side) > room(above) ? side : above;
+      } else b.box = tall ? [10, head, w - 10, from - (b.y - h / 2) - 24] : beside(words, head, h - 12);
+    });
     coverY = covers.map(function (c) { var r = c.getBoundingClientRect(); return [r.top + y, r.bottom + y]; });
   }
   var quality = 1;
@@ -424,11 +447,12 @@
     var a = beats[0], b = beats[0], t = 0;
     for (var i = 0; i < beats.length; i++) { if (beats[i].y <= pos) { a = beats[i]; b = beats[i + 1] || a; } }
     if (a !== b) t = clamp((pos - a.y) / (b.y - a.y), 0, 1);
-    return { a: a.name, b: b.name, t: calm.matches ? (t > .5 ? 1 : 0) : ease((t - .18) / .64), raw: t };
+    return { a: a.name, b: b.name, boxA: a.box, boxB: b.box, t: calm.matches ? (t > .5 ? 1 : 0) : ease((t - .18) / .64), raw: t };
   }
   function blend(k) {
     var a = S[k.a], b = S[k.b], o = {}, t = k.t;
     for (var n in a) o[n] = Array.isArray(a[n]) ? a[n].map(function (v, j) { return mix(v, b[n][j], t); }) : mix(a[n], b[n], t);
+    o.box = k.boxA.map(function (v, j) { return mix(v, k.boxB[j], t); });
     return o;
   }
   function chase(o, dt) {
@@ -436,7 +460,6 @@
     var t = 1 - Math.exp(-dt * 7);
     for (var n in o) cur[n] = Array.isArray(o[n]) ? o[n].map(function (v, j) { return mix(cur[n][j], v, t); }) : mix(cur[n], o[n], t);
   }
-  var rtl = root.dir === 'rtl';                     // Arabic reads from the right, so the phone moves to the left
   function shift(c, wide) { return wide ? [rtl ? -c.d[0] : c.d[0], c.d[1]] : c.m; }
   var pointer = [0, 0], lean = [0, 0];
 
@@ -481,18 +504,32 @@
     lean[0] += (pointer[0] - lean[0]) * Math.min(1, dt * 3); lean[1] += (pointer[1] - lean[1]) * Math.min(1, dt * 3);
     var far = wide ? Math.max(1, 1.5 / asp) : clamp(.80 / asp, 1, 2.0), sh = shift(c, wide), at3 = c.at, roll = c.roll * Math.PI / 2;
     if (!wide && c.roll > .02) far = mix(far, clamp(.66 / asp, 1.1, 1.6) , c.roll);
-    // under the last scene the footer pushes the words up, so the sign makes room for them: up beside them, or smaller and higher above them
-    var end = beats[beats.length - 1], past = Math.max(0, y + vh / 2 - end.y) / vh, rise = wide ? past * .9 : 0, words = 0;
-    if (!wide && past > 0) {
-      words = end.top - y - vh * .06; var tan = Math.tan(c.fov * Math.PI / 360) * Math.hypot(c.eye[0] - at3[0], c.eye[1] - at3[1], c.eye[2] - at3[2]) * 2 / vh;   // hall units per pixel
-      far *= clamp((HALF[1] * 2 + .8) / (tan * far) / Math.max(words - 78, 60), 1, 2);
+    var roomy = c.box, end = beats[beats.length - 1];
+    if (!pose && k.b === 'found') {                 // the footer pushes the last words up, and the sign makes room for them
+      var foot = wide ? Math.min(vh, end.end - y) - vh * .2 : Math.min(vh * .62, end.top - y - vh * .06); roomy = roomy.slice(); roomy[3] = mix(roomy[3], foot, k.a === k.b ? 1 : k.t); roomy[1] = Math.min(roomy[1], roomy[3] - 84);
     }
-    var eye = c.eye.map(function (v, j) { return at3[j] + (v - at3[j]) * far; });
-    eye[0] += lean[0] * 2.6; eye[1] = Math.max(1.2, eye[1] + lean[1] * 1.2 + (1 - hold) * 1.5); eye[2] += (1 - hold) * 7;
-    if (!still) eye[0] += Math.sin(time * .22) * .5;
     var hw = HALF[0] * Math.abs(Math.cos(roll)) + HALF[1] * Math.abs(Math.sin(roll)), hh = HALF[1] * Math.abs(Math.cos(roll)) + HALF[0] * Math.abs(Math.sin(roll));
-    var pc = [0, hh + .42, 0], view = look(eye, at3), vp = mul(lens(c.fov, asp, sh[0], sh[1] + rise), view);
-    if (words) { var low = (vp[5] * .1 + vp[13]) / (vp[7] * .1 + vp[15]), over = low - (1 - 2 * words / vh); if (over < 0) vp = mul(lens(c.fov, asp, sh[0], sh[1] - over), view); }
+    var pc = [0, hh + .42, 0], eye, vp, edge;
+    function stand() {
+      eye = c.eye.map(function (v, j) { return at3[j] + (v - at3[j]) * far; });
+      eye[0] += lean[0] * 2.6; eye[1] = Math.max(1.2, eye[1] + lean[1] * 1.2 + (1 - hold) * 1.5); eye[2] += (1 - hold) * 7; eye[0] += Math.sin(time * .22) * .5;
+      vp = mul(lens(c.fov, asp, sh[0], sh[1]), look(eye, at3)); edge = [1e9, 1e9, -1e9, -1e9];
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (q) {   // the phone's corners on the screen, in page pixels
+        var x = q[0] * (hw + .3), y = pc[1] + q[1] * (hh + .3), w = vp[3] * x + vp[7] * y + vp[15], u = ((vp[0] * x + vp[4] * y + vp[12]) / w + 1) / 2 * innerWidth, v = (1 - (vp[1] * x + vp[5] * y + vp[13]) / w) / 2 * vh;
+        edge = [Math.min(edge[0], u), Math.min(edge[1], v), Math.max(edge[2], u), Math.max(edge[3], v)];
+      });
+    }
+    stand();
+    if (roomy) {                                    // step back until the sign fits its space, then slide it in
+      var near = far;
+      for (var tries = 0; tries < 6; tries++) {
+        var fits = Math.min((roomy[2] - roomy[0]) / (edge[2] - edge[0]), (roomy[3] - roomy[1]) / (edge[3] - edge[1])); if (fits >= .995 && (fits < 1.02 || far === near)) break;
+        far = Math.max(near, far / clamp(fits, .5, 2)); stand();
+      }
+      var slide = function (a, b, lo, hi) { return b > hi ? hi - b : a < lo ? lo - a : 0; }, sx = slide(edge[0], edge[2], roomy[0], roomy[2]), sy = slide(edge[1], edge[3], roomy[1], roomy[3]);
+      if (innerWidth <= 760 && innerWidth <= innerHeight && edge[2] + sx > innerWidth - 60) sy += clamp(136 - edge[1] - sy, 0, Math.max(0, roomy[3] - edge[3] - sy));   // phones: hang below the pause button when there's space
+      if (sx || sy) { sh = [sh[0] + sx / innerWidth * 2, sh[1] - sy / vh * 2]; stand(); }
+    }
     var cw = vp[3] * pc[0] + vp[7] * pc[1] + vp[11] * pc[2] + vp[15];
     var centre = [((vp[0] * pc[0] + vp[4] * pc[1] + vp[8] * pc[2] + vp[12]) / cw + 1) / 2, ((vp[1] * pc[0] + vp[5] * pc[1] + vp[9] * pc[2] + vp[13]) / cw + 1) / 2];
 
