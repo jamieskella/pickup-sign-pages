@@ -484,10 +484,27 @@
     });
     coverY = covers.map(function (c) { var r = c.getBoundingClientRect(); return [r.top + y, r.bottom + y]; });
   }
-  var quality = 1;
+  /* How much detail the machine can keep up with. 0 is everything; 1 leaves the people out of the floor's reflection; 2 and 3 are a little softer.
+     4 is properly coarse, only for machines that can't manage 14 frames a second otherwise.
+     Only under 25 frames a second counts as slow, because laptops saving battery hold every page at 30. If a softer picture isn't any faster, sharpness
+     wasn't the problem and it goes back. After a slow spell it climbs again, but not to a level it has already had to leave twice. */
+  var level = 0, SHARP = [1.75, 1.75, 1.5, 1.25, .9], pace = [], seen = 0, steady = 0, before = 0, best = 0, climbed = false, sure = false;
+  function judge(gap) {
+    if (gap > 1000 || sure) return;                                          // the tab was away
+    seen += gap; if (seen < 2500) return;                                    // the page is still loading
+    pace.push(gap); if (pace.length < 45 && (seen < 5500 || pace.length < 6)) return;
+    var mid = pace.sort(function (a, b) { return a - b; })[pace.length >> 1], was = level;
+    pace = []; seen = 2500;
+    if (mid > 40) {
+      steady = 0; if (level === 1) before = mid;
+      if (level === 3 && mid > before * .85) { level = 1; sure = true; }
+      else if (level < 3 || (level === 3 && mid > 70)) { level++; if (climbed) best = level; }
+    } else if (level > best && ++steady > 3) { steady = 0; climbed = true; level--; }
+    if (level !== was) { seen = 1500; size(); }
+  }
   function size() {
     small = innerWidth < 760;
-    var d = Math.min(devicePixelRatio || 1, small ? 2 : 1.75) * quality, w = canvas.clientWidth, h = canvas.clientHeight;
+    var d = Math.min(devicePixelRatio || 1, SHARP[level] * (small ? 1.15 : 1)), w = canvas.clientWidth, h = canvas.clientHeight;
     W = Math.max(1, Math.round(w * d)); H = Math.max(1, Math.round(h * d));
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
     measure();
@@ -546,7 +563,7 @@
   }
 
   /* ---------- frame ---------- */
-  var pose = null, cur = null, time = 0, last = 0, raf = 0, paused = false, intro = 0, dirty = true, shown = false, slow = 0, frames = 0;
+  var pose = null, cur = null, time = 0, last = 0, raf = 0, paused = false, intro = 0, dirty = true, shown = false;
   function state(pos) {
     var a = beats[0], b = beats[0], t = 0;
     for (var i = 0; i < beats.length; i++) { if (beats[i].y <= pos) { a = beats[i]; b = beats[i + 1] || a; } }
@@ -568,11 +585,11 @@
   var pointer = [0, 0], lean = [0, 0];
 
   function frame(now) {
-    raf = 0; if (!KINDS.length) return; var dt = Math.min((now - last) / 1000 || .016, .05); last = now;
+    raf = 0; if (!KINDS.length) return; var gap = now - last, dt = Math.min(gap / 1000 || .016, .05); last = now;
     var still = paused || calm.matches, y = scrollY, vh = innerHeight;
     var hidden = coverY.some(function (c) { return c[0] <= y && c[1] >= y + vh; });
     if (hidden || document.hidden) { cur = null; return; }
-    if (!still) { time += dt; slow = slow * .95 + (dt > .03 ? .05 : 0); if (++frames > 90 && slow > .5 && quality > .55) { quality *= .8; frames = 0; slow = 0; size(); } }
+    if (!still) { time += dt; judge(gap); }
 
     var k = state(y + vh / 2), at = k.t > .5 ? k.b : k.a; chase(pose ? pose.scene : blend(k), dt);
     intro = calm.matches ? 1 : Math.min(1, intro + dt / 1.5);
@@ -687,12 +704,12 @@
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.stencilMask(255);
     gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, past); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
 
-    var M = Object.assign({}, U), mw = Math.max(1, W >> 1), mh = Math.max(1, H >> 1), low = mul(vp, new Float32Array([1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])), lw = low[7] * pc[1] + low[15];
+    var M = Object.assign({}, U), part = level ? 3 : 2, mw = Math.max(1, Math.round(W / part)), mh = Math.max(1, Math.round(H / part)), low = mul(vp, new Float32Array([1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])), lw = low[7] * pc[1] + low[15];
     M.uVP = low; M.uRes = [mw, mh]; M.uC = [(low[4] * pc[1] + low[12]) / lw / 2 + .5, (low[5] * pc[1] + low[13]) / lw / 2 + .5]; M.uScrimX = M.uScrimY = 0;
     sizeMirror(mw, mh); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0);
     gl.bindFramebuffer(gl.FRAMEBUFFER, mirror.fb); gl.viewport(0, 0, mw, mh); gl.clear(gl.DEPTH_BUFFER_BIT);
     device(M); room3d(M); sky(M); lights(M);
-    if (!small && quality === 1) { set(P.person, M); each(P.person, true); }        // slower machines leave the people out of the reflection
+    if (!small && level === 0) { set(P.person, M); each(P.person, true); }        // slower machines leave the people out of the reflection
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, mirror.tex); gl.generateMipmap(gl.TEXTURE_2D); gl.activeTexture(gl.TEXTURE0);
 
     gl.viewport(0, 0, W, H); gl.clear(gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
