@@ -8,6 +8,7 @@
   var canvas = document.getElementById('hall');
   if (!canvas) return;
   var root = document.documentElement;
+  var CROWD = new URL('crowd.bin', document.currentScript.src).href;   // the people, see "people" below
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var gl = canvas.getContext('webgl2', { antialias: true, stencil: true, alpha: false, powerPreference: 'high-performance' });
   if (!gl) { root.classList.add('no-hall'); return; }
@@ -68,22 +69,19 @@
   precision highp float;
   uniform mat4 uVP; uniform vec3 uEye, uLight, uPhone; uniform vec2 uHalf; uniform float uRoll;
   `;
+  // People: real walks, played back. uMove holds where every bone goes, frame by frame, one block of rows per kind of person.
+  // iA: x, z, heading, step (0 to 1 is left foot then right). iB: size, idle clock, tone seed (negative is the guest), how much they walk.
   var PERSON = `
-  layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in float aPart;
-  layout(location=3) in vec4 iA; layout(location=4) in vec4 iB;
-  void turn(inout vec3 p, inout vec3 n, float y, float a){
-    float c=cos(a),s=sin(a); p.y-=y; p.yz=vec2(p.y*c-p.z*s,p.y*s+p.z*c); p.y+=y; n.yz=vec2(n.y*c-n.z*s,n.y*s+n.z*c); }
+  layout(location=0) in vec3 aP; layout(location=1) in vec4 aN; layout(location=2) in vec4 aM; layout(location=3) in vec2 aW;
+  layout(location=4) in vec4 iA; layout(location=5) in vec4 iB;
+  uniform highp sampler2D uMove; uniform vec2 uRow;
+  mat3x4 bone(float b, float row){ float x=b*3.; vec2 z=1./vec2(textureSize(uMove,0));
+    return mat3x4(textureLod(uMove,vec2(x+.5,row)*z,0.),textureLod(uMove,vec2(x+1.5,row)*z,0.),textureLod(uMove,vec2(x+2.5,row)*z,0.)); }
+  mat3x4 skin(float row){ return bone(aM.x,row)*aW.x+bone(aM.y,row)*aW.y+(aW.x+aW.y<.99?bone(aM.z,row)*(1.-aW.x-aW.y):mat3x4(0.)); }
   void pose(out vec3 p, out vec3 n){
-    p=aP; n=aN; float w=iB.w, ph=iA.w;
-    if(aPart==1.||aPart==2.){
-      float k=ph+(aPart==2.?3.14159:0.), bend=max(0.,sin(k+2.1))*.95*w*smoothstep(.62,.42,aP.y);
-      turn(p,n,.50,bend); turn(p,n,.93,-sin(k)*.46*w);
-    } else if(aPart==3.||aPart==4.){
-      float k=ph+(aPart==3.?3.14159:0.); turn(p,n,1.42,-sin(k)*.42*w);
-    } else if(aPart==6.){ turn(p,n,1.42,.42); }
-    else if(aPart==7.){ float f=smoothstep(1.,.5,aP.y); p.z+=sin(ph)*sign(p.x)*.10*f*w; }
-    if(aPart!=5.) p.y+=abs(cos(ph))*.035*w;
-    p*=vec3(iB.x,iB.y,iB.x);
+    mat3x4 m; float w=iB.w, go=uRow.x+.5+fract(iA.w)*24., rest=uRow.y+.5+fract(iB.y)*12.;
+    if(w>.99) m=skin(go); else if(w<.01) m=skin(rest); else m=skin(go)*w+skin(rest)*(1.-w);
+    p=vec4(aP/8000.,1.)*m*iB.x; n=vec4(aN.xyz,0.)*m;
     float c=cos(iA.z),s=sin(iA.z); p.xz=vec2(p.x*c+p.z*s,-p.x*s+p.z*c); n.xz=vec2(n.x*c+n.z*s,-n.x*s+n.z*c);
     p.xz+=iA.xy; }`;
   var SRC = {
@@ -112,17 +110,23 @@
         }
         c=mix(c,wall(s),smoothstep(-3.,-34.,w.z));
         o=vec4(finish(c,s),1.); }`],
-    person: [VS_HEAD + PERSON + 'out vec3 w,n; flat out vec2 v; void main(){ vec3 p; pose(p,n); w=p; v=vec2(iB.z,iA.w); gl_Position=uVP*vec4(p,1.); }',
-      FS_HEAD + `in vec3 w,n; flat in vec2 v; uniform float uCrowd;
+    person: [VS_HEAD + PERSON + `out vec3 w,n; out vec3 v; flat out float g;
+      float pick(float k){ return fract(abs(iB.z)*k); }
+      void main(){ vec3 p; pose(p,n); w=p; g=iB.z; float a=pick(97.), k=aM.w, t;     // what each part is made of decides how much light it gives back
+        if(k<.5) t=mix(.42,.95,pick(13.)); else if(k<1.5) t=.03+.92*a*a; else if(k<2.5) t=.03+.45*pow(pick(41.),2.); else if(k<3.5) t=.02+.4*pow(pick(29.),4.); else if(k<4.5) t=.03; else t=.04+.7*pow(pick(61.),2.);
+        v=vec3(t,aN.w,k>5.5?1.:0.); gl_Position=uVP*vec4(p,1.); }`,
+      FS_HEAD + `in vec3 w,n; in vec3 v; flat in float g; uniform float uCrowd;
       void main(){
-        float keep=v.x<0.?1.:uCrowd; if(keep<.03) discard; if(keep<.999 && fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))>=keep) discard;
+        float keep=g<0.?1.:uCrowd; if(keep<.03) discard; if(keep<.999 && fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))>=keep) discard;
         vec4 s=hue(); float fl=flood(s); vec3 L=glow(s), N=normalize(n), V=normalize(uEye-w), D=uLight-w;
-        float dist=length(D); D/=dist; float tone=abs(v.x);
+        float dist=length(D); D/=dist; float tone=v.x;
         float front=smoothstep(-2.,3.,w.z), att=uPower*front/(1.+pow(dist/(uReach*1.5),2.));
-        float dif=max(dot(N,D),0.), rim=pow(1.-max(dot(N,V),0.),2.2)*max(dot(N,D)+.55,0.);
-        vec3 c=mix(vec3(.012),vec3(.075),tone)+L*att*(dif*mix(.25,.8,tone)+rim*1.25);
-        vec3 f=mix(s.rgb*.10,s.rgb*.34,tone)+s.rgb*(dif*.35+rim*.5)*front; 
-        c=mix(c,f*(1.-.35*max(-N.y,0.)),fl);
+        float dif=max(dot(N,D)*.85+.15,0.), rim=pow(1.-max(dot(N,V),0.),2.6)*max(dot(N,D)+.5,0.);
+        vec3 c=mix(vec3(.010),vec3(.075),tone)*(.75+.25*N.y)+L*att*(dif*mix(.10,.95,tone)+rim*mix(.55,1.1,tone));
+        vec3 own=vec3(.80,.88,1.)*uPower;                                   // the small light of their own phone
+        c+=own*(v.y*tone*.75+step(.5,v.z)*.8);
+        vec3 f=s.rgb*(mix(.07,.36,tone)*(.8+.2*N.y)+(dif*mix(.12,.42,tone)+rim*.4)*front)+own*step(.5,v.z)*.5;
+        c=mix(c,f,fl);
         c=mix(c,wall(s),smoothstep(-4.,-30.,w.z)*.97);
         o=vec4(finish(c,s),1.); }`],
     shadow: [VS_HEAD + PERSON + `out float h; out vec3 w; flat out float v;
@@ -164,61 +168,58 @@
     }
   }
 
-  /* ---------- people, built from stacked ovals ---------- */
-  function Mesh() { this.v = []; this.i = []; }
-  // rows: [y, half-width, half-depth, x, z]; each row is an oval, joined into a skin
-  Mesh.prototype.loft = function (part, rows, seg) {
-    var b = this.v.length / 7, n = rows.length, k, j;
-    for (k = 0; k < n; k++) {
-      var r = rows[k], a = rows[Math.max(k - 1, 0)], c = rows[Math.min(k + 1, n - 1)], dy = (c[0] - a[0]) || 1e-4;
-      for (j = 0; j < seg; j++) {
-        var t = j / seg * 6.28318, cs = Math.cos(t), sn = Math.sin(t);
-        var slope = ((a[1] - c[1]) * cs * cs + (a[2] - c[2]) * sn * sn) / Math.abs(dy) * (dy < 0 ? -1 : 1);
-        var m = norm([cs * r[2], slope * Math.min(r[1], r[2]) * (dy > 0 ? 1 : -1), sn * r[1]]);
-        this.v.push((r[3] || 0) + cs * r[1], r[0], (r[4] || 0) + sn * r[2], m[0], m[1], m[2], part);
-      }
+  /* ---------- people ----------
+     crowd.bin holds a dozen clothed people (MakeHuman, CC0) in a close-up and a distant version, and how each one walks and
+     waits (motion capture from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217). Made by website-tools/crowd. */
+  var KINDS = [], ROWS = 24 + 1 + 12 + 1, BONES = 23, move;
+  function people(raw) {
+    var n = new DataView(raw).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(raw, 4, n))), bytes = new Uint8Array(raw, 4 + n), q = 1 / head.q;
+    function read(at, rows, cols) {                // undo the packing: low bytes, then high bytes, each value a step from the one before
+      var t = rows * cols, o = new Int16Array(t);
+      for (var c = 0; c < cols; c++) for (var r = 0, v = 0; r < rows; r++) { var i = at + c * rows + r; v = v + (bytes[i] | bytes[i + t] << 8) & 65535; o[r * cols + c] = v; }
+      return o;
     }
-    for (k = 0; k < n - 1; k++) for (j = 0; j < seg; j++) {
-      var p = b + k * seg + j, q = b + k * seg + (j + 1) % seg; this.i.push(p, q, p + seg, q, q + seg, p + seg);
-    }
-    return this;
-  };
-  Mesh.prototype.box = function (part, x, y, z, w, h, d) {
-    var me = this;
-    [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, -1]].forEach(function (n) {
-      var b = me.v.length / 7, u = n[0] ? [0, 0, 1] : [1, 0, 0], v = n[1] ? [0, 0, 1] : [0, 1, 0];
-      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) {
-        me.v.push(x + (n[0] + u[0] * c[0]) * w, y + h / 2 + (n[1] + v[1] * c[1]) * h / 2, z + (n[2] + u[2] * c[0] + v[2] * c[1]) * d, n[0], n[1], n[2], part);
+    var frames = new Float32Array(head.kinds.length * ROWS * BONES * 12);
+    head.kinds.forEach(function (k, kind) {
+      k.row = kind * ROWS;
+      k.clips.forEach(function (at, clip) {
+        var N = head.frames[clip], d = read(at, N, BONES * 7), top = k.row + (clip ? 25 : 0);
+        for (var f = 0; f <= N; f++) for (var b = 0; b < BONES; b++) {
+          var i = (f % N) * BONES * 7 + b * 7, x = d[i] * q, y = d[i + 1] * q, z = d[i + 2] * q, w = d[i + 3] * q, l = 2 / (x * x + y * y + z * z + w * w);
+          frames.set([1 - l * (y * y + z * z), l * (x * y - z * w), l * (x * z + y * w), d[i + 4] * q, l * (x * y + z * w), 1 - l * (x * x + z * z), l * (y * z - x * w), d[i + 5] * q,
+            l * (x * z - y * w), l * (y * z + x * w), 1 - l * (x * x + y * y), d[i + 6] * q], ((top + f) * BONES + b) * 12);
+        }
       });
-      me.i.push(b, b + 1, b + 2, b, b + 2, b + 3);
+      k.mesh = k.lods.map(function (m) {
+        var d = read(m[1], m[0], 13), v = new ArrayBuffer(m[0] * 16), a = new Int16Array(v), s = new Int8Array(v), u = new Uint8Array(v);
+        for (var i = 0; i < m[0]; i++) {
+          var o = i * 16, e = i * 13; a.set([d[e], d[e + 1], d[e + 2]], o / 2);
+          s[o + 6] = d[e + 3]; s[o + 7] = d[e + 4]; s[o + 8] = d[e + 5]; s[o + 9] = d[e + 7] >> 1;
+          u[o + 10] = d[e + 8]; u[o + 11] = d[e + 9]; u[o + 12] = d[e + 10]; u[o + 13] = d[e + 6]; u[o + 14] = d[e + 11]; u[o + 15] = d[e + 12];
+        }
+        var vb = gl.createBuffer(), ib = gl.createBuffer(); gl.bindVertexArray(null);
+        gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(read(m[3], m[2] * 3, 1)), gl.STATIC_DRAW);
+        return { vb: vb, ib: ib, n: m[2] * 3 };
+      });
+      KINDS.push(k);
     });
-    return this;
-  };
-  function person(o) {
-    var m = new Mesh(), s = o.wide || 1, g = 9;
-    [-1, 1].forEach(function (d) {
-      var x = d * .09, arm = function (part) {
-        m.loft(part, [[.74, .001, .001, d * .245, .05], [.77, .034, .045, d * .245, .05], [.86, .036, .044, d * .245, .04], [.92, .040, .044, d * .243, .025], [1.13, .052, .056, d * .232, 0], [1.34, .062, .07, d * .205 * s, -.005], [1.43, .055, .062, d * .18 * s, -.005], [1.47, .001, .001, d * .15, 0]], 8);
-      };
-      m.loft(d < 0 ? 1 : 2, [[0, .001, .001, x, .05], [.01, .05, .135, x, .05], [.07, .05, .12, x, .04], [.12, .06, .07, x, 0], [.30, .066, .073, x, -.008], [.50, .072, .08, x, 0], [.75, .09, .10, x, 0], [.95, .095, .115, x * .9, 0]], g);
-      arm(o.pull && d > 0 ? 6 : d < 0 ? 3 : 4);
-    });
-    if (o.coat) m.loft(7, [[.50, .20, .175], [.75, .19, .16], [1.0, .18 * s, .14]], 12);
-    if (o.skirt) m.loft(7, [[.58, .215, .185], [.8, .185, .155], [1.02, .15, .12]], 12);
-    // jacket or top: hips, waist, chest, then shoulders that slope into the neck
-    m.loft(0, [[.80, .165 * s, .125], [.95, .168 * s, .13], [1.08, (o.skirt ? .145 : .162) * s, .118], [1.25, .178 * s, .125], [1.36, .196 * s, .12], [1.43, .182 * s, .10], [1.475, .12 * s, .078], [1.505, .066, .066], [1.57, .058, .062, 0, .012]], 14);
-    m.loft(0, [[1.535, .02, .03, 0, .02], [1.555, .058, .075, 0, .028], [1.61, .079, .10, 0, .016], [1.68, .086, .107, 0, 0], [1.745, .078, .098, 0, -.006], [1.79, .046, .058, 0, -.008], [1.803, .001, .001, 0, -.008]], 11);
-    if (o.hair) m.loft(0, [[1.36, .075, .03, 0, -.095], [1.46, .098, .05, 0, -.075], [1.60, .100, .075, 0, -.045], [1.70, .099, .095, 0, -.02], [1.78, .068, .072, 0, -.012], [1.822, .001, .001, 0, -.01]], 10);
-    if (o.bun) m.loft(0, [[1.72, .001, .001, 0, -.13], [1.735, .04, .04, 0, -.13], [1.785, .046, .046, 0, -.13], [1.83, .001, .001, 0, -.12]], 8);
-    if (o.cap) m.loft(0, [[1.70, .092, .15, 0, .035], [1.715, .092, .115, 0, .004], [1.77, .088, .108, 0, 0], [1.81, .05, .06, 0, -.004], [1.822, .001, .001, 0, 0]], 11);
-    if (o.pack) m.loft(0, [[.96, .001, .001, 0, -.21], [.98, .13, .085, 0, -.2], [1.2, .148, .115, 0, -.215], [1.40, .13, .085, 0, -.19], [1.45, .001, .001, 0, -.18]], 11);
-    if (o.pull) {
-      m.box(5, .235, .07, -.60, .19, .62, .12);
-      m.loft(5, [[.69, .012, .012, .235, -.55], [.90, .012, .012, .235, -.27]], 4);
-    }
-    return m;
+    move = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, move);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, BONES * 3, frames.length / BONES / 12, 0, gl.RGBA, gl.FLOAT, frames);
+    [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (f) { gl.texParameteri(gl.TEXTURE_2D, f, gl.LINEAR); });
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (f) { gl.texParameteri(gl.TEXTURE_2D, f, gl.CLAMP_TO_EDGE); });
+    gl.activeTexture(gl.TEXTURE0);
   }
-  var KINDS = [person({}), person({ coat: 1, pull: 1 }), person({ hair: 1, skirt: 1 }), person({ pack: 1, wide: 1.06 }), person({ pull: 1, wide: 1.05, cap: 1 }), person({ hair: 1, coat: 1, pull: 1 }), person({ bun: 1 })];
+  function drawn(mesh, inst) {                     // one mesh, repeated for everyone in an instance buffer
+    var a = gl.createVertexArray(), F = gl.FLOAT; gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vb);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.SHORT, false, 16, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.BYTE, true, 16, 6);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, false, 16, 10);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 2, gl.UNSIGNED_BYTE, true, 16, 14);
+    gl.bindBuffer(gl.ARRAY_BUFFER, inst);
+    [4, 5].forEach(function (l, j) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, F, false, 32, j * 16); gl.vertexAttribDivisor(l, 1); });
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ib); gl.bindVertexArray(null); return a;
+  }
 
   function vao(attrs, idx) {
     var a = gl.createVertexArray(); gl.bindVertexArray(a); attrs();
@@ -235,24 +236,30 @@
   var P = {}, W = 1, H = 1, HALF = [7.6, 3.5], small = innerWidth < 760;
   try { for (var key in SRC) P[key] = build(SRC[key]); } catch (e) { console.warn('hall:', e.message); root.classList.add('no-hall'); return; }
 
-  var COUNT = small ? 210 : 460, folk = [];
+  var COUNT = small ? 190 : 420, folk = [], CHILD = 11, guest = { kind: 0, x: 3, z: 30, h: Math.PI, step: 0, s: 1.02, tone: -.31, clock: 0, v: 0, w: 0 };
   function rnd(a, b) { return a + Math.random() * (b - a); }
-  function spawn(p, z) { p.x = rnd(-27, 27); if (Math.random() < .35) p.x *= .5; p.z = z; p.vx = 0; p.vz = -p.pace; return p; }
-  for (var i = 0; i < COUNT; i++) {
-    var kid = Math.random() < .06;
-    folk.push(spawn({ kind: kid ? 0 : i % KINDS.length, pace: rnd(1.0, 1.75), ph: rnd(0, 6.28), s: kid ? rnd(.6, .72) : rnd(.92, 1.08), g: rnd(.93, 1.1), tone: Math.pow(Math.random(), 2.2) * .9 + .02 }, rnd(-34, 40)));
+  function gather() {
+    var i, p, kind = 0;
+    for (i = 0; i < COUNT; i++) {
+      p = { kind: kind++ % CHILD, x: rnd(-27, 27), z: rnd(-34, 40), step: rnd(0, 1), clock: rnd(0, 1), s: rnd(.95, 1.04), tone: rnd(.05, 1), v: 0, w: 1, dir: Math.random() < .62 ? -1 : 1, lane: rnd(0, 3.2), keen: rnd(.86, 1.06), sway: rnd(0, 6.28) };
+      p.r = p.kind === 0 || p.kind === 3 || p.kind === 5 ? .62 : .48;
+      p.h = p.dir < 0 ? Math.PI : 0; folk.push(p);
+      if (i % 9 === 4) {                           // someone waiting, often facing a friend
+        p.waits = true; p.w = 0; p.x = (Math.random() < .5 ? -1 : 1) * rnd(10.5, 24); p.z = rnd(-6, 20); p.h = rnd(-3.1, 3.1);
+        var q = folk[i - 1]; if (Math.random() < .6 && !q.with) { q.waits = true; q.w = 0; var d = rnd(.95, 1.25); q.x = p.x + Math.sin(p.h) * d; q.z = p.z + Math.cos(p.h) * d; q.h = p.h + Math.PI + rnd(-.35, .35); p.with = q; q.with = p; }
+      } else if (i % 7 === 2) {                    // two who came together, sometimes a parent and child
+        var a = folk[i - 1]; if (!a.waits && !a.with && !a.lead) { p.lead = a; a.with = p; p.with = a; p.side = Math.random() < .5 ? .78 : -.78; if (Math.random() < .4) { p.kind = CHILD; p.side *= .8; p.s = rnd(.92, 1.08); } p.dir = a.dir; p.h = a.h; p.x = a.x + p.side; p.z = a.z; }
+      }
+      p.stride = KINDS[p.kind].stride * p.s; p.pace = p.stride / 1.1 * p.keen; p.v = p.waits ? 0 : p.pace;
+    }
+    guest.stride = KINDS[guest.kind].stride * guest.s;
+    KINDS.forEach(function (m, k) {
+      m.mine = folk.filter(function (p) { return p.kind === k; }); if (k === guest.kind) m.mine.push(guest);
+      m.near = new Float32Array(m.mine.length * 8); m.far = new Float32Array(m.mine.length * 8);
+      m.buf = [m.near, m.far].map(function (d) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d.byteLength, gl.DYNAMIC_DRAW); return b; });
+      m.close = drawn(m.mesh[0], m.buf[0]); m.away = drawn(m.mesh[1], m.buf[1]); m.shade = drawn(m.mesh[1], m.buf[0]);
+    });
   }
-  var guest = { kind: 1, x: 3, z: 30, ph: 0, s: 1.04, g: 1, tone: -.5 };
-  KINDS.forEach(function (m, k) {
-    m.mine = folk.filter(function (p) { return p.kind === k; }); if (k === guest.kind) m.mine.push(guest);
-    m.data = new Float32Array(m.mine.length * 8); m.buf = gl.createBuffer();
-    m.vao = vao(function () {
-      buffer(m.v, [3, 3, 1]);
-      gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); gl.bufferData(gl.ARRAY_BUFFER, m.data.byteLength, gl.DYNAMIC_DRAW);
-      [3, 4].forEach(function (l, j) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 32, j * 16); gl.vertexAttribDivisor(l, 1); });
-    }, m.i);
-    m.n = m.i.length;
-  });
   var floorVao = vao(function () { buffer([-160, 0, 80, 160, 0, 80, -160, 0, -140, 160, 0, -140], [3]); });
   var quadVao = vao(function () { buffer([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0], [3]); });
   var phone = (function () {                       // rounded slab
@@ -347,7 +354,7 @@
 
   function measure() {
     var y = scrollY;
-    beats.forEach(function (b) { var r = b.el.getBoundingClientRect(); b.y = r.top + y + r.height / 2; });
+    beats.forEach(function (b) { var r = b.el.getBoundingClientRect(); b.y = r.top + y + r.height / 2; var h = b.el.querySelector('h1,h2,h3'); b.top = h ? h.getBoundingClientRect().top + y : b.y; });
     coverY = covers.map(function (c) { var r = c.getBoundingClientRect(); return [r.top + y, r.bottom + y]; });
   }
   var quality = 1;
@@ -365,30 +372,51 @@
   function turnTo(i) { if (i === colB) return; colA = colB; colB = i; wipe = 0; }
   window.PickUpHall = { colours: COLOURS, ink: ink, pick: function (i) { picked = i; wake(); }, pause: function (v) { paused = v; wake(); } };
 
-  /* ---------- the crowd ---------- */
-  var cells = new Map(), mouse = null;
-  function walk(dt, hw, blockGuest) {
-    cells.clear(); var i, p, k;
-    for (i = 0; i < folk.length; i++) { p = folk[i]; k = (Math.floor(p.x / 1.5) + 500) * 1000 + Math.floor(p.z / 1.5) + 500; var c = cells.get(k); if (c) c.push(p); else cells.set(k, [p]); }
+  /* ---------- the crowd ----------
+     People go where they face. They turn and change pace gradually, look ahead, and step aside before they'd bump into someone. */
+  var cells = new Map(), mouse = null, CELL = 2.4;
+  function turn(a) { return Math.atan2(Math.sin(a), Math.cos(a)); }
+  function spot(x, z) { return (Math.floor(x / CELL) + 500) * 1000 + Math.floor(z / CELL) + 500; }
+  function walk(dt, hw) {
+    var i, p, k, c; cells.clear();
+    for (i = 0; i < folk.length; i++) { p = folk[i]; p.vx = Math.sin(p.h) * p.v; p.vz = Math.cos(p.h) * p.v; k = spot(p.x, p.z); c = cells.get(k); if (c) c.push(p); else cells.set(k, [p]); }
     for (i = 0; i < folk.length; i++) {
-      p = folk[i]; var tx = Math.sin(p.z * .13 + p.ph0) * .12, tz = -p.pace, side = p.x < 0 ? -1 : 1;
-      var clear = hw + 1.1 + p.lane, near = p.z - 1.5;
-      if (Math.abs(p.x) < clear && p.z > -2.2) { var u = 1 - clamp(near / 15, 0, 1); tx += side * (u * u * 3.4); tz *= 1 - .55 * u * (Math.abs(p.x) < hw ? 1 : .3); }
-      else if (Math.abs(p.x) > 24) tx -= side * .4;
-      if (Math.abs(p.x) < hw + .7 && Math.abs(p.z) < 1.4) p.z = p.z > 0 ? 1.4 : -1.4;
-      var gx = Math.floor(p.x / 1.5) + 500, gz = Math.floor(p.z / 1.5) + 500;
-      for (var a = -1; a < 2; a++) for (var b = -1; b < 2; b++) {
-        var cell = cells.get((gx + a) * 1000 + gz + b); if (!cell) continue;
-        for (var j = 0; j < cell.length; j++) { var q = cell[j]; if (q === p) continue; var dx = p.x - q.x, dz = p.z - q.z, d = dx * dx + dz * dz; if (d < 1.5 && d > 1e-4) { var f = (1.5 - d) * 1.0 / Math.sqrt(d); tx += dx * f; tz += dz * f * .5; } }
+      p = folk[i]; p.clock += dt / 7;
+      if (p.waits) { p.w = 0; continue; }
+      var tx = Math.sin(p.z * .11 + p.sway) * .10 * p.pace, tz = p.dir * p.pace, l = p.lead, hurry = 1;
+      if (l && Math.abs(l.z - p.z) < 6) {          // keep beside the one they're with
+        var ox = Math.cos(l.h) * p.side, oz = -Math.sin(l.h) * p.side; tx = l.vx + (l.x + ox - p.x) * 1.1; tz = l.vz + (l.z + oz - p.z) * 1.1; hurry = 1.25;
+      } else {
+        var ahead = -p.z * p.dir, side = p.x < 0 ? -1 : 1, clear = hw + 1.4 + p.lane;   // round the phone, in one long curve
+        if (Math.abs(p.x) < clear && ahead > -1 && ahead < 17) { var ax = side * clear - p.x, az = Math.max(ahead - 1.5, 1.2) * p.dir, al = p.pace / Math.hypot(ax, az); tx = ax * al; tz = az * al; }
+        else if (Math.abs(p.x) > 25) tx -= side * .5;
       }
-      if (mouse) { var mx = p.x - mouse[0], mz = p.z - mouse[1], m = mx * mx + mz * mz; if (m < 14) { var g = (14 - m) * .16 / Math.sqrt(m + .05); tx += mx * g; tz += mz * g; } }
-      var t = Math.min(1, dt * 3); p.vx += (tx - p.vx) * t; p.vz += (clamp(tz, -3, 1.2) - p.vz) * t;
-      p.x += p.vx * dt; p.z += p.vz * dt; p.ph += Math.hypot(p.vx, p.vz) * dt * 4.1 / p.g;
-      p.h = Math.atan2(p.vx, p.vz);
-      if (p.z < -36) { spawn(p, rnd(38, 42)); }
+      for (var a = -1; a < 2; a++) for (var b = -1; b < 2; b++) {
+        var cell = cells.get(spot(p.x + a * CELL, p.z + b * CELL)); if (!cell) continue;
+        for (var j = 0; j < cell.length; j++) {
+          var q = cell[j]; if (q === p) continue;
+          var dx = p.x - q.x, dz = p.z - q.z, room = (p.r + q.r) * (q === p.with ? .55 : 1), now = Math.hypot(dx, dz) || .01;
+          var rx = p.vx - q.vx, rz = p.vz - q.vz, rr = rx * rx + rz * rz, t = rr > .01 ? clamp(-(dx * rx + dz * rz) / rr, 0, 2.2) : 0;   // when they'd be closest
+          var fx = dx + rx * t, fz = dz + rz * t, f = Math.hypot(fx, fz);
+          if (f < room) { if (f < .05) { fx = -p.vz * .1; fz = p.vx * .1; f = Math.hypot(fx, fz) || 1; } var push = (room - f) / f * 2.6 / (t + .35); tx += fx * push; tz += fz * push * .6; }
+          if (now < room * .8) { var out = (room * .8 - now) * Math.min(1, dt * 2) / now; p.x += dx * out; p.z += dz * out; }
+        }
+      }
+      var spin = 1.9;
+      if (mouse) { var mx = p.x - mouse[0], mz = p.z - mouse[1], m = Math.hypot(mx, mz) + .01; if (m < 3.6) { var g = (3.6 - m) * 1.5 / m; tx += mx * g; tz += mz * g; spin = 3.4; hurry = 1.5; } }
+      var want = Math.hypot(tx, tz), off = want > .05 ? turn(Math.atan2(tx, tz) - p.h) : 0;
+      p.h = turn(p.h + clamp(off * 3.2, -spin, spin) * dt);
+      var go = clamp(want * Math.max(Math.cos(off), 0), 0, p.pace * hurry); p.v += clamp(go - p.v, -2.6 * dt, 1.6 * dt);
+      p.x += Math.sin(p.h) * p.v * dt; p.z += Math.cos(p.h) * p.v * dt;
+      if (Math.abs(p.x) < hw + .5 && Math.abs(p.z) < .9) p.z = p.z > 0 ? .9 : -.9;
+      stride(p, dt);
+      if (p.z * p.dir > (p.dir < 0 ? 36 : 43) && (!l || Math.abs(l.z - p.z) > 6)) { p.z = p.dir < 0 ? rnd(39, 43) : rnd(-36, -33); p.x = rnd(-26, 26); p.h = p.dir < 0 ? Math.PI : 0; p.v = p.pace; if (p.with && p.with.lead === p) { p.with.x = p.x + p.with.side; p.with.z = p.z; p.with.h = p.h; } }
     }
   }
-  folk.forEach(function (p) { p.ph0 = rnd(0, 6.28); p.lane = rnd(0, 3.2); p.h = Math.PI; });
+  function stride(p, dt) {                         // slow walkers take shorter steps; feet always cover the ground they should
+    var w = clamp(Math.sqrt(p.v / (p.stride / 1.1)) * 1.04, 0, 1); p.w += (w - p.w) * Math.min(1, dt * 6);
+    p.step = (p.step + p.v * dt / (p.stride * Math.max(p.w, .3))) % 1;
+  }
 
   /* ---------- frame ---------- */
   var pose = null, cur = null, time = 0, last = 0, raf = 0, paused = false, intro = 0, dirty = true, shown = false, slow = 0, frames = 0;
@@ -413,7 +441,7 @@
   var pointer = [0, 0], lean = [0, 0];
 
   function frame(now) {
-    raf = 0; var dt = Math.min((now - last) / 1000 || .016, .05); last = now;
+    raf = 0; if (!KINDS.length) return; var dt = Math.min((now - last) / 1000 || .016, .05); last = now;
     var still = paused || calm.matches, y = scrollY, vh = innerHeight;
     var hidden = coverY.some(function (c) { return c[0] <= y && c[1] >= y + vh; });
     if (hidden || document.hidden) { cur = null; return; }
@@ -453,32 +481,49 @@
     lean[0] += (pointer[0] - lean[0]) * Math.min(1, dt * 3); lean[1] += (pointer[1] - lean[1]) * Math.min(1, dt * 3);
     var far = wide ? Math.max(1, 1.5 / asp) : clamp(.80 / asp, 1, 2.0), sh = shift(c, wide), at3 = c.at, roll = c.roll * Math.PI / 2;
     if (!wide && c.roll > .02) far = mix(far, clamp(.66 / asp, 1.1, 1.6) , c.roll);
+    // under the last scene the footer pushes the words up, so the sign makes room for them: up beside them, or smaller and higher above them
+    var end = beats[beats.length - 1], past = Math.max(0, y + vh / 2 - end.y) / vh, rise = wide ? past * .9 : 0, words = 0;
+    if (!wide && past > 0) {
+      words = end.top - y - vh * .06; var tan = Math.tan(c.fov * Math.PI / 360) * Math.hypot(c.eye[0] - at3[0], c.eye[1] - at3[1], c.eye[2] - at3[2]) * 2 / vh;   // hall units per pixel
+      far *= clamp((HALF[1] * 2 + .8) / (tan * far) / Math.max(words - 78, 60), 1, 2);
+    }
     var eye = c.eye.map(function (v, j) { return at3[j] + (v - at3[j]) * far; });
     eye[0] += lean[0] * 2.6; eye[1] = Math.max(1.2, eye[1] + lean[1] * 1.2 + (1 - hold) * 1.5); eye[2] += (1 - hold) * 7;
     if (!still) eye[0] += Math.sin(time * .22) * .5;
     var hw = HALF[0] * Math.abs(Math.cos(roll)) + HALF[1] * Math.abs(Math.sin(roll)), hh = HALF[1] * Math.abs(Math.cos(roll)) + HALF[0] * Math.abs(Math.sin(roll));
-    var pc = [0, hh + .42, 0], vp = mul(lens(c.fov, asp, sh[0], sh[1]), look(eye, at3));
+    var pc = [0, hh + .42, 0], view = look(eye, at3), vp = mul(lens(c.fov, asp, sh[0], sh[1] + rise), view);
+    if (words) { var low = (vp[5] * .1 + vp[13]) / (vp[7] * .1 + vp[15]), over = low - (1 - 2 * words / vh); if (over < 0) vp = mul(lens(c.fov, asp, sh[0], sh[1] - over), view); }
     var cw = vp[3] * pc[0] + vp[7] * pc[1] + vp[11] * pc[2] + vp[15];
     var centre = [((vp[0] * pc[0] + vp[4] * pc[1] + vp[8] * pc[2] + vp[12]) / cw + 1) / 2, ((vp[1] * pc[0] + vp[5] * pc[1] + vp[9] * pc[2] + vp[13]) / cw + 1) / 2];
 
     if (!still || !shown) walk(still ? .001 : dt, hw);
-    // the one who was being waited for
-    var f = beats[beats.length - 1], g = clamp(((y + vh) - (f.y - vh * .5)) / (vh * .95), 0, 1), gz = mix(27, 6.2, 1 - Math.pow(1 - g, 1.6));
-    var step = guest.z - gz; guest.ph += step * 3.6; guest.z = gz; guest.x = mix(5.5, 1.6, g); guest.on = c.crowd < .5 && k.b === 'found';
-    guest.w = mix(guest.w || 0, Math.min(1, Math.abs(step) * 14), .12);
+    // the one who was being waited for: walks up as the last scene arrives, then stands and waits
+    var f = beats[beats.length - 1], g = clamp(((y + vh) - (f.y - vh * .5)) / (vh * .95), 0, 1); guest.on = c.crowd < .5 && k.b === 'found';
+    var gz = mix(17, 6.2, g); if (!guest.on) guest.z = 17;
+    if (calm.matches) { guest.z = 6.2; guest.w = 0; }
+    else if (!still) { var go = clamp((guest.z - gz) * 1.6, 0, 2.1); guest.v += clamp(go - guest.v, -2.6 * dt, 2 * dt); if (guest.v < .02) guest.v = 0; guest.z -= guest.v * dt; stride(guest, dt); guest.clock += dt / 7; }
+    guest.x = 1.2 + (guest.z - 6.2) * .07; guest.h = Math.PI + .07;
 
     KINDS.forEach(function (m) {
-      for (var i = 0; i < m.mine.length; i++) {
-        var p = m.mine[i], o = i * 8, isG = p === guest;
-        m.data[o] = p.x; m.data[o + 1] = isG && !guest.on ? 300 : p.z; m.data[o + 2] = isG ? Math.PI + .12 : p.h; m.data[o + 3] = p.ph;
-        m.data[o + 4] = p.s; m.data[o + 5] = p.s * p.g; m.data[o + 6] = p.tone; m.data[o + 7] = isG ? guest.w : clamp(Math.hypot(p.vx, p.vz) / 1.2, .1, 1);
-      }
-      gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, m.data);
+      var n = [0, 0];
+      m.mine.forEach(function (p) {
+        if (p === guest ? !guest.on : p.z > eye[2] + 5 || p.z < -33) return;
+        var o = Math.hypot(p.x - eye[0], p.z - eye[2], eye[1]) < (small ? 13 : 22) || p === guest ? 0 : 1, d = o ? m.far : m.near, e = n[o]++ * 8;
+        d[e] = p.x; d[e + 1] = p.z; d[e + 2] = p.h; d[e + 3] = p.step; d[e + 4] = p.s; d[e + 5] = p.clock; d[e + 6] = p.tone; d[e + 7] = p.w;
+      });
+      [m.near, m.far].forEach(function (d, j) { if (!n[j]) return; gl.bindBuffer(gl.ARRAY_BUFFER, m.buf[j]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, d, 0, n[j] * 8); });
+      m.n = n;
     });
+    function each(prog, shadow) {
+      KINDS.forEach(function (m) {
+        gl.uniform2f(prog.u.uRow[0], m.row, m.row + 25);
+        [[shadow ? m.shade : m.close, m.mesh[shadow ? 1 : 0].n, m.n[0]], [m.away, m.mesh[1].n, m.n[1]]].forEach(function (d) { if (d[2]) { gl.bindVertexArray(d[0]); gl.drawElementsInstanced(gl.TRIANGLES, d[1], gl.UNSIGNED_SHORT, 0, d[2]); } });
+      });
+    }
 
     var flick = intro < 1 ? (intro < .12 ? 0 : intro < .2 ? .7 : intro < .28 ? .15 : hold) : 1;
     var U = { uVP: vp, uEye: eye, uLight: [0, Math.min(hh + .3, 3.1), .4], uRes: [W, H], uC: centre, uA: v4(colA), uB: v4(colB), uWipe: wipe, uFlood: c.flood * 3.2, uPower: c.power * flick, uReach: c.reach, uRoll: roll,
-      uScrimX: wide ? c.sx * (rtl ? -1 : 1) : 0, uScrimY: wide ? c.sb : c.sy, uPhone: pc, uHalf: HALF, uCrowd: c.crowd, uTex: 0 };
+      uScrimX: wide ? c.sx * (rtl ? -1 : 1) : 0, uScrimY: wide ? c.sb : c.sy, uPhone: pc, uHalf: HALF, uCrowd: c.crowd, uTex: 0, uMove: 1 };
     lastU = U;
 
     gl.viewport(0, 0, W, H); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.stencilMask(255); gl.clear(gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
@@ -488,11 +533,11 @@
     set(P.floor, U); gl.bindVertexArray(floorVao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     // shadows: each floor pixel is darkened once, however many people overlap
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.depthMask(false);
-    set(P.shadow, U); KINDS.forEach(function (m) { gl.bindVertexArray(m.vao); gl.drawElementsInstanced(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0, m.mine.length); });
+    set(P.shadow, U); each(P.shadow, true);
     gl.disable(gl.STENCIL_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
     set(P.body, U); gl.bindVertexArray(phone.vao); gl.drawElements(gl.TRIANGLES, phone.n, gl.UNSIGNED_SHORT, 0);
     set(P.screen, U); gl.bindVertexArray(quadVao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    set(P.person, U); KINDS.forEach(function (m) { gl.bindVertexArray(m.vao); gl.drawElementsInstanced(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0, m.mine.length); });
+    set(P.person, U); each(P.person);
     gl.bindVertexArray(null);
 
     if (!shown) { shown = true; root.classList.add('hall-on'); }
@@ -518,12 +563,16 @@
   }
   canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); root.classList.add('no-hall'); root.classList.remove('hall-on'); cancelAnimationFrame(raf); raf = 1; });
   if (document.fonts && document.fonts.load) document.fonts.load('900 40px Sign').then(function () { lastArt = ''; wake(); }, function () {});
-  for (var warm = 0; warm < 60; warm++) walk(.05, HALF[0]);   // let the crowd settle before anyone sees it
-  size(); wake();
+  size();
+  // the still picture stays up until the people have arrived; without them there's no hall
+  window.PickUpHall.ready = fetch(CROWD).then(function (r) { if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (raw) {
+    people(raw); gather(); for (var i = 0; i < 90; i++) walk(.08, HALF[0]);   // let them settle before anyone sees it
+    wake();
+  }).catch(function (e) { console.warn('hall:', e.message); root.classList.add('no-hall'); });
   // for the pictures on other pages: one still, any name and colour (see _tools/draw-signs.js)
   window.PickUpHall.still = function (o) {
     pose = { text: o.text, colour: o.colour, scene: Object.assign({}, S.hero, o.scene) }; cur = null; intro = 1; time = 0;
-    for (var i = 0; i < 25; i++) walk(.08, HALF[0]);
+    for (var i = 0; i < 60; i++) walk(.08, HALF[0]);
     cancelAnimationFrame(raf); last = performance.now(); frame(last + 16); cancelAnimationFrame(raf); raf = 1;
   };
   // for screenshots: step the clock by hand

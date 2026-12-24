@@ -82,12 +82,13 @@ All pages include `hreflang` tags; `x-default` → English. Each locale is self-
 **The idea: the page is the sign.** The homepages sit over a live 3D arrivals hall where the phone's screen is the only light. Every other page is held up in one of the app's own colours.
 
 - **Files:** `assets/site.css` (shared), `home.css`, `pages.css`, `site.js` (menus, colour picker), `hall.js` (the hall, plain WebGL2, no library). `base.css`, `style.css`, `guides.css`, `rtl.css` and `app.js` are the old design and no page uses them.
+- **The people** are in `assets/crowd.bin`: twelve clothed figures from MakeHuman (CC0) moved by real walks from the CMU motion capture database (free to use, credited in `hall.js`). Jamie turned down hand-animated figures ("really terrible"), so don't go back to them. To change who walks there, copy `website-tools/crowd/` to `_tools/crowd/` and follow its README. `walk()` in `hall.js` decides how they move: they only go where they face, and their step length follows their speed so feet don't slide.
 - **Font:** Roboto Flex, self-hosted as `Sign`, because Android signs are set in Roboto. Nothing loads from another host.
 - **Homepages** are built by `_tools/build-home.py` from the words in `_tools/home-words.json`. Edit the words there, not in the HTML. It leaves each `<head>` alone. Then run the link labels and the sitemap.
 - **Sign pictures and link preview cards** are drawn in the hall: serve the site on port 8080, then `node _tools/draw-signs.js _tools/signs.json`. Japanese signs need Noto Sans JP Black installed.
 - The four scripts and word files are in the shared `website-tools/` folder, like the others.
 - **`.flat,.footer{opacity:.999}` in `home.css` is deliberate.** Fully opaque layers over the hall made Chromium clip it upside down.
-- No WebGL shows a still picture of the hall. Reduced motion stops the crowd and jumps between scenes.
+- No WebGL (or no `crowd.bin`) shows a still picture of the hall. `node _tools/draw-posters.js` draws the two stills. Reduced motion stops the crowd and jumps between scenes.
 - **No em dashes anywhere.** Use periods, commas, pipes, or parentheses. (See Slop Cop below.)
 - **Copy perspective:** drivers displaying passenger names. Tagline "Their name. Your screen." Write from the driver's POV. Do not flip.
 - **No "Download" button in the header.** Removed deliberately — hero has store badges. Do not re-add.
