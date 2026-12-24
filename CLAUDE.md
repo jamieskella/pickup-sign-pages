@@ -49,13 +49,14 @@ Every clickable store link carries a label for the page and position it sits in,
 
 The 22 airport guides, `/airport-pickup-sign/`, `/airport-sign-on-phone/` and `/blog/funny-airport-signs/` are generated. **Don't edit their HTML.** The scripts are in the project's shared files, `website-tools/airport-guides/`. Copy that folder to `_tools/airport-guides/`, then from the repo root:
 
-1. `python3 _tools/airport-guides/build.py` builds the guides. The writing is in `guide_text.py`, the checked facts and sources are in `guides_data.py`, and the build stops if the writing uses a number the facts don't have. `pages.py` builds the other two. `local_posts.py` holds the funny airport signs posts in Spanish, French, Italian, Russian and German (`/es/blog/funny-airport-signs/` and so on) and the Japanese `/ja/blog/airport-welcome-board/`. They aren't translations, so don't copy changes between them. `blog_posts.py` holds the three chauffeur posts in all six languages, and `country_pages.py` the 11 country pages (`/en-gb/`, `/de-de/` and so on). Add `--pictures` to redraw the pictures.
-2. `python3 _tools/label-store-links.py`
-3. `python3 _tools/build-sitemap.py` (also in `website-tools/`). It sets `lastmod` only for pages whose content changed.
+1. `python3 _tools/airport-guides/build.py` builds the guides. The writing is in `guide_text.py`, the checked facts and sources are in `guides_data.py`, and the build stops if the writing uses a number the facts don't have. `pages.py` builds the other two. `local_posts.py` holds the funny airport signs posts in Spanish, French, Italian, Russian and German (`/es/blog/funny-airport-signs/` and so on) and the Japanese `/ja/blog/airport-welcome-board/`. They aren't translations, so don't copy changes between them. `blog_posts.py` holds the three chauffeur posts in all six languages, and `country_pages.py` the 11 country pages (`/en-gb/`, `/de-de/` and so on). Don't use `--pictures`: it draws the old look. Use `draw-signs.js` (see Design).
+2. `python3 _tools/dress-pages.py` puts the current design on them (build.py still writes the pre-December 2026 markup)
+3. `python3 _tools/label-store-links.py`
+4. `python3 _tools/build-sitemap.py` (also in `website-tools/`). It sets `lastmod` only for pages whose content changed.
 
 - **It must not read as AI-written.** Jamie said the first December 2026 version did. Each guide has its own shape, so don't make them match or add a section to all 22. Write like one person talking to another. Dry jokes are welcome, made-up experiences aren't. Avoid lists of three, closing one-liners, tidy paired sentences and FAQs that repeat the page. Write each language fresh.
 - Every airport fact needs a source linked on the page. Airport pages first, car companies only when named as the source in the text. Move `CHECKED` forward only after re-reading the sources. Recheck about every three months: in December 2026 half the old guides were wrong.
-- Styles for these pages are in `guides.css`, copy buttons in `guides.js`.
+- Styles for these pages are in `assets/pages.css`, copy buttons in `guides.js`.
 - `after-publish.yml` runs after each push to `main`. It waits for the site to publish, checks every page and picture, then sends changed pages to IndexNow. A red run means something live is broken.
 - `robots.txt` welcomes every crawler, AI training included. Don't add `ai-train=no` or `tdmrep.json` back without asking Jamie.
 - Removed in December 2026 because nothing reads them or they described things that don't exist: `openapi.json`, `ai-plugin.json`, `agent-skills`, `api-catalog`, `mcp/`, `dnt-policy.txt`, `humans.txt`, `apple-app-site-association` (the app has no universal links).
@@ -66,12 +67,9 @@ The 22 airport guides, `/airport-pickup-sign/`, `/airport-sign-on-phone/` and `/
 
 21 languages: English `/` (root), Spanish `/es/`, French `/fr/`, Portuguese `/pt/`, Chinese `/zh/`, Japanese `/ja/`, Hindi `/hi/`, Arabic `/ar/`, Korean `/ko/`, German `/de/`, Italian `/it/`, Russian `/ru/`, Norwegian `/no/`, Croatian `/hr/`, Turkish `/tr/`, Dutch `/nl/`, Polish `/pl/`, Greek `/el/`, Czech `/cs/`, Danish `/da/`, Swedish `/sv/`.
 
-**Generator:** `~/.openclaw/workspace/tools/pickup-sign-i18n/i18n-bundle/generate-i18n-pages.py`
-**Translations:** `~/.openclaw/workspace/tools/pickup-sign-i18n/i18n-bundle/translations/{lang}.json`
+**Homepages:** `_tools/build-home.py` (see Design). The older `i18n-bundle/generate-i18n-pages.py` and the one-off `_tools/_gen-*` and `_tools/_patch-*` scripts bring back the old design and wrong colour claims. Don't run them.
 
-Run `python3 generate-i18n-pages.py` from the bundle dir with `pickup-sign-pages/` as a sibling. It strips existing hreflang/lang-switch before inserting fresh ones. **Its translation files predate the December 2026 fact corrections and cover 12 languages, so a re-run brings back the wrong colour and language claims and drops the store link labels.** Correct the translation files against Product Facts first. The same applies to the one-off `_tools/_gen-*` and `_tools/_patch-*` scripts.
-
-Arabic page (`/ar/`) requires `dir="rtl"` on `<html>` and loads `rtl.css`. Confirm both are present after any regeneration.
+Arabic page (`/ar/`) requires `dir="rtl"` on `<html>`. The styles handle the rest.
 
 All pages include `hreflang` tags; `x-default` → English. Each locale is self-canonical.
 
@@ -81,7 +79,15 @@ All pages include `hreflang` tags; `x-default` → English. Each locale is self-
 
 ## Design
 
-- **Background:** `#0A0A0A` | **Accent/headings/CTAs:** `#FFCB00` | **Font:** General Sans (Fontshare)
+**The idea: the page is the sign.** The homepages sit over a live 3D arrivals hall where the phone's screen is the only light. Every other page is held up in one of the app's own colours.
+
+- **Files:** `assets/site.css` (shared), `home.css`, `pages.css`, `site.js` (menus, colour picker), `hall.js` (the hall, plain WebGL2, no library). `base.css`, `style.css`, `guides.css`, `rtl.css` and `app.js` are the old design and no page uses them.
+- **Font:** Roboto Flex, self-hosted as `Sign`, because Android signs are set in Roboto. Nothing loads from another host.
+- **Homepages** are built by `_tools/build-home.py` from the words in `_tools/home-words.json`. Edit the words there, not in the HTML. It leaves each `<head>` alone. Then run the link labels and the sitemap.
+- **Sign pictures and link preview cards** are drawn in the hall: serve the site on port 8080, then `node _tools/draw-signs.js _tools/signs.json`. Japanese signs need Noto Sans JP Black installed.
+- The four scripts and word files are in the shared `website-tools/` folder, like the others.
+- **`.flat,.footer{opacity:.999}` in `home.css` is deliberate.** Fully opaque layers over the hall made Chromium clip it upside down.
+- No WebGL shows a still picture of the hall. Reduced motion stops the crowd and jumps between scenes.
 - **No em dashes anywhere.** Use periods, commas, pipes, or parentheses. (See Slop Cop below.)
 - **Copy perspective:** drivers displaying passenger names. Tagline "Their name. Your screen." Write from the driver's POV. Do not flip.
 - **No "Download" button in the header.** Removed deliberately — hero has store badges. Do not re-add.
@@ -110,7 +116,7 @@ All pages include `hreflang` tags; `x-default` → English. Each locale is self-
 - **Google Search Console:** meta tag `content="ejWFzr8iY0uzBv1Js8k1pKQPFldJk3htjXQhQB-CeZg"` — do not remove.
 - **Bing Webmaster Tools:** meta tag `content="299649B124E5D9AF5DEA553996F388E9"` — do not remove.
 - **GSC "Alternative page with proper canonical tag"** for `/<locale>/index.html` URLs is expected and benign. GitHub Pages returns 200 for both `/<locale>/` and `/<locale>/index.html`; canonical points to the clean path; Google honours it. No action needed.
-- OG image: `og-image-v2.png` (1200×630). If replacing, bump the filename suffix (`v3`, etc.) — do not overwrite in place. Social platforms cache by URL.
+- OG image: `og-image-v3.jpg` (1200×630). If replacing, bump the filename suffix (`v4`, etc.) — do not overwrite in place. Social platforms cache by URL.
 
 ---
 
