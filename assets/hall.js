@@ -1,0 +1,617 @@
+/* The arrivals hall behind the homepage.
+   A dark hall, a crowd, and one phone holding up a name. The phone is the only light.
+   Plain WebGL2, no libraries. Everything here is decoration: the page's words are all in the HTML,
+   and the page works without this file. */
+(function () {
+  'use strict';
+
+  var canvas = document.getElementById('hall');
+  if (!canvas) return;
+  var root = document.documentElement;
+  var CROWD = new URL('crowd.bin', document.currentScript.src).href;   // the people, see "people" below
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var gl = canvas.getContext('webgl2', { antialias: true, stencil: true, alpha: false, powerPreference: 'high-performance' });
+  if (!gl) { root.classList.add('no-hall'); return; }
+
+  /* ---------- the app's 22 background colours, in the app's order ---------- */
+  var COLOURS = ['#000000', '#FFFFFF', '#FFCB00', '#CC0000', '#003580', '#1A3A2A', '#8B1A1A', '#E8840A', '#006B6B', '#B8960C',
+    '#1B1B2F', '#B5334A', '#E8600A', '#81D8D0', '#2D4D2A', '#5C2D82', '#BB2649', '#FF3EA5', '#1A47CC', '#7A5C3A', '#1A1A1A', '#F5F0E8'];
+  var YELLOW = 2;
+  var NAMES = ['Anastasia Papadopoulos', 'J. Smith', 'Dr María José de la Cruz', 'The Fitzgerald Wedding Party', 'Li Wei', 'Christopher Montgomery-Hughes'];
+  function rgb(hex) { return [1, 3, 5].map(function (i) { return parseInt(hex.substr(i, 2), 16) / 255; }); }
+  function ink(hex) {
+    var l = rgb(hex).map(function (c) { return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
+    return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] > 0.1791 ? '#000000' : '#FFFFFF';
+  }
+
+  /* ---------- small maths ---------- */
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function ease(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function mul(a, b) {
+    var o = new Float32Array(16);
+    for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++)
+      o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+    return o;
+  }
+  function norm(v) { var l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function look(e, t) {
+    var z = norm([e[0] - t[0], e[1] - t[1], e[2] - t[2]]), x = norm(cross([0, 1, 0], z)), y = cross(z, x);
+    return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]);
+  }
+  function lens(fov, aspect, sx, sy) {
+    var f = 1 / Math.tan(fov * Math.PI / 360), n = 0.5, r = 220;
+    return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, -sx, -sy, (r + n) / (n - r), -1, 0, 0, 2 * r * n / (n - r), 0]);
+  }
+
+  /* ---------- shaders ---------- */
+  var COMMON = `#version 300 es
+  precision highp float;
+  uniform mat4 uVP; uniform vec3 uEye, uLight; uniform vec2 uRes, uC; uniform vec4 uA, uB;
+  uniform float uWipe, uFlood, uPower, uReach, uRoll, uScrimX, uScrimY; uniform vec3 uPhone; uniform vec2 uHalf;
+  float ring(){ vec2 d=(gl_FragCoord.xy/uRes-uC)*vec2(uRes.x/uRes.y,1.); return length(d); }
+  vec4 hue(){ return mix(uA,uB,smoothstep(uWipe,uWipe-.03,ring())); }
+  vec3 glow(vec4 s){ return mix(vec3(.92,.94,1.)*.8, s.rgb, s.a); }
+  float flood(vec4 s){ return smoothstep(uFlood,uFlood-.7,ring())*s.a; }
+  vec3 base(vec4 s){ return mix(vec3(.022,.021,.024), s.rgb, flood(s)); }
+  vec3 wall(vec4 s){ vec2 d=(gl_FragCoord.xy/uRes-uC)*vec2(uRes.x/uRes.y,1.); return base(s)+glow(s)*uPower*.17*exp(-dot(d,d)*4.5)*(1.-flood(s)); }
+  float grain(){ return fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5; }
+  vec3 finish(vec3 c, vec4 s){
+    vec2 p=gl_FragCoord.xy/uRes;
+    float k=max(abs(uScrimX)*smoothstep(.62,.30,uScrimX<0.?1.-p.x:p.x), uScrimY*smoothstep(.56,.36,p.y));
+    return mix(c,base(s),k)+grain()*.012*(1.-flood(s));
+  }`;
+  var FS_HEAD = COMMON + '\nout vec4 o;\n';
+  // vertex shaders can't read gl_FragCoord, so they get their own header
+  var VS_HEAD = `#version 300 es
+  precision highp float;
+  uniform mat4 uVP; uniform vec3 uEye, uLight, uPhone; uniform vec2 uHalf; uniform float uRoll;
+  `;
+  // People: real walks, played back. uMove holds where every bone goes, frame by frame, one block of rows per kind of person.
+  // iA: x, z, heading, step (0 to 1 is left foot then right). iB: size, idle clock, tone seed (negative is the guest), how much they walk.
+  var PERSON = `
+  layout(location=0) in vec3 aP; layout(location=1) in vec4 aN; layout(location=2) in vec4 aM; layout(location=3) in vec2 aW;
+  layout(location=4) in vec4 iA; layout(location=5) in vec4 iB;
+  uniform highp sampler2D uMove; uniform vec2 uRow;
+  mat3x4 bone(float b, float row){ float x=b*3.; vec2 z=1./vec2(textureSize(uMove,0));
+    return mat3x4(textureLod(uMove,vec2(x+.5,row)*z,0.),textureLod(uMove,vec2(x+1.5,row)*z,0.),textureLod(uMove,vec2(x+2.5,row)*z,0.)); }
+  mat3x4 skin(float row){ return bone(aM.x,row)*aW.x+bone(aM.y,row)*aW.y+(aW.x+aW.y<.99?bone(aM.z,row)*(1.-aW.x-aW.y):mat3x4(0.)); }
+  void pose(out vec3 p, out vec3 n){
+    mat3x4 m; float w=iB.w, go=uRow.x+.5+fract(iA.w)*24., rest=uRow.y+.5+fract(iB.y)*12.;
+    if(w>.99) m=skin(go); else if(w<.01) m=skin(rest); else m=skin(go)*w+skin(rest)*(1.-w);
+    p=vec4(aP/8000.,1.)*m*iB.x; n=vec4(aN.xyz,0.)*m;
+    float c=cos(iA.z),s=sin(iA.z); p.xz=vec2(p.x*c+p.z*s,-p.x*s+p.z*c); n.xz=vec2(n.x*c+n.z*s,-n.x*s+n.z*c);
+    p.xz+=iA.xy; }`;
+  var SRC = {
+    back: [VS_HEAD + 'void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(p*2.-1.,.9999,1.); }',
+      FS_HEAD + `void main(){ vec4 s=hue(); vec3 c=wall(s); o=vec4(finish(c,s),1.); }`],
+    floor: [VS_HEAD + 'layout(location=0) in vec3 aP; out vec3 w; void main(){ w=aP; gl_Position=uVP*vec4(aP,1.); }',
+      FS_HEAD + `in vec3 w; uniform sampler2D uTex;
+      void main(){
+        vec4 s=hue(); float fl=flood(s); vec3 L=glow(s);
+        vec2 p=w.xz; float d=length(vec2(max(abs(p.x)-uHalf.x*.55,0.),p.y));
+        float lit=uPower*smoothstep(-1.2,3.2,p.y)/(1.+pow(d/uReach,2.3));
+        vec3 c=vec3(.022,.021,.024)+L*lit;
+        c=mix(c,s.rgb,fl);
+        vec2 g=abs(fract(w.xz/vec2(3.2)-.5)-.5)*3.2, fw=fwidth(w.xz);
+        float line=max(smoothstep(.02+fw.x,.02,g.x)*min(1.,.05/fw.x),smoothstep(.02+fw.y,.02,g.y)*min(1.,.05/fw.y));
+        c*=1.-.16*line*(1.-fl*.75);
+        vec3 I=normalize(w-uEye), R=reflect(I,vec3(0.,1.,0.));
+        if(w.z>uPhone.z && R.z<-.001){
+          float t=(uPhone.z-w.z)/R.z; vec2 h=(w+R*t).xy-uPhone.xy;
+          float cr=cos(-uRoll),sr=sin(-uRoll); h=vec2(h.x*cr-h.y*sr,h.x*sr+h.y*cr);
+          float soft=.15+t*.05; vec2 q=abs(h)-uHalf+soft;
+          float inside=1.-smoothstep(0.,soft*1.6,length(max(q,0.)));
+          vec3 m=textureLod(uTex,vec2(h.x/uHalf.x,-h.y/uHalf.y)*.5+.5,1.2+t*.28).rgb;
+          float fres=mix(.30,.85,pow(1.-abs(I.y),3.));
+          c=mix(c,m*uPower,inside*fres*exp(-t*.06)*mix(1.,.55,fl));
+        }
+        c=mix(c,wall(s),smoothstep(-3.,-34.,w.z));
+        o=vec4(finish(c,s),1.); }`],
+    person: [VS_HEAD + PERSON + `out vec3 w,n; out vec3 v; flat out float g;
+      float pick(float k){ return fract(abs(iB.z)*k); }
+      void main(){ vec3 p; pose(p,n); w=p; g=iB.z; float a=pick(97.), k=aM.w, t;     // what each part is made of decides how much light it gives back
+        if(k<.5) t=mix(.42,.95,pick(13.)); else if(k<1.5) t=.03+.92*a*a; else if(k<2.5) t=.03+.45*pow(pick(41.),2.); else if(k<3.5) t=.02+.4*pow(pick(29.),4.); else if(k<4.5) t=.03; else t=.04+.7*pow(pick(61.),2.);
+        v=vec3(t,aN.w,k>5.5?1.:0.); gl_Position=uVP*vec4(p,1.); }`,
+      FS_HEAD + `in vec3 w,n; in vec3 v; flat in float g; uniform float uCrowd;
+      void main(){
+        float keep=g<0.?1.:uCrowd; if(keep<.03) discard; if(keep<.999 && fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))>=keep) discard;
+        vec4 s=hue(); float fl=flood(s); vec3 L=glow(s), N=normalize(n), V=normalize(uEye-w), D=uLight-w;
+        float dist=length(D); D/=dist; float tone=v.x;
+        float front=smoothstep(-2.,3.,w.z), att=uPower*front/(1.+pow(dist/(uReach*1.5),2.));
+        float dif=max(dot(N,D)*.85+.15,0.), rim=pow(1.-max(dot(N,V),0.),2.6)*max(dot(N,D)+.5,0.);
+        vec3 c=mix(vec3(.010),vec3(.075),tone)*(.75+.25*N.y)+L*att*(dif*mix(.10,.95,tone)+rim*mix(.55,1.1,tone));
+        vec3 own=vec3(.80,.88,1.)*uPower;                                   // the small light of their own phone
+        c+=own*(v.y*tone*.75+step(.5,v.z)*.8);
+        vec3 f=s.rgb*(mix(.07,.36,tone)*(.8+.2*N.y)+(dif*mix(.12,.42,tone)+rim*.4)*front)+own*step(.5,v.z)*.5;
+        c=mix(c,f,fl);
+        c=mix(c,wall(s),smoothstep(-4.,-30.,w.z)*.97);
+        o=vec4(finish(c,s),1.); }`],
+    shadow: [VS_HEAD + PERSON + `out float h; out vec3 w; flat out float v;
+      void main(){ vec3 p,n; pose(p,n); h=p.y; p.y=max(p.y,0.); vec3 l=uLight; l.x=clamp(p.x,-uHalf.x*.45,uHalf.x*.45);
+        float k=l.y/max(l.y-p.y,.3); w=vec3(l.x+(p.x-l.x)*k,.012,l.z+(p.z-l.z)*k); v=iB.z; gl_Position=uVP*vec4(w,1.); }`,
+      FS_HEAD + `in float h; in vec3 w; flat in float v; uniform float uCrowd;
+      void main(){ vec4 s=hue(); vec2 p=gl_FragCoord.xy/uRes;
+        float k=max(abs(uScrimX)*smoothstep(.62,.30,uScrimX<0.?1.-p.x:p.x), uScrimY*smoothstep(.56,.36,p.y));
+        float a=(v>=0.&&uCrowd<.03?0.:1.)*mix(.95,.16,smoothstep(.0,1.75,h))*smoothstep(-1.,3.,w.z)*(1.-k)*(v<0.?1.:uCrowd);
+        o=vec4(s.rgb*.12*s.a,a*mix(1.,.62,flood(s))); }`],
+    body: [VS_HEAD + `layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; out vec3 w,n;
+      void main(){ float c=cos(uRoll),s=sin(uRoll); mat2 r=mat2(c,s,-s,c); w=vec3(r*aP.xy,aP.z)+uPhone; n=vec3(r*aN.xy,aN.z); gl_Position=uVP*vec4(w,1.); }`,
+      FS_HEAD + `in vec3 w,n; void main(){ vec4 s=hue(); vec3 N=normalize(n),V=normalize(uEye-w); float r=pow(1.-max(dot(N,V),0.),2.);
+        vec3 c=N.z>.9?vec3(.012):vec3(.10)+vec3(.55)*r+glow(s)*.12*uPower; o=vec4(finish(c,s),1.); }`],
+    screen: [VS_HEAD + `layout(location=0) in vec3 aP; out vec2 q; void main(){ q=aP.xy; float c=cos(uRoll),s=sin(uRoll);
+        vec3 w=vec3(mat2(c,s,-s,c)*(aP.xy*uHalf),.27)+uPhone; gl_Position=uVP*vec4(w,1.); }`,
+      FS_HEAD + `in vec2 q; uniform sampler2D uTex; void main(){ vec4 s=hue(); vec2 p=abs(q*uHalf)-uHalf+.85; float d=length(max(p,0.))-.85;
+        float a=1.-smoothstep(-fwidth(d),0.,d); if(a<.01) discard;
+        vec3 c=texture(uTex,vec2(q.x,-q.y)*.5+.5).rgb; c*=mix(.28,1.,clamp(uPower,0.,1.));
+        o=vec4(mix(vec3(.012),finish(c,s),a),1.); }`]
+  };
+  function build(src) {
+    var p = gl.createProgram();
+    [gl.VERTEX_SHADER, gl.FRAGMENT_SHADER].forEach(function (t, i) { var s = gl.createShader(t); gl.shaderSource(s, src[i]); gl.compileShader(s); gl.attachShader(p, s); s.t = t; p[i] = s; });
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getShaderInfoLog(p[0]) + gl.getShaderInfoLog(p[1]) + gl.getProgramInfoLog(p));
+    var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (var i = 0; i < n; i++) { var a = gl.getActiveUniform(p, i); u[a.name] = [gl.getUniformLocation(p, a.name), a.type]; }
+    return { p: p, u: u };
+  }
+  function set(prog, vals) {
+    gl.useProgram(prog.p);
+    for (var k in prog.u) {
+      var v = vals[k], l = prog.u[k][0]; if (v === undefined) continue;
+      switch (prog.u[k][1]) {
+        case gl.FLOAT: gl.uniform1f(l, v); break; case gl.FLOAT_VEC2: gl.uniform2fv(l, v); break; case gl.FLOAT_VEC3: gl.uniform3fv(l, v); break;
+        case gl.FLOAT_VEC4: gl.uniform4fv(l, v); break; case gl.FLOAT_MAT4: gl.uniformMatrix4fv(l, false, v); break; default: gl.uniform1i(l, v);
+      }
+    }
+  }
+
+  /* ---------- people ----------
+     crowd.bin holds a dozen clothed people (MakeHuman, CC0) in a close-up and a distant version, and how each one walks and
+     waits (motion capture from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217). Made by website-tools/crowd. */
+  var KINDS = [], ROWS = 24 + 1 + 12 + 1, BONES = 23, move;
+  function people(raw) {
+    var n = new DataView(raw).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(raw, 4, n))), bytes = new Uint8Array(raw, 4 + n), q = 1 / head.q;
+    function read(at, rows, cols) {                // undo the packing: low bytes, then high bytes, each value a step from the one before
+      var t = rows * cols, o = new Int16Array(t);
+      for (var c = 0; c < cols; c++) for (var r = 0, v = 0; r < rows; r++) { var i = at + c * rows + r; v = v + (bytes[i] | bytes[i + t] << 8) & 65535; o[r * cols + c] = v; }
+      return o;
+    }
+    var frames = new Float32Array(head.kinds.length * ROWS * BONES * 12);
+    head.kinds.forEach(function (k, kind) {
+      k.row = kind * ROWS;
+      k.clips.forEach(function (at, clip) {
+        var N = head.frames[clip], d = read(at, N, BONES * 7), top = k.row + (clip ? 25 : 0);
+        for (var f = 0; f <= N; f++) for (var b = 0; b < BONES; b++) {
+          var i = (f % N) * BONES * 7 + b * 7, x = d[i] * q, y = d[i + 1] * q, z = d[i + 2] * q, w = d[i + 3] * q, l = 2 / (x * x + y * y + z * z + w * w);
+          frames.set([1 - l * (y * y + z * z), l * (x * y - z * w), l * (x * z + y * w), d[i + 4] * q, l * (x * y + z * w), 1 - l * (x * x + z * z), l * (y * z - x * w), d[i + 5] * q,
+            l * (x * z - y * w), l * (y * z + x * w), 1 - l * (x * x + y * y), d[i + 6] * q], ((top + f) * BONES + b) * 12);
+        }
+      });
+      k.mesh = k.lods.map(function (m) {
+        var d = read(m[1], m[0], 13), v = new ArrayBuffer(m[0] * 16), a = new Int16Array(v), s = new Int8Array(v), u = new Uint8Array(v);
+        for (var i = 0; i < m[0]; i++) {
+          var o = i * 16, e = i * 13; a.set([d[e], d[e + 1], d[e + 2]], o / 2);
+          s[o + 6] = d[e + 3]; s[o + 7] = d[e + 4]; s[o + 8] = d[e + 5]; s[o + 9] = d[e + 7] >> 1;
+          u[o + 10] = d[e + 8]; u[o + 11] = d[e + 9]; u[o + 12] = d[e + 10]; u[o + 13] = d[e + 6]; u[o + 14] = d[e + 11]; u[o + 15] = d[e + 12];
+        }
+        var vb = gl.createBuffer(), ib = gl.createBuffer(); gl.bindVertexArray(null);
+        gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(read(m[3], m[2] * 3, 1)), gl.STATIC_DRAW);
+        return { vb: vb, ib: ib, n: m[2] * 3 };
+      });
+      KINDS.push(k);
+    });
+    move = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, move);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, BONES * 3, frames.length / BONES / 12, 0, gl.RGBA, gl.FLOAT, frames);
+    [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (f) { gl.texParameteri(gl.TEXTURE_2D, f, gl.LINEAR); });
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (f) { gl.texParameteri(gl.TEXTURE_2D, f, gl.CLAMP_TO_EDGE); });
+    gl.activeTexture(gl.TEXTURE0);
+  }
+  function drawn(mesh, inst) {                     // one mesh, repeated for everyone in an instance buffer
+    var a = gl.createVertexArray(), F = gl.FLOAT; gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vb);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.SHORT, false, 16, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.BYTE, true, 16, 6);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, false, 16, 10);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 2, gl.UNSIGNED_BYTE, true, 16, 14);
+    gl.bindBuffer(gl.ARRAY_BUFFER, inst);
+    [4, 5].forEach(function (l, j) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, F, false, 32, j * 16); gl.vertexAttribDivisor(l, 1); });
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ib); gl.bindVertexArray(null); return a;
+  }
+
+  function vao(attrs, idx) {
+    var a = gl.createVertexArray(); gl.bindVertexArray(a); attrs();
+    if (idx) { gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW); }
+    gl.bindVertexArray(null); return a;
+  }
+  function buffer(data, sizes) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+    var st = sizes.reduce(function (x, y) { return x + y; }, 0) * 4, off = 0;
+    sizes.forEach(function (s, k) { gl.enableVertexAttribArray(k); gl.vertexAttribPointer(k, s, gl.FLOAT, false, st, off); off += s * 4; });
+  }
+
+  /* ---------- set up ---------- */
+  var P = {}, W = 1, H = 1, HALF = [7.6, 3.5], small = innerWidth < 760;
+  try { for (var key in SRC) P[key] = build(SRC[key]); } catch (e) { console.warn('hall:', e.message); root.classList.add('no-hall'); return; }
+
+  var COUNT = small ? 190 : 420, folk = [], CHILD = 11, guest = { kind: 0, x: 3, z: 30, h: Math.PI, step: 0, s: 1.02, tone: -.31, clock: 0, v: 0, w: 0 };
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function gather() {
+    var i, p, kind = 0;
+    for (i = 0; i < COUNT; i++) {
+      p = { kind: kind++ % CHILD, x: rnd(-27, 27), z: rnd(-34, 40), step: rnd(0, 1), clock: rnd(0, 1), s: rnd(.95, 1.04), tone: rnd(.05, 1), v: 0, w: 1, dir: Math.random() < .62 ? -1 : 1, lane: rnd(0, 3.2), keen: rnd(.86, 1.06), sway: rnd(0, 6.28) };
+      p.r = p.kind === 0 || p.kind === 3 || p.kind === 5 ? .62 : .48;
+      p.h = p.dir < 0 ? Math.PI : 0; folk.push(p);
+      if (i % 9 === 4) {                           // someone waiting, often facing a friend
+        p.waits = true; p.w = 0; p.x = (Math.random() < .5 ? -1 : 1) * rnd(10.5, 24); p.z = rnd(-6, 20); p.h = rnd(-3.1, 3.1);
+        var q = folk[i - 1]; if (Math.random() < .6 && !q.with) { q.waits = true; q.w = 0; var d = rnd(.95, 1.25); q.x = p.x + Math.sin(p.h) * d; q.z = p.z + Math.cos(p.h) * d; q.h = p.h + Math.PI + rnd(-.35, .35); p.with = q; q.with = p; }
+      } else if (i % 7 === 2) {                    // two who came together, sometimes a parent and child
+        var a = folk[i - 1]; if (!a.waits && !a.with && !a.lead) { p.lead = a; a.with = p; p.with = a; p.side = Math.random() < .5 ? .78 : -.78; if (Math.random() < .4) { p.kind = CHILD; p.side *= .8; p.s = rnd(.92, 1.08); } p.dir = a.dir; p.h = a.h; p.x = a.x + p.side; p.z = a.z; }
+      }
+      p.stride = KINDS[p.kind].stride * p.s; p.pace = p.stride / 1.1 * p.keen; p.v = p.waits ? 0 : p.pace;
+    }
+    guest.stride = KINDS[guest.kind].stride * guest.s;
+    KINDS.forEach(function (m, k) {
+      m.mine = folk.filter(function (p) { return p.kind === k; }); if (k === guest.kind) m.mine.push(guest);
+      m.near = new Float32Array(m.mine.length * 8); m.far = new Float32Array(m.mine.length * 8);
+      m.buf = [m.near, m.far].map(function (d) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d.byteLength, gl.DYNAMIC_DRAW); return b; });
+      m.close = drawn(m.mesh[0], m.buf[0]); m.away = drawn(m.mesh[1], m.buf[1]); m.shade = drawn(m.mesh[1], m.buf[0]);
+    });
+  }
+  var floorVao = vao(function () { buffer([-160, 0, 80, 160, 0, 80, -160, 0, -140, 160, 0, -140], [3]); });
+  var quadVao = vao(function () { buffer([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0], [3]); });
+  var phone = (function () {                       // rounded slab
+    var v = [], idx = [], hw = HALF[0] + .3, hh = HALF[1] + .3, r = 1.15, ring = [], q, j;
+    for (q = 0; q < 4; q++) for (j = 0; j <= 9; j++) {
+      var t = (q + j / 9) * Math.PI / 2, cx = (q === 0 || q === 3 ? 1 : -1) * (hw - r), cy = (q < 2 ? 1 : -1) * (hh - r);
+      ring.push([cx + Math.cos(t) * r, cy + Math.sin(t) * r, Math.cos(t), Math.sin(t)]);
+    }
+    var n = ring.length;
+    v.push(0, 0, .26, 0, 0, 1); ring.forEach(function (p) { v.push(p[0], p[1], .26, 0, 0, 1); });
+    for (j = 0; j < n; j++) idx.push(0, 1 + j, 1 + (j + 1) % n);
+    var b = n + 1; ring.forEach(function (p) { v.push(p[0], p[1], .26, p[2], p[3], .15, p[0], p[1], -.3, p[2], p[3], 0); });
+    for (j = 0; j < n; j++) { var a = b + j * 2, c = b + ((j + 1) % n) * 2; idx.push(a, a + 1, c, c, a + 1, c + 1); }
+    return { vao: vao(function () { buffer(v, [3, 3]); }, idx), n: idx.length };
+  })();
+
+  /* ---------- what's on the phone's screen ---------- */
+  var tex = gl.createTexture(), art = document.createElement('canvas'), pen = art.getContext('2d'), TW = 1520, TH = 700, lastArt = '';
+  art.width = TW; art.height = TH;
+  var FACE = '-apple-system, BlinkMacSystemFont, Roboto, "Sign", "Segoe UI", "Noto Sans", "Hiragino Sans", "Noto Sans JP", sans-serif';
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  var aniso = gl.getExtension('EXT_texture_filter_anisotropic'); if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+  function bits(x) { var c = 0; while (x) { c += x & 1; x >>= 1; } return c; }
+  function wrap(text, w, h, max) {                 // biggest size that fits, trying every sensible line break
+    var words = text.split(' '), best = null, n = words.length;
+    pen.font = '900 100px ' + FACE;
+    // fewest breaks first, so a line only breaks when that makes the name clearly bigger
+    var masks = []; for (var q = 0; q < 1 << (n - 1); q++) masks.push(q);
+    masks.sort(function (a, b) { return bits(a) - bits(b); });
+    for (var mi = 0; mi < masks.length; mi++) {
+      var mask = masks[mi];
+      var lines = [words[0]];
+      for (var k = 1; k < n; k++) if (mask >> (k - 1) & 1) lines.push(words[k]); else lines[lines.length - 1] += ' ' + words[k];
+      var widest = Math.max.apply(0, lines.map(function (l) { return pen.measureText(l).width; }));
+      var size = Math.min(w / widest * 100, h / (lines.length * 1.04), max);
+      if (!best || size > best.size * (1 + .22 * Math.max(0, lines.length - best.lines.length))) best = { size: size, lines: lines };
+    }
+    return best;
+  }
+  function paint(o) {
+    var id = JSON.stringify(o); if (id === lastArt) return; lastArt = id;
+    var w = TW, h = TH; pen.setTransform(1, 0, 0, 1, 0, 0); pen.fillStyle = o.bg; pen.fillRect(0, 0, TW, TH);
+    if (o.tall) { pen.translate(TW, 0); pen.rotate(Math.PI / 2); w = TH; h = TW; }
+    var fg = ink(o.bg); pen.fillStyle = fg; pen.textAlign = 'center'; pen.textBaseline = 'middle';
+    if (o.keys) {
+      var ky = h * .60; pen.fillStyle = '#1b1b1d'; pen.fillRect(0, ky, w, h - ky);
+      ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'].forEach(function (row, r) {
+        var kw = w / 10.6, x0 = (w - row.length * kw) / 2, y = ky + 34 + r * 112;
+        row.split('').forEach(function (ch, c) {
+          pen.fillStyle = ch === o.press ? '#fff' : '#4a4a4e'; pen.beginPath(); pen.roundRect(x0 + c * kw + 4, y, kw - 8, 92, 12); pen.fill();
+          pen.fillStyle = ch === o.press ? '#000' : '#fff'; pen.font = '500 42px ' + FACE; pen.fillText(ch, x0 + c * kw + kw / 2, y + 48);
+        });
+      });
+      pen.fillStyle = '#4a4a4e'; pen.beginPath(); pen.roundRect(w * .24, ky + 370, w * .5, 92, 12); pen.fill();
+      pen.fillStyle = '#FFCB00'; pen.beginPath(); pen.roundRect(w * .76, ky + 370, w * .21, 92, 12); pen.fill();
+      pen.strokeStyle = '#000'; pen.lineWidth = 9; pen.lineCap = pen.lineJoin = 'round'; pen.beginPath(); pen.moveTo(w * .84, ky + 417); pen.lineTo(w * .858, ky + 434); pen.lineTo(w * .893, ky + 398); pen.stroke();
+      h = ky; pen.fillStyle = fg;
+    }
+    if (o.hint) { pen.globalAlpha = .9; var f = wrap(o.hint, w * .8, h * .3, 74); pen.font = '600 ' + f.size + 'px ' + FACE; f.lines.forEach(function (l, k) { pen.fillText(l, w / 2, h / 2 + (k - (f.lines.length - 1) / 2) * f.size * 1.2); }); pen.globalAlpha = 1; }
+    if (o.text !== undefined && (o.text || o.caret)) {
+      var b = wrap(o.fit ? o.fit.replace(/ /g, '\u00a0') : o.text || ' ', w * .86, h * .86, h * .62), n = b.lines.length; pen.font = '900 ' + b.size + 'px ' + FACE;
+      if (o.fit) {                                 // typing: size is fixed by the finished name
+        var full = pen.measureText(o.fit).width, x = (w - full) / 2; pen.textAlign = 'left'; pen.fillText(o.text, x, h / 2);
+        if (o.caret) { pen.fillStyle = '#FFCB00'; pen.fillRect(x + pen.measureText(o.text).width + b.size * .05, h / 2 - b.size * .5, b.size * .07, b.size); }
+      } else b.lines.forEach(function (l, k) { pen.fillText(l, w / 2, h / 2 + (k - (n - 1) / 2) * b.size * 1.04 + b.size * .03); });
+    }
+    gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, art); gl.generateMipmap(gl.TEXTURE_2D);
+  }
+
+  var rtl = root.dir === 'rtl';                     // Arabic reads from the right, so the phone moves to the left
+
+  /* ---------- scenes: where the camera stands and how bright the sign is ----------
+     eye, at: camera and what it looks at. d / m: where the phone sits on wide and narrow screens (-1 to 1),
+     then how much the text side fades out. far: extra distance on narrow screens. */
+  var S = {
+    hero:    { eye: [-9, 7.2, 31], at: [0, 3.4, 0], fov: 34, roll: 0, power: 1.15, reach: 16, flood: 0, crowd: 1, d: [.27, .27], m: [0, .36], sx: 0, sy: .55, sb: .3 },
+    open:    { eye: [5, 5.2, 30], at: [0, 7.4, 0], fov: 38, roll: 1, power: .8, reach: 9, flood: 0, crowd: 1, d: [.36, .02], m: [0, .38], sx: .85, sy: .9, sb: 0 },
+    type:    { eye: [-1, 7, 25], at: [0, 7.6, 0], fov: 38, roll: 1, power: .85, reach: 11, flood: 0, crowd: 1, d: [.36, .02], m: [0, .38], sx: .85, sy: .9, sb: 0 },
+    show:    { eye: [-7, 8.5, 34], at: [0, 3.4, 0], fov: 36, roll: 0, power: 1.1, reach: 30, flood: 1, crowd: 1, d: [.34, .16], m: [0, .38], sx: 1, sy: 1, sb: 0 },
+    awake:   { eye: [10, 5.4, 27], at: [0, 3.6, 0], fov: 38, roll: 0, power: .95, reach: 6, flood: 0, crowd: 1, d: [.36, .10], m: [0, .38], sx: .9, sy: .9, sb: 0 },
+    bright:  { eye: [-6, 21, 33], at: [0, 1, 4], fov: 40, roll: 0, power: 1.2, reach: 40, flood: 1, crowd: 1, d: [.34, .10], m: [0, .38], sx: 1, sy: 1, sb: 0 },
+    wrap:    { eye: [4, 5.6, 32], at: [0, 3.8, 0], fov: 38, roll: 0, power: 1, reach: 14, flood: 1, crowd: 1, d: [.40, .10], m: [0, .38], sx: 1, sy: 1, sb: 0 },
+    offline: { eye: [0, 33, 13], at: [0, 0, 5.5], fov: 36, roll: 0, power: 1.1, reach: 9, flood: 0, crowd: 1, d: [.34, 0], m: [0, .36], sx: .9, sy: .9, sb: 0 },
+    many:    { eye: [-10, 11, 30], at: [0, 3, 0], fov: 38, roll: 0, power: 1.1, reach: 30, flood: 1, crowd: 1, d: [.36, .10], m: [0, .38], sx: 1, sy: 1, sb: 0 },
+    clean:   { eye: [0, 4.2, 30], at: [0, 3.8, 0], fov: 38, roll: 0, power: 1.1, reach: 30, flood: 1, crowd: 0, d: [.42, .02], m: [0, .38], sx: 1, sy: 1, sb: 0 },
+    colours: { eye: [8, 6.4, 30], at: [0, 3.6, 0], fov: 38, roll: 0, power: 1.1, reach: 30, flood: 1, crowd: 1, d: [.34, .12], m: [0, .38], sx: 1, sy: 1, sb: 0 },
+    found:   { eye: [-4, 4.4, 34], at: [0, 3.6, 0], fov: 36, roll: 0, power: 1.1, reach: 13, flood: 0, crowd: 0, d: [.42, .06], m: [0, .38], sx: .85, sy: .85, sb: 0 }
+  };
+  var beats = [].map.call(document.querySelectorAll('[data-scene]'), function (el) { return { el: el, name: el.dataset.scene, y: 0 }; });
+  var covers = [].slice.call(document.querySelectorAll('[data-cover]')), coverY = [];
+  var name0 = canvas.dataset.name || 'Mr Smith', name1 = canvas.dataset.name2 || 'J. Smith', hint = canvas.dataset.hint || 'Tap to enter name';
+
+  function top(e) { var t = 0; for (; e; e = e.offsetParent) t += e.offsetTop; return t; }   // where it sits on the page, whatever it's animating
+  function lines(els) {                            // left and right edge of the words themselves
+    var l = 1e9, r = -1e9;
+    els.forEach(function (e) {
+      for (var t = document.createTreeWalker(e, 4), n; n = t.nextNode();) {   // text only, because a block's own box is as wide as its column
+        var g = document.createRange(); g.selectNodeContents(n); [].forEach.call(g.getClientRects(), function (q) { if (q.width > 2) { l = Math.min(l, q.left); r = Math.max(r, q.right); } });
+      }
+      var b = e.querySelector('img'); if (b) { b = b.getBoundingClientRect(); l = Math.min(l, b.left); r = Math.max(r, b.right); }
+    });
+    return [l, r];
+  }
+  function beside(els, top, bottom) { var x = lines(els), w = innerWidth; return rtl ? [10, top, x[0] - 22, bottom] : [x[1] + 22, top, w - 10, bottom]; }
+  function room(b) { return Math.min(b[2] - b[0], (b[3] - b[1]) * 2.1); }   // how wide a sign fits in there
+  function measure() {
+    var y = scrollY, w = innerWidth, h = innerHeight, tall = w / h <= 1 || w <= 760, head = 76;
+    beats.forEach(function (b, i) {
+      var el = b.el, h1 = el.querySelector('h1'), words = [].slice.call(el.querySelectorAll('h1,h2,h3,p,.n,.app-badge')).filter(function (e) { return e.offsetParent; }), start = top(el), from = Math.min.apply(0, words.map(top));
+      b.y = start + el.offsetHeight / 2; b.end = start + el.offsetHeight; b.top = from;
+      // the free space for the sign, as left, top, right, bottom on the screen
+      if (h1) {
+        var above = [10, head, w - 10, from - 26], side = beside([h1], head, Math.min(top(el.querySelector('.hero__side')) - 26, h * .72));
+        b.box = !tall && room(side) > room(above) ? side : above;
+      } else b.box = tall ? [10, head, w - 10, from - (b.y - h / 2) - 24] : beside(words, head, h - 12);
+    });
+    coverY = covers.map(function (c) { var r = c.getBoundingClientRect(); return [r.top + y, r.bottom + y]; });
+  }
+  var quality = 1;
+  function size() {
+    small = innerWidth < 760;
+    var d = Math.min(devicePixelRatio || 1, small ? 2 : 1.75) * quality, w = canvas.clientWidth, h = canvas.clientHeight;
+    W = Math.max(1, Math.round(w * d)); H = Math.max(1, Math.round(h * d));
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    measure();
+  }
+
+  /* ---------- colour changes spread outwards from the phone ---------- */
+  var colA = YELLOW, colB = YELLOW, wipe = 9, picked = YELLOW, autoCol = YELLOW, manyAt = 0;
+  function v4(i) { var c = rgb(COLOURS[i]); return [c[0], c[1], c[2], i === 0 ? 0 : 1]; }
+  function turnTo(i) { if (i === colB) return; colA = colB; colB = i; wipe = 0; }
+  window.PickUpHall = { colours: COLOURS, ink: ink, pick: function (i) { picked = i; wake(); }, pause: function (v) { paused = v; wake(); } };
+
+  /* ---------- the crowd ----------
+     People go where they face. They turn and change pace gradually, look ahead, and step aside before they'd bump into someone. */
+  var cells = new Map(), mouse = null, CELL = 2.4;
+  function turn(a) { return Math.atan2(Math.sin(a), Math.cos(a)); }
+  function spot(x, z) { return (Math.floor(x / CELL) + 500) * 1000 + Math.floor(z / CELL) + 500; }
+  function walk(dt, hw) {
+    var i, p, k, c; cells.clear();
+    for (i = 0; i < folk.length; i++) { p = folk[i]; p.vx = Math.sin(p.h) * p.v; p.vz = Math.cos(p.h) * p.v; k = spot(p.x, p.z); c = cells.get(k); if (c) c.push(p); else cells.set(k, [p]); }
+    for (i = 0; i < folk.length; i++) {
+      p = folk[i]; p.clock += dt / 7;
+      if (p.waits) { p.w = 0; continue; }
+      var tx = Math.sin(p.z * .11 + p.sway) * .10 * p.pace, tz = p.dir * p.pace, l = p.lead, hurry = 1;
+      if (l && Math.abs(l.z - p.z) < 6) {          // keep beside the one they're with
+        var ox = Math.cos(l.h) * p.side, oz = -Math.sin(l.h) * p.side; tx = l.vx + (l.x + ox - p.x) * 1.1; tz = l.vz + (l.z + oz - p.z) * 1.1; hurry = 1.25;
+      } else {
+        var ahead = -p.z * p.dir, side = p.x < 0 ? -1 : 1, clear = hw + 1.4 + p.lane;   // round the phone, in one long curve
+        if (Math.abs(p.x) < clear && ahead > -1 && ahead < 17) { var ax = side * clear - p.x, az = Math.max(ahead - 1.5, 1.2) * p.dir, al = p.pace / Math.hypot(ax, az); tx = ax * al; tz = az * al; }
+        else if (Math.abs(p.x) > 25) tx -= side * .5;
+      }
+      for (var a = -1; a < 2; a++) for (var b = -1; b < 2; b++) {
+        var cell = cells.get(spot(p.x + a * CELL, p.z + b * CELL)); if (!cell) continue;
+        for (var j = 0; j < cell.length; j++) {
+          var q = cell[j]; if (q === p) continue;
+          var dx = p.x - q.x, dz = p.z - q.z, room = (p.r + q.r) * (q === p.with ? .55 : 1), now = Math.hypot(dx, dz) || .01;
+          var rx = p.vx - q.vx, rz = p.vz - q.vz, rr = rx * rx + rz * rz, t = rr > .01 ? clamp(-(dx * rx + dz * rz) / rr, 0, 2.2) : 0;   // when they'd be closest
+          var fx = dx + rx * t, fz = dz + rz * t, f = Math.hypot(fx, fz);
+          if (f < room) { if (f < .05) { fx = -p.vz * .1; fz = p.vx * .1; f = Math.hypot(fx, fz) || 1; } var push = (room - f) / f * 2.6 / (t + .35); tx += fx * push; tz += fz * push * .6; }
+          if (now < room * .8) { var out = (room * .8 - now) * Math.min(1, dt * 2) / now; p.x += dx * out; p.z += dz * out; }
+        }
+      }
+      var spin = 1.9;
+      if (mouse) { var mx = p.x - mouse[0], mz = p.z - mouse[1], m = Math.hypot(mx, mz) + .01; if (m < 3.6) { var g = (3.6 - m) * 1.5 / m; tx += mx * g; tz += mz * g; spin = 3.4; hurry = 1.5; } }
+      var want = Math.hypot(tx, tz), off = want > .05 ? turn(Math.atan2(tx, tz) - p.h) : 0;
+      p.h = turn(p.h + clamp(off * 3.2, -spin, spin) * dt);
+      var go = clamp(want * Math.max(Math.cos(off), 0), 0, p.pace * hurry); p.v += clamp(go - p.v, -2.6 * dt, 1.6 * dt);
+      p.x += Math.sin(p.h) * p.v * dt; p.z += Math.cos(p.h) * p.v * dt;
+      if (Math.abs(p.x) < hw + .5 && Math.abs(p.z) < .9) p.z = p.z > 0 ? .9 : -.9;
+      stride(p, dt);
+      if (p.z * p.dir > (p.dir < 0 ? 36 : 43) && (!l || Math.abs(l.z - p.z) > 6)) { p.z = p.dir < 0 ? rnd(39, 43) : rnd(-36, -33); p.x = rnd(-26, 26); p.h = p.dir < 0 ? Math.PI : 0; p.v = p.pace; if (p.with && p.with.lead === p) { p.with.x = p.x + p.with.side; p.with.z = p.z; p.with.h = p.h; } }
+    }
+  }
+  function stride(p, dt) {                         // slow walkers take shorter steps; feet always cover the ground they should
+    var w = clamp(Math.sqrt(p.v / (p.stride / 1.1)) * 1.04, 0, 1); p.w += (w - p.w) * Math.min(1, dt * 6);
+    p.step = (p.step + p.v * dt / (p.stride * Math.max(p.w, .3))) % 1;
+  }
+
+  /* ---------- frame ---------- */
+  var pose = null, cur = null, time = 0, last = 0, raf = 0, paused = false, intro = 0, dirty = true, shown = false, slow = 0, frames = 0;
+  function state(pos) {
+    var a = beats[0], b = beats[0], t = 0;
+    for (var i = 0; i < beats.length; i++) { if (beats[i].y <= pos) { a = beats[i]; b = beats[i + 1] || a; } }
+    if (a !== b) t = clamp((pos - a.y) / (b.y - a.y), 0, 1);
+    return { a: a.name, b: b.name, boxA: a.box, boxB: b.box, t: calm.matches ? (t > .5 ? 1 : 0) : ease((t - .18) / .64), raw: t };
+  }
+  function blend(k) {
+    var a = S[k.a], b = S[k.b], o = {}, t = k.t;
+    for (var n in a) o[n] = Array.isArray(a[n]) ? a[n].map(function (v, j) { return mix(v, b[n][j], t); }) : mix(a[n], b[n], t);
+    o.box = k.boxA.map(function (v, j) { return mix(v, k.boxB[j], t); });
+    return o;
+  }
+  function chase(o, dt) {
+    if (!cur || calm.matches) { cur = o; return; }
+    var t = 1 - Math.exp(-dt * 7);
+    for (var n in o) cur[n] = Array.isArray(o[n]) ? o[n].map(function (v, j) { return mix(cur[n][j], v, t); }) : mix(cur[n], o[n], t);
+  }
+  function shift(c, wide) { return wide ? [rtl ? -c.d[0] : c.d[0], c.d[1]] : c.m; }
+  var pointer = [0, 0], lean = [0, 0];
+
+  function frame(now) {
+    raf = 0; if (!KINDS.length) return; var dt = Math.min((now - last) / 1000 || .016, .05); last = now;
+    var still = paused || calm.matches, y = scrollY, vh = innerHeight;
+    var hidden = coverY.some(function (c) { return c[0] <= y && c[1] >= y + vh; });
+    if (hidden || document.hidden) { cur = null; return; }
+    if (!still) { time += dt; slow = slow * .95 + (dt > .03 ? .05 : 0); if (++frames > 90 && slow > .5 && quality > .55) { quality *= .8; frames = 0; slow = 0; size(); } }
+
+    var k = state(y + vh / 2), at = k.t > .5 ? k.b : k.a; chase(pose ? pose.scene : blend(k), dt);
+    intro = calm.matches ? 1 : Math.min(1, intro + dt / 1.5);
+    var c = cur, wide = W / H > 1, asp = W / H, hold = ease(intro);
+
+    // which colour the sign should be
+    var want = YELLOW;
+    if (at === 'open' || at === 'type') want = 0;
+    if (at === 'many') { if (!still && time - manyAt > 1.15) { manyAt = time; do { autoCol = 1 + Math.floor(Math.random() * 21); } while (autoCol === colB); } want = autoCol; }
+    if (at === 'colours') want = picked;
+    if (pose) { colA = colB = pose.colour; wipe = 9; want = colB; }
+    turnTo(want); wipe = calm.matches ? 9 : wipe + dt * 3.4;
+
+    // what the screen says
+    var scr = { bg: COLOURS[colB], text: name0 }, tall = c.roll > .5;
+    if (at === 'open') scr = { bg: '#000000', hint: hint };
+    if (at === 'type') {
+      var self = beats.find(function (b) { return b.name === 'type'; }), n = clamp(((y + vh / 2) - (self.y - vh * .34)) / (vh * .5), 0, 1);
+      var typed = name0.slice(0, Math.round(n * name0.length));
+      scr = { bg: '#000000', text: typed, fit: name0, caret: still || (time * 1.7 % 1) < .6, keys: 1, press: n < 1 ? typed.slice(-1).toUpperCase() : '' };
+    }
+    if (at === 'wrap') scr.text = NAMES[Math.floor(time / 1.9) % NAMES.length];
+    if (at === 'colours') scr.text = name1;
+    if (pose) scr = { bg: COLOURS[pose.colour], text: pose.text };
+    scr.tall = tall; paint(scr);
+
+    // page text over the hall: black or white, whichever reads
+    var lit = c.flood > .55 && colB !== 0 && wipe > .35, col = lit ? ink(COLOURS[colB]) : '#FFFFFF';
+    if (root.dataset.ink !== col) { root.dataset.ink = col; root.style.setProperty('--hall-ink', col); root.style.setProperty('--hall-ink-rgb', col === '#000000' ? '0,0,0' : '255,255,255'); }
+    if (root.style.getPropertyValue('--hall-bg') !== (lit ? COLOURS[colB] : '#060506')) root.style.setProperty('--hall-bg', lit ? COLOURS[colB] : '#060506');
+
+    // camera
+    lean[0] += (pointer[0] - lean[0]) * Math.min(1, dt * 3); lean[1] += (pointer[1] - lean[1]) * Math.min(1, dt * 3);
+    var far = wide ? Math.max(1, 1.5 / asp) : clamp(.80 / asp, 1, 2.0), sh = shift(c, wide), at3 = c.at, roll = c.roll * Math.PI / 2;
+    if (!wide && c.roll > .02) far = mix(far, clamp(.66 / asp, 1.1, 1.6) , c.roll);
+    var roomy = c.box, end = beats[beats.length - 1];
+    if (!pose && k.b === 'found') {                 // the footer pushes the last words up, and the sign makes room for them
+      var foot = wide ? Math.min(vh, end.end - y) - vh * .2 : Math.min(vh * .62, end.top - y - vh * .06); roomy = roomy.slice(); roomy[3] = mix(roomy[3], foot, k.a === k.b ? 1 : k.t); roomy[1] = Math.min(roomy[1], roomy[3] - 84);
+    }
+    var hw = HALF[0] * Math.abs(Math.cos(roll)) + HALF[1] * Math.abs(Math.sin(roll)), hh = HALF[1] * Math.abs(Math.cos(roll)) + HALF[0] * Math.abs(Math.sin(roll));
+    var pc = [0, hh + .42, 0], eye, vp, edge;
+    function stand() {
+      eye = c.eye.map(function (v, j) { return at3[j] + (v - at3[j]) * far; });
+      eye[0] += lean[0] * 2.6; eye[1] = Math.max(1.2, eye[1] + lean[1] * 1.2 + (1 - hold) * 1.5); eye[2] += (1 - hold) * 7; eye[0] += Math.sin(time * .22) * .5;
+      vp = mul(lens(c.fov, asp, sh[0], sh[1]), look(eye, at3)); edge = [1e9, 1e9, -1e9, -1e9];
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (q) {   // the phone's corners on the screen, in page pixels
+        var x = q[0] * (hw + .3), y = pc[1] + q[1] * (hh + .3), w = vp[3] * x + vp[7] * y + vp[15], u = ((vp[0] * x + vp[4] * y + vp[12]) / w + 1) / 2 * innerWidth, v = (1 - (vp[1] * x + vp[5] * y + vp[13]) / w) / 2 * vh;
+        edge = [Math.min(edge[0], u), Math.min(edge[1], v), Math.max(edge[2], u), Math.max(edge[3], v)];
+      });
+    }
+    stand();
+    if (roomy) {                                    // step back until the sign fits its space, then slide it in
+      var near = far;
+      for (var tries = 0; tries < 6; tries++) {
+        var fits = Math.min((roomy[2] - roomy[0]) / (edge[2] - edge[0]), (roomy[3] - roomy[1]) / (edge[3] - edge[1])); if (fits >= .995 && (fits < 1.02 || far === near)) break;
+        far = Math.max(near, far / clamp(fits, .5, 2)); stand();
+      }
+      var slide = function (a, b, lo, hi) { return b > hi ? hi - b : a < lo ? lo - a : 0; }, sx = slide(edge[0], edge[2], roomy[0], roomy[2]), sy = slide(edge[1], edge[3], roomy[1], roomy[3]);
+      if (innerWidth <= 760 && innerWidth <= innerHeight && edge[2] + sx > innerWidth - 60) sy += clamp(136 - edge[1] - sy, 0, Math.max(0, roomy[3] - edge[3] - sy));   // phones: hang below the pause button when there's space
+      if (sx || sy) { sh = [sh[0] + sx / innerWidth * 2, sh[1] - sy / vh * 2]; stand(); }
+    }
+    var cw = vp[3] * pc[0] + vp[7] * pc[1] + vp[11] * pc[2] + vp[15];
+    var centre = [((vp[0] * pc[0] + vp[4] * pc[1] + vp[8] * pc[2] + vp[12]) / cw + 1) / 2, ((vp[1] * pc[0] + vp[5] * pc[1] + vp[9] * pc[2] + vp[13]) / cw + 1) / 2];
+
+    if (!still || !shown) walk(still ? .001 : dt, hw);
+    // the one who was being waited for: walks up as the last scene arrives, then stands and waits
+    var f = beats[beats.length - 1], g = clamp(((y + vh) - (f.y - vh * .5)) / (vh * .95), 0, 1); guest.on = c.crowd < .5 && k.b === 'found';
+    var gz = mix(17, 6.2, g); if (!guest.on) guest.z = 17;
+    if (calm.matches) { guest.z = 6.2; guest.w = 0; }
+    else if (!still) { var go = clamp((guest.z - gz) * 1.6, 0, 2.1); guest.v += clamp(go - guest.v, -2.6 * dt, 2 * dt); if (guest.v < .02) guest.v = 0; guest.z -= guest.v * dt; stride(guest, dt); guest.clock += dt / 7; }
+    guest.x = 1.2 + (guest.z - 6.2) * .07; guest.h = Math.PI + .07;
+
+    KINDS.forEach(function (m) {
+      var n = [0, 0];
+      m.mine.forEach(function (p) {
+        if (p === guest ? !guest.on : p.z > eye[2] + 5 || p.z < -33) return;
+        var o = Math.hypot(p.x - eye[0], p.z - eye[2], eye[1]) < (small ? 13 : 22) || p === guest ? 0 : 1, d = o ? m.far : m.near, e = n[o]++ * 8;
+        d[e] = p.x; d[e + 1] = p.z; d[e + 2] = p.h; d[e + 3] = p.step; d[e + 4] = p.s; d[e + 5] = p.clock; d[e + 6] = p.tone; d[e + 7] = p.w;
+      });
+      [m.near, m.far].forEach(function (d, j) { if (!n[j]) return; gl.bindBuffer(gl.ARRAY_BUFFER, m.buf[j]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, d, 0, n[j] * 8); });
+      m.n = n;
+    });
+    function each(prog, shadow) {
+      KINDS.forEach(function (m) {
+        gl.uniform2f(prog.u.uRow[0], m.row, m.row + 25);
+        [[shadow ? m.shade : m.close, m.mesh[shadow ? 1 : 0].n, m.n[0]], [m.away, m.mesh[1].n, m.n[1]]].forEach(function (d) { if (d[2]) { gl.bindVertexArray(d[0]); gl.drawElementsInstanced(gl.TRIANGLES, d[1], gl.UNSIGNED_SHORT, 0, d[2]); } });
+      });
+    }
+
+    var flick = intro < 1 ? (intro < .12 ? 0 : intro < .2 ? .7 : intro < .28 ? .15 : hold) : 1;
+    var U = { uVP: vp, uEye: eye, uLight: [0, Math.min(hh + .3, 3.1), .4], uRes: [W, H], uC: centre, uA: v4(colA), uB: v4(colB), uWipe: wipe, uFlood: c.flood * 3.2, uPower: c.power * flick, uReach: c.reach, uRoll: roll,
+      uScrimX: wide ? c.sx * (rtl ? -1 : 1) : 0, uScrimY: wide ? c.sb : c.sy, uPhone: pc, uHalf: HALF, uCrowd: c.crowd, uTex: 0, uMove: 1 };
+    lastU = U;
+
+    gl.viewport(0, 0, W, H); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.stencilMask(255); gl.clear(gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.disable(gl.BLEND);
+    gl.depthMask(false); set(P.back, U); gl.bindVertexArray(quadVao); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true);
+    set(P.floor, U); gl.bindVertexArray(floorVao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    // shadows: each floor pixel is darkened once, however many people overlap
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.depthMask(false);
+    set(P.shadow, U); each(P.shadow, true);
+    gl.disable(gl.STENCIL_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
+    set(P.body, U); gl.bindVertexArray(phone.vao); gl.drawElements(gl.TRIANGLES, phone.n, gl.UNSIGNED_SHORT, 0);
+    set(P.screen, U); gl.bindVertexArray(quadVao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    set(P.person, U); each(P.person);
+    gl.bindVertexArray(null);
+
+    if (!shown) { shown = true; root.classList.add('hall-on'); }
+    dirty = false;
+    if (!still) wake();
+  }
+  var lastU;
+  function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', function () { size(); wake(); });
+  document.addEventListener('visibilitychange', wake);
+  if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); wake(); }).observe(document.body);
+  if (matchMedia('(hover: hover)').matches) {
+    addEventListener('pointermove', function (e) {
+      pointer = [e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2]; if (!lastU || !cur) return;
+      // where the pointer touches the floor, so the crowd can step around it
+      var sh = shift(cur, W / H > 1), f = Math.tan(cur.fov * Math.PI / 360), e0 = lastU.uEye, z = norm([e0[0] - cur.at[0], e0[1] - cur.at[1], e0[2] - cur.at[2]]), x = norm(cross([0, 1, 0], z)), y = cross(z, x);
+      var a = (pointer[0] - sh[0]) * f * W / H, b = (pointer[1] - sh[1]) * f, d = [0, 1, 2].map(function (i) { return x[i] * a + y[i] * b - z[i]; });
+      mouse = d[1] < -.02 ? [e0[0] - d[0] * e0[1] / d[1], e0[2] - d[2] * e0[1] / d[1]] : null;
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { mouse = null; pointer = [0, 0]; });
+  }
+  canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); root.classList.add('no-hall'); root.classList.remove('hall-on'); cancelAnimationFrame(raf); raf = 1; });
+  if (document.fonts && document.fonts.load) document.fonts.load('900 40px Sign').then(function () { lastArt = ''; wake(); }, function () {});
+  size();
+  // the still picture stays up until the people have arrived; without them there's no hall
+  window.PickUpHall.ready = fetch(CROWD).then(function (r) { if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (raw) {
+    people(raw); gather(); for (var i = 0; i < 90; i++) walk(.08, HALF[0]);   // let them settle before anyone sees it
+    wake();
+  }).catch(function (e) { console.warn('hall:', e.message); root.classList.add('no-hall'); });
+  // for the pictures on other pages: one still, any name and colour (see _tools/draw-signs.js)
+  window.PickUpHall.still = function (o) {
+    pose = { text: o.text, colour: o.colour, scene: Object.assign({}, S.hero, o.scene) }; cur = null; intro = 1; time = 0;
+    for (var i = 0; i < 60; i++) walk(.08, HALF[0]);
+    cancelAnimationFrame(raf); last = performance.now(); frame(last + 16); cancelAnimationFrame(raf); raf = 1;
+  };
+  // for screenshots: step the clock by hand
+  window.PickUpHall.step = function (n, dt) { paused = false; for (var i = 0; i < n; i++) { cancelAnimationFrame(raf); last = 0; frame(dt * 1000); last = 0; } cancelAnimationFrame(raf); raf = 1; };
+})();

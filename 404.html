@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,7 @@
   <meta property="og:title" content="Page Not Found | PickUp Sign">
   <meta property="og:description" content="The page you're looking for doesn't exist. Head back to PickUp Sign.">
   <meta property="og:url" content="https://pick-up-sign.com/404.html">
-  <meta property="og:image" content="https://pick-up-sign.com/og-image-v2.png">
+  <meta property="og:image" content="https://pick-up-sign.com/og-image-v3.jpg">
   <meta property="og:image:alt" content="PickUp Sign: full-screen airport pickup name display">
   <meta property="og:locale" content="en_AU">
 
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Page Not Found | PickUp Sign">
   <meta name="twitter:description" content="The page you're looking for doesn't exist. Head back to PickUp Sign.">
-  <meta name="twitter:image" content="https://pick-up-sign.com/og-image-v2.png">
+  <meta name="twitter:image" content="https://pick-up-sign.com/og-image-v3.jpg">
 
   <meta name="robots" content="noindex, follow">
   <meta name="author" content="Skella & Co Pty Ltd">
@@ -29,82 +29,12 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
-  <!-- Fonts -->
-  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="/base.css">
-  <link rel="stylesheet" href="/style.css">
 
-  <style>
-    .notfound {
-      min-height: calc(100vh - 200px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(var(--space-12), 8vw, var(--space-24)) 0;
-      text-align: center;
-    }
-    .notfound__inner {
-      max-width: 36rem;
-    }
-    .notfound__code {
-      font-size: clamp(5rem, 18vw, 10rem);
-      font-weight: 700;
-      letter-spacing: -0.05em;
-      line-height: 1;
-      color: var(--color-accent);
-      margin-bottom: var(--space-4);
-    }
-    .notfound__title {
-      font-size: var(--text-2xl);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin-bottom: var(--space-4);
-      color: var(--color-text);
-    }
-    .notfound__copy {
-      font-size: var(--text-base);
-      color: var(--color-text-muted);
-      line-height: 1.6;
-      margin-bottom: var(--space-8);
-      max-width: 36ch;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .notfound__actions {
-      display: flex;
-      gap: var(--space-3);
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .notfound__btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-3) var(--space-6);
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: var(--text-base);
-      text-decoration: none;
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-    .notfound__btn--primary {
-      background: var(--color-accent);
-      color: #0A0A0A;
-    }
-    .notfound__btn--primary:hover {
-      transform: translateY(-1px);
-    }
-    .notfound__btn--secondary {
-      background: transparent;
-      color: var(--color-text);
-      border: 1px solid var(--color-border, rgba(255,255,255,0.15));
-    }
-    .notfound__btn--secondary:hover {
-      background: rgba(255,255,255,0.05);
-    }
-  </style>
+  <link rel="preload" href="/assets/fonts/sign-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/pages.css">
+  <style data-sign>:root{--sign:#FFCB00;--sign-ink:#000}</style>
 </head>
 <body>
 
@@ -141,8 +71,5 @@
     </div>
   </footer>
 
-  <script>
-    document.documentElement.setAttribute('data-theme', 'dark');
-  </script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark">
+<html lang="de">
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -43,7 +43,7 @@
  <meta property="og:description" content="Kostenlose App, die den Namen des Passagiers im Vollbild anzeigt. Maximale Helligkeit, Bildschirm bleibt an. iPhone, iPad und Android.">
  <meta property="og:url" content="https://pick-up-sign.com/de/">
  <meta property="og:site_name" content="PickUp Sign">
- <meta property="og:image" content="https://pick-up-sign.com/og-image-v2.png">
+ <meta property="og:image" content="https://pick-up-sign.com/og-image-v3.jpg">
  <meta property="og:image:width" content="1200">
  <meta property="og:image:height" content="630">
  <meta property="og:image:alt" content="PickUp Sign: Their name. Your screen.">
@@ -55,7 +55,7 @@
  <meta name="twitter:card" content="summary_large_image">
  <meta name="twitter:title" content="Kostenlose Flughafen-Abholschild-App | iPhone und Android | PickUp Sign">
  <meta name="twitter:description" content="Kostenlose Abholschild-App für dein Handy. Vollbild, maximale Helligkeit, keine Werbung. iPhone, iPad und Android.">
- <meta name="twitter:image" content="https://pick-up-sign.com/og-image-v2.png">
+ <meta name="twitter:image" content="https://pick-up-sign.com/og-image-v3.jpg">
  <meta name="twitter:image:alt" content="PickUp Sign: Their name. Your screen.">
 
  <!-- Apple Smart App Banner -->
@@ -64,7 +64,7 @@
  <!-- Additional discovery meta -->
  <meta name="application-name" content="PickUp Sign">
  <meta name="apple-mobile-web-app-title" content="PickUp Sign">
- <meta name="theme-color" content="#000000">
+ <meta name="theme-color" content="#060506">
  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
  <meta name="google-site-verification" content="ejWFzr8iY0uzBv1Js8k1pKQPFldJk3htjXQhQB-CeZg" />
  <meta name="msvalidate.01" content="299649B124E5D9AF5DEA553996F388E9" />
@@ -79,15 +79,11 @@
  <link rel="me" href="https://apps.apple.com/app/pickup-sign/id6762237559">
  <link rel="me" href="https://play.google.com/store/apps/details?id=com.pickupsign.app">
 
- <!-- Fonts -->
- <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="preload" href="../assets/fonts/sign-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/home.css">
 
- <!-- Styles -->
- <link rel="stylesheet" href="../base.css">
- <link rel="stylesheet" href="../style.css">
-
-
- <!-- Schema.org: WebSite (for sitelinks search + brand recognition) -->
+  <!-- Schema.org: WebSite (for sitelinks search + brand recognition) -->
  <script type="application/ld+json">
  {
  "@context": "https://schema.org",
@@ -265,493 +261,272 @@
 </script>
  <link rel="alternate" type="application/atom+xml" title="PickUp Sign blog feed" href="/feed.xml">
 </head>
-<body>
+<body class="home">
+  <a href="#main" class="sr-only skip">Skip to content</a>
 
- <!-- Skip link -->
- <a href="#main" class="sr-only" style="position:absolute;top:0;left:0;padding:1rem;background:var(--color-accent);color:#000;z-index:999;">Skip to content</a>
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="./" class="header__logo" aria-label="PickUp Sign home"><img src="../app-icon.png" alt="" width="36" height="36"><span class="header__wordmark">PickUp Sign</span></a>
+      <nav class="header__nav" aria-label="Main navigation">
+        <a href="#features" class="header__link">Funktionen</a>
+        <a href="#colours" class="header__link">Farben</a>
+        <a href="#faq" class="header__link">FAQ</a>
+      </nav>
+      <button type="button" class="lang-switch__btn" aria-label="Language: Deutsch" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Deutsch</span></button>
+      <button type="button" class="header__menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+      <div class="lang-switch__dropdown" hidden>
+          <a href="../cs/" lang="cs">Čeština</a>
+          <a href="../da/" lang="da">Dansk</a>
+          <a href="../de/" lang="de" class="active" aria-current="page">Deutsch</a>
+          <a href="../" lang="en">English</a>
+          <a href="../es/" lang="es">Español</a>
+          <a href="../fr/" lang="fr">Français</a>
+          <a href="../hr/" lang="hr">Hrvatski</a>
+          <a href="../it/" lang="it">Italiano</a>
+          <a href="../nl/" lang="nl">Nederlands</a>
+          <a href="../no/" lang="no">Norsk</a>
+          <a href="../pl/" lang="pl">Polski</a>
+          <a href="../pt/" lang="pt">Português</a>
+          <a href="../sv/" lang="sv">Svenska</a>
+          <a href="../tr/" lang="tr">Türkçe</a>
+          <a href="../el/" lang="el">Ελληνικά</a>
+          <a href="../ru/" lang="ru">Русский</a>
+          <a href="../ar/" lang="ar">العربية</a>
+          <a href="../hi/" lang="hi">हिन्दी</a>
+          <a href="../ko/" lang="ko">한국어</a>
+          <a href="../zh/" lang="zh">中文</a>
+          <a href="../ja/" lang="ja">日本語</a>
+      </div>
+    </div>
+    <div class="header__mobile-nav" id="mobileNav" hidden>
+        <a href="#features" class="header__mobile-link">Funktionen</a>
+        <a href="#colours" class="header__mobile-link">Farben</a>
+        <a href="#faq" class="header__mobile-link">FAQ</a>
+      <a href="https://apps.apple.com/app/pickup-sign/id6762237559?pt=128761784&amp;ct=de-menu&amp;mt=8" target="_blank" rel="noopener noreferrer" class="header__mobile-link header__mobile-link--cta">Download</a>
+    </div>
+  </header>
 
- <!-- Header -->
- <header class="header" id="header">
- <div class="header__inner container">
- <a href="../" class="header__logo" aria-label="PickUp Sign home">
- <img src="../app-icon.png" alt="PickUp Sign" width="32" height="32" style="border-radius:7px;">
- <span class="header__wordmark">PickUp Sign</span>
- </a>
- <nav class="header__nav" aria-label="Main navigation">
- <a href="#features" class="header__link">Funktionen</a>
- <a href="#colours" class="header__link">Farben</a>
- <a href="#faq" class="header__link">FAQ</a>
- </nav>
- 
- <div class="lang-switch">
- <button class="lang-switch__btn" aria-label="Language" aria-expanded="false">
- <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
- <span>Deutsch</span>
- </button>
- <div class="lang-switch__dropdown" hidden>
- <a href="../cs/">Čeština</a>
- <a href="../da/">Dansk</a>
- <a href="../de/" class="active">Deutsch</a>
- <a href="../">English</a>
- <a href="../es/">Español</a>
- <a href="../fr/">Français</a>
- <a href="../hr/">Hrvatski</a>
- <a href="../it/">Italiano</a>
- <a href="../nl/">Nederlands</a>
- <a href="../no/">Norsk</a>
- <a href="../pl/">Polski</a>
- <a href="../pt/">Português</a>
- <a href="../sv/">Svenska</a>
- <a href="../tr/">Türkçe</a>
- <a href="../el/">Ελληνικά</a>
- <a href="../ru/">Русский</a>
- <a href="../ar/">العربية</a>
- <a href="../hi/">हिन्दी</a>
- <a href="../ko/">한국어</a>
- <a href="../zh/">中文</a>
- <a href="../ja/">日本語</a>
- </div>
- </div>
- <button class="header__menu-btn" aria-label="Open menu" aria-expanded="false">
- <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
- <line x1="3" y1="6" x2="21" y2="6"/>
- <line x1="3" y1="12" x2="21" y2="12"/>
- <line x1="3" y1="18" x2="21" y2="18"/>
- </svg>
- </button>
- </div>
- <!-- Mobile nav -->
- <div class="header__mobile-nav" id="mobileNav" hidden>
- <a href="#features" class="header__mobile-link">Funktionen</a>
- <a href="#colours" class="header__mobile-link">Farben</a>
- <a href="#faq" class="header__mobile-link">FAQ</a>
- <a href="https://apps.apple.com/app/pickup-sign/id6762237559?pt=128761784&amp;ct=de-menu&amp;mt=8" target="_blank" rel="noopener noreferrer" class="header__mobile-link header__mobile-link--cta">Download</a>
- </div>
- </header>
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="../assets/hall-tall.webp"><img class="poster" src="../assets/hall-wide.webp" alt="" width="1600" height="1000" fetchpriority="high"></picture>
+  <canvas id="hall" aria-hidden="true" data-name="Mr Smith" data-name2="J. Smith" data-hint="Tippen um Name einzugeben"></canvas>
 
- <main id="main">
+  <main id="main">
 
- <!-- ==================== HERO ==================== -->
- <section class="hero" aria-labelledby="hero-heading">
- <div class="hero__inner container">
- <div class="hero__content">
- <h1 id="hero-heading" class="hero__heading">
- <span class="hero__heading--accent">Ihr Name. Dein Bildschirm.</span>
- </h1>
- <p class="hero__sub">Das einfachste Abholschild für den Flughafen. Namen eingeben, groß anzeigen. Bildschirm bleibt an, Helligkeit auf Maximum. Keine Werbung. Funktioniert offline.</p>
- <div class="hero__actions" id="main">
- <a href="https://apps.apple.com/app/pickup-sign/id6762237559?pt=128761784&amp;ct=de-hero&amp;mt=8" target="_blank" rel="noopener noreferrer" class="app-badge app-badge--ios" aria-label="Download on the App Store">
- <img src="../app-store-badge.svg" alt="Download on the App Store" height="50">
- </a>
- <a href="https://play.google.com/store/apps/details?id=com.pickupsign.app&amp;referrer=utm_source%3Dpick-up-sign.com%26utm_medium%3Dwebsite%26utm_campaign%3Dde-hero" target="_blank" rel="noopener noreferrer" class="app-badge app-badge--android" aria-label="Get it on Google Play">
- <img src="../google-play-badge-trimmed.png" alt="Get it on Google Play" height="50">
- </a>
- </div>
- </div>
- <div class="hero__mockups">
- <!-- Single landscape phone showing the most common use pattern -->
- <div class="phone-mockup phone-mockup--landscape">
- <div class="phone-mockup__frame-landscape">
- <div class="phone-mockup__notch-landscape"></div>
- <div class="phone-mockup__screen-landscape" style="background:#000;">
- <span class="phone-mockup__name-landscape" style="color:#fff;">Mr Smith</span>
- </div>
- </div>
- </div>
- </div>
- </div>
- </section>
+    <section class="hero over" aria-labelledby="hero-heading" data-scene="hero">
+      <h1 id="hero-heading" style="--fit:7.30;--fitm:11.26"><span>Ihr Name.</span> <span>Dein Bildschirm.</span></h1>
+      <div class="hero__side">
+        <p class="hero__sub">Das einfachste Abholschild für den Flughafen. Namen eingeben, groß anzeigen. Bildschirm bleibt an, Helligkeit auf Maximum. Keine Werbung. Funktioniert offline.</p>
+        <div class="hero__actions">
+            <a href="https://apps.apple.com/app/pickup-sign/id6762237559?pt=128761784&amp;ct=de-hero&amp;mt=8" target="_blank" rel="noopener noreferrer" class="app-badge app-badge--ios" aria-label="Download on the App Store"><img src="../app-store-badge.svg" alt="Download on the App Store" width="156" height="52"></a>
+            <a href="https://play.google.com/store/apps/details?id=com.pickupsign.app&amp;referrer=utm_source%3Dpick-up-sign.com%26utm_medium%3Dwebsite%26utm_campaign%3Dde-hero" target="_blank" rel="noopener noreferrer" class="app-badge app-badge--android" aria-label="Get it on Google Play"><img src="../google-play-badge-trimmed.png" alt="Get it on Google Play" width="175" height="52"></a>
+          </div>
+      </div>
+    </section>
 
- <!-- ==================== HOW IT WORKS ==================== -->
- <section class="how-it-works" id="how-it-works" aria-labelledby="how-heading">
- <div class="container">
- <h2 id="how-heading" class="section-heading">Drei Schritte. Das war&#x27;s.</h2>
- <div class="steps reveal-stagger">
- <div class="step">
- <div class="step__icon">
- <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <rect x="12" y="4" width="24" height="40" rx="5" stroke="#FFCB00" stroke-width="2.5"/>
- <circle cx="24" cy="38" r="2" fill="#FFCB00"/>
- <circle cx="24" cy="24" r="6" fill="none" stroke="#FFCB00" stroke-width="2" stroke-dasharray="4 3"/>
- </svg>
- </div>
- <div class="step__number">1</div>
- <h3 class="step__title">Öffnen</h3>
- <p class="step__desc">PickUp Sign starten. Kein Login, kein Setup, keine Berechtigungen.</p>
- </div>
- <div class="step__divider" aria-hidden="true">
- <svg width="40" height="2" viewBox="0 0 40 2"><line x1="0" y1="1" x2="40" y2="1" stroke="#FFCB00" stroke-width="2" stroke-dasharray="6 4"/></svg>
- </div>
- <div class="step">
- <div class="step__icon">
- <!-- Portrait phone with typing cursor -->
- <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <rect x="12" y="4" width="24" height="40" rx="5" stroke="#FFCB00" stroke-width="2.5"/>
- <line x1="18" y1="24" x2="28" y2="24" stroke="#FFCB00" stroke-width="2.5" stroke-linecap="round"/>
- <rect x="30" y="21" width="2" height="6" fill="#FFCB00" opacity="0.6">
- <animate attributeName="opacity" values="0.6;1;0.6" dur="1.2s" repeatCount="indefinite"/>
- </rect>
- <!-- Keyboard hint -->
- <line x1="16" y1="34" x2="32" y2="34" stroke="#FFCB00" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
- <line x1="16" y1="37" x2="32" y2="37" stroke="#FFCB00" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
- <line x1="18" y1="40" x2="30" y2="40" stroke="#FFCB00" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
- </svg>
- </div>
- <div class="step__number">2</div>
- <h3 class="step__title">Eingeben</h3>
- <p class="step__desc">Den Namen eingeben. Intelligenter Zeilenumbruch für jede Länge.</p>
- </div>
- <div class="step__divider" aria-hidden="true">
- <svg width="40" height="2" viewBox="0 0 40 2"><line x1="0" y1="1" x2="40" y2="1" stroke="#FFCB00" stroke-width="2" stroke-dasharray="6 4"/></svg>
- </div>
- <div class="step">
- <div class="step__icon">
- <!-- Landscape phone with name displayed -->
- <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <rect x="2" y="12" width="44" height="24" rx="5" stroke="#FFCB00" stroke-width="2.5"/>
- <text x="24" y="28" text-anchor="middle" font-family="'General Sans',sans-serif" font-size="11" font-weight="700" fill="#FFCB00">Jamie</text>
- <!-- Brightness rays -->
- <line x1="24" y1="6" x2="24" y2="9" stroke="#FFCB00" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
- <line x1="40" y1="8" x2="38" y2="10.5" stroke="#FFCB00" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
- <line x1="8" y1="8" x2="10" y2="10.5" stroke="#FFCB00" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
- <line x1="46" y1="24" x2="48" y2="24" stroke="#FFCB00" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
- <line x1="0" y1="24" x2="2" y2="24" stroke="#FFCB00" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
- </svg>
- </div>
- <div class="step__number">3</div>
- <h3 class="step__title">Zeigen</h3>
- <p class="step__desc">Vollbildanzeige. Helligkeit auf Maximum. Bildschirm bleibt an.</p>
- </div>
- </div>
- </div>
- </section>
+    <section class="steps over" id="how-it-works" aria-labelledby="how-heading">
+      <div class="beat" data-scene="open">
+        <h2 id="how-heading">Drei Schritte. Das war's.</h2>
+        <div class="n" aria-hidden="true">1</div>
+        <h3 style="--fit:10.50;--fitm:24.00">Öffnen</h3>
+        <p>PickUp Sign starten. Kein Login, kein Setup, keine Berechtigungen.</p>
+      </div>
+      <div class="beat" data-scene="type">
+        <div class="n" aria-hidden="true">2</div>
+        <h3 style="--fit:8.69;--fitm:19.61">Eingeben</h3>
+        <p>Den Namen eingeben. Intelligenter Zeilenumbruch für jede Länge.</p>
+      </div>
+      <div class="beat" data-scene="show">
+        <div class="n" aria-hidden="true">3</div>
+        <h3 style="--fit:10.50;--fitm:24.00">Zeigen</h3>
+        <p>Vollbildanzeige. Helligkeit auf Maximum. Bildschirm bleibt an.</p>
+      </div>
+    </section>
 
- <!-- ==================== FEATURES ==================== -->
- <section class="features" id="features" aria-labelledby="features-heading">
- <div class="container">
- <h2 id="features-heading" class="section-heading">Für eine Aufgabe gebaut.<br><span class="text-accent">Erledigt sie perfekt.</span></h2>
- <div class="features__grid reveal-stagger">
- <div class="feature-card">
- <div class="feature-card__icon">
- <!-- Eye/screen-on icon -->
- <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
- <path d="M2 16C2 16 7 6 16 6C25 6 30 16 30 16C30 16 25 26 16 26C7 26 2 16 2 16Z" stroke="#FFCB00" stroke-width="2" stroke-linejoin="round"/>
- <circle cx="16" cy="16" r="5" fill="#FFCB00"/>
- </svg>
- </div>
- <h3 class="feature-card__title">Bildschirm bleibt an</h3>
- <p class="feature-card__desc">Der Bildschirm dimmt oder sperrt nie, solange ein Name angezeigt wird.</p>
- </div>
- <div class="feature-card">
- <div class="feature-card__icon">
- <!-- Sun/brightness icon -->
- <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
- <circle cx="16" cy="16" r="6" fill="#FFCB00"/>
- <line x1="16" y1="2" x2="16" y2="7" stroke="#FFCB00" stroke-width="2.5" stroke-linecap="round"/>
- <line x1="16" y1="25" x2="16" y2="30" stroke="#FFCB00" stroke-width="2.5" stroke-linecap="round"/>
- <line x1="2" y1="16" x2="7" y2="16" stroke="#FFCB00" stroke-width="2.5" stroke-linecap="round"/>
- <line x1="25" y1="16" x2="30" y2="16" stroke="#FFCB00" stroke-width="2.5" stroke-linecap="round"/>
- <line x1="6.1" y1="6.1" x2="9.6" y2="9.6" stroke="#FFCB00" stroke-width="2.5" stroke-linecap="round"/>
- <line x1="22.4" y1="22.4" x2="25.9" y2="25.9" stroke="#FFCB00" stroke-width="2.5" stroke-linecap="round"/>
- <line x1="6.1" y1="25.9" x2="9.6" y2="22.4" stroke="#FFCB00" stroke-width="2.5" stroke-linecap="round"/>
- <line x1="22.4" y1="9.6" x2="25.9" y2="6.1" stroke="#FFCB00" stroke-width="2.5" stroke-linecap="round"/>
- </svg>
- </div>
- <h3 class="feature-card__title">Maximale Helligkeit</h3>
- <p class="feature-card__desc">Erhöht die Helligkeit automatisch auf 100 %, sobald du einen Namen anzeigst. Dein Schild bleibt bei jeder Beleuchtung sichtbar.</p>
- </div>
- <div class="feature-card">
- <div class="feature-card__icon">
- <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
- <path d="M6 10H26M6 16H22M6 22H18" stroke="#FFCB00" stroke-width="2.5" stroke-linecap="round"/>
- </svg>
- </div>
- <h3 class="feature-card__title">Intelligenter Zeilenumbruch</h3>
- <p class="feature-card__desc">Namen skalieren, um den Bildschirm auszufüllen. Lange Namen werden automatisch umgebrochen und für maximale Lesbarkeit angepasst.</p>
- </div>
- <div class="feature-card">
- <div class="feature-card__icon">
- <!-- Wifi-off icon -->
- <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
- <path d="M3 12C6.5 8.5 11 6 16 6C17.5 6 19 6.2 20.4 6.7" stroke="#FFCB00" stroke-width="2.5" stroke-linecap="round"/>
- <path d="M7.5 17.5C9.8 15.2 12.7 13.5 16 13.5C17.3 13.5 18.6 13.8 19.7 14.2" stroke="#FFCB00" stroke-width="2.5" stroke-linecap="round"/>
- <circle cx="16" cy="24" r="2.5" fill="#FFCB00"/>
- <line x1="5" y1="5" x2="27" y2="27" stroke="#FFCB00" stroke-width="2.5" stroke-linecap="round"/>
- </svg>
- </div>
- <h3 class="feature-card__title">Funktioniert offline</h3>
- <p class="feature-card__desc">Kein Internet erforderlich. Nie. Funktioniert im Flugzeugmodus, unter der Erde, überall.</p>
- </div>
- <div class="feature-card">
- <div class="feature-card__icon">
- <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
- <circle cx="10" cy="22" r="5" fill="#FFCB00"/>
- <circle cx="22" cy="22" r="5" fill="#E74C3C"/>
- <circle cx="16" cy="12" r="5" fill="#3498DB"/>
- <circle cx="16" cy="18" r="3" fill="#2ECC71"/>
- </svg>
- </div>
- <h3 class="feature-card__title">22 Hintergrundfarben</h3>
- <p class="feature-card__desc">Wähle aus 22 kuratierten Hintergrundfarben, passend zu jeder Marke, Stimmung oder Gelegenheit.</p>
- </div>
- <div class="feature-card">
- <div class="feature-card__icon">
- <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
- <circle cx="16" cy="16" r="12" stroke="#FFCB00" stroke-width="2"/>
- <line x1="10" y1="10" x2="22" y2="22" stroke="#FFCB00" stroke-width="2.5" stroke-linecap="round"/>
- <line x1="22" y1="10" x2="10" y2="22" stroke="#FFCB00" stroke-width="2.5" stroke-linecap="round"/>
- </svg>
- </div>
- <h3 class="feature-card__title">Keine Werbung. Nie.</h3>
- <p class="feature-card__desc">Keine Bannerwerbung, keine Pop-ups, keine Unterbrechungen. Dein Schild ist das Einzige auf dem Bildschirm. Genau so, wie es sein soll.</p>
- </div>
- </div>
- </div>
- </section>
+    <section class="features over" id="features" aria-labelledby="features-heading">
+      <div class="beat" data-scene="awake">
+        <h2 id="features-heading">Für eine Aufgabe gebaut.<br>Erledigt sie perfekt.</h2>
+        <h3 style="--fit:6.40;--fitm:14.00">Bildschirm bleibt an</h3>
+        <p>Der Bildschirm dimmt oder sperrt nie, solange ein Name angezeigt wird.</p>
+      </div>
+      <div class="beat" data-scene="bright">
+        <h3 style="--fit:6.40;--fitm:14.00">Maximale Helligkeit</h3>
+        <p>Erhöht die Helligkeit automatisch auf 100 %, sobald du einen Namen anzeigst. Dein Schild bleibt bei jeder Beleuchtung sichtbar.</p>
+      </div>
+      <div class="beat" data-scene="wrap">
+        <h3 style="--fit:5.25;--fitm:12.15">Intelligenter Zeilenumbruch</h3>
+        <p>Namen skalieren, um den Bildschirm auszufüllen. Lange Namen werden automatisch umgebrochen und für maximale Lesbarkeit angepasst.</p>
+      </div>
+      <div class="beat" data-scene="offline">
+        <h3 style="--fit:6.40;--fitm:14.00">Funktioniert offline</h3>
+        <p>Kein Internet erforderlich. Nie. Funktioniert im Flugzeugmodus, unter der Erde, überall.</p>
+      </div>
+      <div class="beat" data-scene="many">
+        <h3 style="--fit:4.31;--fitm:9.98">22 Hintergrundfarben</h3>
+        <p>Wähle aus 22 kuratierten Hintergrundfarben, passend zu jeder Marke, Stimmung oder Gelegenheit.</p>
+      </div>
+      <div class="beat" data-scene="clean">
+        <h3 style="--fit:6.40;--fitm:14.00">Keine Werbung. Nie.</h3>
+        <p>Keine Bannerwerbung, keine Pop-ups, keine Unterbrechungen. Dein Schild ist das Einzige auf dem Bildschirm. Genau so, wie es sein soll.</p>
+      </div>
+    </section>
 
- <!-- ==================== COLOUR THEMES ==================== -->
- <section class="colours" id="colours" aria-labelledby="colours-heading">
- <div class="container">
- <div class="colours__layout reveal">
- <div class="colours__content">
- <h2 id="colours-heading" class="section-heading">Mach es zu deinem.</h2>
- <p class="colours__desc">Schwarz ist kostenlos. Das optionale Farbthemen-Abo bringt 21 weitere Farben.</p>
- <div class="colours__palette" aria-label="Sample of available colours">
- <span class="colour-dot" style="background:#000" title="Black (free)"></span>
- <span class="colour-dot" style="background:#fff;border:1px solid rgba(255,255,255,0.2);" title="White"></span>
- <span class="colour-dot" style="background:#FFCB00" title="Taxi Yellow"></span>
- <span class="colour-dot" style="background:#E74C3C" title="Red"></span>
- <span class="colour-dot" style="background:#3498DB" title="Blue"></span>
- <span class="colour-dot" style="background:#2ECC71" title="Green"></span>
- <span class="colour-dot" style="background:#9B59B6" title="Purple"></span>
- <span class="colour-dot" style="background:#E67E22" title="Orange"></span>
- <span class="colour-dot" style="background:#1ABC9C" title="Teal"></span>
- <span class="colour-dot" style="background:#E91E63" title="Pink"></span>
- <span class="colour-dot colour-dot--more">+12</span>
- </div>
- </div>
- <div class="colours__mockup">
- <!-- Phone with colour picker open -->
- <div class="phone-mockup phone-mockup--colour">
- <div class="phone-mockup__frame">
- <div class="phone-mockup__notch"></div>
- <div class="phone-mockup__screen" style="background:#3498DB;">
- <span class="phone-mockup__name" style="color:#fff;">J. Smith</span>
- <div class="phone-mockup__picker">
- <div class="picker__row">
- <span class="picker__dot" style="background:#000"></span>
- <span class="picker__dot" style="background:#fff"></span>
- <span class="picker__dot picker__dot--active" style="background:#3498DB"></span>
- <span class="picker__dot" style="background:#E74C3C"></span>
- <span class="picker__dot" style="background:#2ECC71"></span>
- <span class="picker__dot" style="background:#FFCB00"></span>
- <span class="picker__dot" style="background:#9B59B6"></span>
- </div>
- </div>
- </div>
- </div>
- </div>
- </div>
- </div>
- </div>
- </section>
+    <section class="colours over" id="colours" aria-labelledby="colours-heading" data-scene="colours">
+      <div class="colours__content">
+        <h2 id="colours-heading" style="--fit:10.21;--fitm:22.00">Mach es zu deinem.</h2>
+        <p class="colours__desc">Schwarz ist kostenlos. Das optionale Farbthemen-Abo bringt 21 weitere Farben.</p>
+      </div>
+      <div class="bars" role="radiogroup" aria-labelledby="colours-heading">
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="1 / 22" style="--c:#000000;--i:#fff"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="2 / 22" style="--c:#FFFFFF;--i:#000"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="true" tabindex="0" aria-label="3 / 22" style="--c:#FFCB00;--i:#000"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="4 / 22" style="--c:#CC0000;--i:#fff"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="5 / 22" style="--c:#003580;--i:#fff"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="6 / 22" style="--c:#1A3A2A;--i:#fff"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="7 / 22" style="--c:#8B1A1A;--i:#fff"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="8 / 22" style="--c:#E8840A;--i:#000"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="9 / 22" style="--c:#006B6B;--i:#fff"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="10 / 22" style="--c:#B8960C;--i:#000"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="11 / 22" style="--c:#1B1B2F;--i:#fff"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="12 / 22" style="--c:#B5334A;--i:#fff"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="13 / 22" style="--c:#E8600A;--i:#000"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="14 / 22" style="--c:#81D8D0;--i:#000"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="15 / 22" style="--c:#2D4D2A;--i:#fff"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="16 / 22" style="--c:#5C2D82;--i:#fff"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="17 / 22" style="--c:#BB2649;--i:#fff"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="18 / 22" style="--c:#FF3EA5;--i:#000"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="19 / 22" style="--c:#1A47CC;--i:#fff"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="20 / 22" style="--c:#7A5C3A;--i:#fff"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="21 / 22" style="--c:#1A1A1A;--i:#fff"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="22 / 22" style="--c:#F5F0E8;--i:#000"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5L18 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </section>
 
- <!-- ==================== USE CASES ==================== -->
- <section class="use-cases" id="use-cases" aria-labelledby="usecases-heading">
- <div class="container">
- <h2 id="usecases-heading" class="section-heading">Nicht nur Flughäfen.</h2>
- <div class="use-cases__grid reveal-stagger">
- <div class="use-case">
- <div class="use-case__icon">
- <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M4 22L14 6L24 22H4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="10" r="2" fill="#FFCB00"/></svg>
- </div>
- <h3 class="use-case__title">Abholungen am Flughafen</h3>
- <p class="use-case__desc">Steh im Ankunftsbereich mit dem Namen groß auf deinem Bildschirm. Klar, hell, unübersehbar.</p>
- </div>
- <div class="use-case">
- <div class="use-case__icon">
- <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="4" y="8" width="20" height="14" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="20" r="2" fill="#FFCB00"/><circle cx="18" cy="20" r="2" fill="#FFCB00"/><path d="M4 14H24" stroke="currentColor" stroke-width="1.5"/></svg>
- </div>
- <h3 class="use-case__title">Chauffeur &amp; Limousine</h3>
- <p class="use-case__desc">Professionelle Fahrer: Schluss mit Papildschildern. Ein sauberes digitales Display schreit Premium-Service.</p>
- </div>
- <div class="use-case">
- <div class="use-case__icon">
- <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="4" y="4" width="20" height="20" rx="3" stroke="currentColor" stroke-width="2"/><path d="M4 10H24" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="17" r="3" fill="#FFCB00"/></svg>
- </div>
- <h3 class="use-case__title">Hotelempfang</h3>
- <p class="use-case__desc">Begrüße VIP-Gäste namentlich mit einem Tablet an der Rezeption. Persönliche Note, null Aufwand.</p>
- </div>
- <div class="use-case">
- <div class="use-case__icon">
- <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4L18 10H24L20 16L22 22L14 18L6 22L8 16L4 10H10L14 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
- </div>
- <h3 class="use-case__title">Veranstaltungen</h3>
- <p class="use-case__desc">Konferenzen, Hochzeiten, Kundgebungen. Halte einen Namen oder eine Botschaft hoch, die jeder lesen kann.</p>
- </div>
- <div class="use-case">
- <div class="use-case__icon">
- <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="10" r="5" stroke="currentColor" stroke-width="2"/><path d="M6 24C6 20 9.58 17 14 17C18.42 17 22 20 22 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 8L22 4" stroke="#FFCB00" stroke-width="2" stroke-linecap="round"/></svg>
- </div>
- <h3 class="use-case__title">Meet &amp; Greet</h3>
- <p class="use-case__desc">Triffst du jemanden zum ersten Mal? Zeig deinen Namen, damit sie dich finden.</p>
- </div>
- </div>
- </div>
- </section>
+    <section class="uses flat" id="use-cases" aria-labelledby="usecases-heading" data-cover>
+      <h2 id="usecases-heading">Nicht nur Flughäfen.</h2>
+      <ul>
+        <li style="--c:#FFCB00;--i:#000"><h3 style="--fitm:10.40">Abholungen am Flughafen</h3><p>Steh im Ankunftsbereich mit dem Namen groß auf deinem Bildschirm. Klar, hell, unübersehbar.</p></li>
+        <li style="--c:#1A47CC;--i:#fff"><h3 style="--fitm:10.40">Chauffeur &amp; Limousine</h3><p>Professionelle Fahrer: Schluss mit Papildschildern. Ein sauberes digitales Display schreit Premium-Service.</p></li>
+        <li style="--c:#CC0000;--i:#fff"><h3 style="--fitm:10.40">Hotelempfang</h3><p>Begrüße VIP-Gäste namentlich mit einem Tablet an der Rezeption. Persönliche Note, null Aufwand.</p></li>
+        <li style="--c:#81D8D0;--i:#000"><h3 style="--fitm:10.40">Veranstaltungen</h3><p>Konferenzen, Hochzeiten, Kundgebungen. Halte einen Namen oder eine Botschaft hoch, die jeder lesen kann.</p></li>
+        <li style="--c:#FF3EA5;--i:#000"><h3 style="--fitm:10.40">Meet &amp; Greet</h3><p>Triffst du jemanden zum ersten Mal? Zeig deinen Namen, damit sie dich finden.</p></li>
+      </ul>
+    </section>
 
- <!-- ==================== TESTIMONIALS ==================== -->
- <section class="testimonials" id="testimonials" aria-labelledby="testimonials-heading">
- <div class="container">
- <h2 id="testimonials-heading" class="section-heading">Was die Leute sagen.</h2>
- <div class="testimonials__grid reveal-stagger">
- <blockquote class="testimonial">
- <p class="testimonial__text">Früher hab ich Namen auf Pappe geschrieben wie ein Tier. Diese Zeiten sind vorbei.</p>
- <footer class="testimonial__author">Mark T. <span class="testimonial__role">Privatfahrer</span></footer>
- </blockquote>
- <blockquote class="testimonial">
- <p class="testimonial__text">Mein Therapeut sagte, ich sollte mein Leben vereinfachen. Das war die einzige App, die das wirklich geschafft hat</p>
- <footer class="testimonial__author">Priya S. <span class="testimonial__role">Hotel-Concierge</span></footer>
- </blockquote>
- <blockquote class="testimonial">
- <p class="testimonial__text">Ich hab mein Handy hochgehalten und sie sind einfach.. direkt auf mich zugekommen. Kein Herumirren, kein peinlicher Augenkontakt mit Fremden. Ich hätte fast geweint</p>
- <footer class="testimonial__author">David L. <span class="testimonial__role">Flughafenfahrer</span></footer>
- </blockquote>
- <blockquote class="testimonial">
- <p class="testimonial__text">Das ist ein schwarzer Bildschirm mit einem Namen drauf. Und irgendwie ist es die beste App auf meinem Handy.</p>
- <footer class="testimonial__author">Rachel K. <span class="testimonial__role">Assistentin der Geschäftsführung</span></footer>
- </blockquote>
- <blockquote class="testimonial">
- <p class="testimonial__text">fünf sterne. zeigt einen namen an. der name ist groß. ich weiß nicht was ihr noch wollt</p>
- <footer class="testimonial__author">Kenji M. <span class="testimonial__role">Rideshare-Fahrer</span></footer>
- </blockquote>
- <blockquote class="testimonial">
- <p class="testimonial__text">Kann nicht glauben, dass das eine App sein musste. Kann auch nicht glauben, dass das niemand früher gemacht hat??</p>
- <footer class="testimonial__author">Sophie W. <span class="testimonial__role">Reisekoordinatorin</span></footer>
- </blockquote>
- <blockquote class="testimonial">
- <p class="testimonial__text">Macht eine Sache. Macht sie perfekt. Wenn doch nur alles in meinem Leben so funktionieren würde</p>
- <footer class="testimonial__author">James C. <span class="testimonial__role">Chauffeur</span></footer>
- </blockquote>
- </div>
- </div>
- </section>
+    <section class="quotes flat" id="testimonials" aria-labelledby="testimonials-heading" data-cover>
+      <h2 id="testimonials-heading">Was die Leute sagen.</h2>
+      <div class="stack">
+        <blockquote class="quote" style="--c:#FFCB00;--i:#000;--r:-0.6deg;--q:5.45;--qm:12.09">
+          <p>Früher hab ich Namen auf Pappe geschrieben wie ein Tier. Diese Zeiten sind vorbei.</p>
+          <footer>Mark T. <span>Privatfahrer</span></footer>
+        </blockquote>
+        <blockquote class="quote" style="--c:#1A47CC;--i:#fff;--r:0.7deg;--q:4.67;--qm:10.50">
+          <p>Mein Therapeut sagte, ich sollte mein Leben vereinfachen. Das war die einzige App, die das wirklich geschafft hat</p>
+          <footer>Priya S. <span>Hotel-Concierge</span></footer>
+        </blockquote>
+        <blockquote class="quote" style="--c:#CC0000;--i:#fff;--r:-0.4deg;--q:3.81;--qm:8.58">
+          <p>Ich hab mein Handy hochgehalten und sie sind einfach.. direkt auf mich zugekommen. Kein Herumirren, kein peinlicher Augenkontakt mit Fremden. Ich hätte fast geweint</p>
+          <footer>David L. <span>Flughafenfahrer</span></footer>
+        </blockquote>
+        <blockquote class="quote" style="--c:#000000;--i:#fff;--r:0.9deg;--q:4.69;--qm:10.55">
+          <p>Das ist ein schwarzer Bildschirm mit einem Namen drauf. Und irgendwie ist es die beste App auf meinem Handy.</p>
+          <footer>Rachel K. <span>Assistentin der Geschäftsführung</span></footer>
+        </blockquote>
+        <blockquote class="quote" style="--c:#81D8D0;--i:#000;--r:-0.8deg;--q:5.36;--qm:12.05">
+          <p>fünf sterne. zeigt einen namen an. der name ist groß. ich weiß nicht was ihr noch wollt</p>
+          <footer>Kenji M. <span>Rideshare-Fahrer</span></footer>
+        </blockquote>
+        <blockquote class="quote" style="--c:#FF3EA5;--i:#000;--r:0.5deg;--q:4.55;--qm:10.24">
+          <p>Kann nicht glauben, dass das eine App sein musste. Kann auch nicht glauben, dass das niemand früher gemacht hat??</p>
+          <footer>Sophie W. <span>Reisekoordinatorin</span></footer>
+        </blockquote>
+        <blockquote class="quote" style="--c:#003580;--i:#fff;--r:-0.5deg;--q:4.99;--qm:11.22">
+          <p>Macht eine Sache. Macht sie perfekt. Wenn doch nur alles in meinem Leben so funktionieren würde</p>
+          <footer>James C. <span>Chauffeur</span></footer>
+        </blockquote>
+      </div>
+    </section>
 
- <!-- ==================== FAQ ==================== -->
- <section class="faq" id="faq" aria-labelledby="faq-heading">
- <div class="container container--narrow">
- <h2 id="faq-heading" class="section-heading">FAQ</h2>
- <div class="faq__list reveal">
- <details class="faq__item">
- <summary class="faq__question">Wie funktioniert PickUp Sign?</summary>
- <div class="faq__answer"><p>Tippe auf den Bildschirm, gib einen Namen ein und bestätige auf der Tastatur. Dein Handy wird zu einem Vollbild-Schild mit dem Namen so groß wie möglich. Der Bildschirm bleibt an und die Helligkeit wird automatisch auf Maximum gesetzt.</p></div>
- </details>
- <details class="faq__item">
- <summary class="faq__question">Funktioniert es offline?</summary>
- <div class="faq__answer"><p>Ja. PickUp Sign funktioniert vollständig offline. Keine Internetverbindung erforderlich. Alles läuft lokal auf deinem Gerät.</p></div>
- </details>
- <details class="faq__item">
- <summary class="faq__question">Bleibt mein Bildschirm an?</summary>
- <div class="faq__answer"><p>Ja. Der Bildschirm bleibt an und die Helligkeit wird auf Maximum gesetzt, solange ein Name angezeigt wird. Du musst nie auf den Bildschirm tippen, um ihn wach zu halten.</p></div>
- </details>
- <details class="faq__item">
- <summary class="faq__question">Wie ändere ich die Hintergrundfarbe?</summary>
- <div class="faq__answer"><p>Tippe auf das Farbwähler-Symbol am unteren Bildschirmrand. Schwarz ist kostenlos. Das optionale Farbthemen-Abo bringt 21 weitere Farben.</p></div>
- </details>
- <details class="faq__item">
- <summary class="faq__question">Welche Sprachen werden unterstützt?</summary>
- <div class="faq__answer"><p>PickUp Sign unterstützt 21 Sprachen, darunter Englisch, Spanisch, Französisch, Deutsch, Italienisch, Portugiesisch, Japanisch, Koreanisch, Chinesisch (Vereinfacht), Arabisch und Hindi. Der intelligente Zeilenumbruch funktioniert mit allen unterstützten Schriftsystemen.</p></div>
- </details>
- <details class="faq__item">
- <summary class="faq__question">Ist PickUp Sign kostenlos?</summary>
- <div class="faq__answer"><p>Ja. Die Kernfunktionen (Namen eingeben, Vollbildanzeige, Bildschirm-wach-bleiben und maximale Helligkeit) sind vollständig kostenlos. Das optionale Farbthemen-Abo bringt 21 weitere Farben.</p></div>
- </details>
- <details class="faq__item">
- <summary class="faq__question">Wie stelle ich meinen Kauf wieder her?</summary>
- <div class="faq__answer"><p>Öffne die App, tippe auf das Farbwähler-Symbol und dann auf "Käufe wiederherstellen". Dein Kauf wird automatisch über deine Apple ID oder dein Google-Konto wiederhergestellt, je nachdem, wo du ursprünglich gekauft hast.</p></div>
- </details>
- <details class="faq__item">
- <summary class="faq__question">Funktioniert es auf dem iPad?</summary>
- <div class="faq__answer"><p>Ja. PickUp Sign funktioniert auf dem iPad und nutzt den größeren Bildschirm voll aus, um Namen noch größer und besser sichtbar anzuzeigen.</p></div>
- </details>
- <details class="faq__item">
- <summary class="faq__question">Was ist mit Android?</summary>
- <div class="faq__answer"><p>Ja. PickUp Sign ist für Android verfügbar. Lade es aus Google Play.</p></div>
- </details>
- <details class="faq__item">
- <summary class="faq__question">Sammelt PickUp Sign meine Daten?</summary>
- <div class="faq__answer"><p>Nein. PickUp Sign sammelt absolut keine persönlichen Daten. Namen werden nur auf deinem Gerät gespeichert und nie an einen Server übertragen. Es gibt keine Analysen, kein Tracking und keine Werbung. <a href="../privacy/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a></p></div>
- </details>
- <details class="faq__item">
- <summary class="faq__question">Gibt es Werbung?</summary>
- <div class="faq__answer"><p>Nein. Es gibt keine Werbung in PickUp Sign und wird es auch nie geben. Wenn du am Flughafen ein Schild hochhältst, brauchst du wirklich keine Bannerwerbung, die jemandes Namen verdeckt. Dein Schild ist das Einzige auf dem Bildschirm.</p></div>
- </details>
- <details class="faq__item">
- <summary class="faq__question">Warum nicht einfach eine andere Namensschild-App nutzen?</summary>
- <div class="faq__answer"><p>Normalerweise dimmt und sperrt ein Handy den Bildschirm, während du es hochhältst. PickUp Sign hält den Bildschirm automatisch wach und dreht die Helligkeit auf 100 %, sobald du einen Namen anzeigst. Kein Fummelei mit Einstellungen, keine überraschende Bildschirmsperre mitten beim Abholen. Und null Werbung. Nur der Name, vollflächig.</p></div>
- </details>
- </div>
- </div>
- </section>
+    <section class="faq flat" id="faq" aria-labelledby="faq-heading" data-cover>
+      <h2 id="faq-heading" style="--fit:7.00;--fitm:16.00">FAQ</h2>
+      <div class="faq__list">
+          <details class="faq__item">
+            <summary class="faq__question">Wie funktioniert PickUp Sign?</summary>
+            <div class="faq__answer"><p>Tippe auf den Bildschirm, gib einen Namen ein und bestätige auf der Tastatur. Dein Handy wird zu einem Vollbild-Schild mit dem Namen so groß wie möglich. Der Bildschirm bleibt an und die Helligkeit wird automatisch auf Maximum gesetzt.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Funktioniert es offline?</summary>
+            <div class="faq__answer"><p>Ja. PickUp Sign funktioniert vollständig offline. Keine Internetverbindung erforderlich. Alles läuft lokal auf deinem Gerät.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Bleibt mein Bildschirm an?</summary>
+            <div class="faq__answer"><p>Ja. Der Bildschirm bleibt an und die Helligkeit wird auf Maximum gesetzt, solange ein Name angezeigt wird. Du musst nie auf den Bildschirm tippen, um ihn wach zu halten.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Wie ändere ich die Hintergrundfarbe?</summary>
+            <div class="faq__answer"><p>Tippe auf das Farbwähler-Symbol am unteren Bildschirmrand. Schwarz ist kostenlos. Das optionale Farbthemen-Abo bringt 21 weitere Farben.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Welche Sprachen werden unterstützt?</summary>
+            <div class="faq__answer"><p>PickUp Sign unterstützt 21 Sprachen, darunter Englisch, Spanisch, Französisch, Deutsch, Italienisch, Portugiesisch, Japanisch, Koreanisch, Chinesisch (Vereinfacht), Arabisch und Hindi. Der intelligente Zeilenumbruch funktioniert mit allen unterstützten Schriftsystemen.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Ist PickUp Sign kostenlos?</summary>
+            <div class="faq__answer"><p>Ja. Die Kernfunktionen (Namen eingeben, Vollbildanzeige, Bildschirm-wach-bleiben und maximale Helligkeit) sind vollständig kostenlos. Das optionale Farbthemen-Abo bringt 21 weitere Farben.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Wie stelle ich meinen Kauf wieder her?</summary>
+            <div class="faq__answer"><p>Öffne die App, tippe auf das Farbwähler-Symbol und dann auf "Käufe wiederherstellen". Dein Kauf wird automatisch über deine Apple ID oder dein Google-Konto wiederhergestellt, je nachdem, wo du ursprünglich gekauft hast.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Funktioniert es auf dem iPad?</summary>
+            <div class="faq__answer"><p>Ja. PickUp Sign funktioniert auf dem iPad und nutzt den größeren Bildschirm voll aus, um Namen noch größer und besser sichtbar anzuzeigen.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Was ist mit Android?</summary>
+            <div class="faq__answer"><p>Ja. PickUp Sign ist für Android verfügbar. Lade es aus Google Play.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Sammelt PickUp Sign meine Daten?</summary>
+            <div class="faq__answer"><p>Nein. PickUp Sign sammelt absolut keine persönlichen Daten. Namen werden nur auf deinem Gerät gespeichert und nie an einen Server übertragen. Es gibt keine Analysen, kein Tracking und keine Werbung. <a href="../privacy/" rel="noopener noreferrer" target="_blank">Datenschutzerklärung</a></p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Gibt es Werbung?</summary>
+            <div class="faq__answer"><p>Nein. Es gibt keine Werbung in PickUp Sign und wird es auch nie geben. Wenn du am Flughafen ein Schild hochhältst, brauchst du wirklich keine Bannerwerbung, die jemandes Namen verdeckt. Dein Schild ist das Einzige auf dem Bildschirm.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Warum nicht einfach eine andere Namensschild-App nutzen?</summary>
+            <div class="faq__answer"><p>Normalerweise dimmt und sperrt ein Handy den Bildschirm, während du es hochhältst. PickUp Sign hält den Bildschirm automatisch wach und dreht die Helligkeit auf 100 %, sobald du einen Namen anzeigst. Kein Fummelei mit Einstellungen, keine überraschende Bildschirmsperre mitten beim Abholen. Und null Werbung. Nur der Name, vollflächig.</p></div>
+          </details>
+      </div>
+    </section>
 
- <!-- ==================== FINAL CTA ==================== -->
- <section class="final-cta" aria-label="Download call to action">
- <div class="container">
- <div class="final-cta__inner reveal">
- <div class="final-cta__mockup">
- <div class="phone-mockup phone-mockup--showcase">
- <div class="phone-mockup__frame">
- <div class="phone-mockup__notch"></div>
- <div class="phone-mockup__screen phone-mockup__screen--edit" style="background:#000;">
- <div class="edit-view">
- <div class="edit-view__field">
- <span class="edit-view__text">Smith, J</span>
- <span class="edit-view__cursor"></span>
- </div>
- <div class="edit-view__keyboard">
- <div class="kb-row"><span class="kb-key">Q</span><span class="kb-key">W</span><span class="kb-key">E</span><span class="kb-key">R</span><span class="kb-key">T</span><span class="kb-key">Y</span><span class="kb-key">U</span><span class="kb-key">I</span><span class="kb-key">O</span><span class="kb-key">P</span></div>
- <div class="kb-row"><span class="kb-key">A</span><span class="kb-key">S</span><span class="kb-key">D</span><span class="kb-key">F</span><span class="kb-key">G</span><span class="kb-key">H</span><span class="kb-key">J</span><span class="kb-key">K</span><span class="kb-key">L</span></div>
- <div class="kb-row"><span class="kb-key kb-key--shift">⇧</span><span class="kb-key">Z</span><span class="kb-key">X</span><span class="kb-key">C</span><span class="kb-key">V</span><span class="kb-key">B</span><span class="kb-key">N</span><span class="kb-key">M</span><span class="kb-key kb-key--del">⌫</span></div>
- <div class="kb-row kb-row--bottom"><span class="kb-key kb-key--space">space</span><span class="kb-key kb-key--go">Show</span></div>
- </div>
- </div>
- </div>
- </div>
- </div>
- </div>
- <h2 class="final-cta__heading">Kostenlos im App Store und Google Play. Kein Konto nötig.</h2>
- <div class="hero__actions">
- <a href="https://apps.apple.com/app/pickup-sign/id6762237559?pt=128761784&amp;ct=de-end&amp;mt=8" target="_blank" rel="noopener noreferrer" class="app-badge app-badge--ios app-badge--large" aria-label="Download on the App Store">
- <img src="../app-store-badge.svg" alt="Download on the App Store" height="50">
- </a>
- <a href="https://play.google.com/store/apps/details?id=com.pickupsign.app&amp;referrer=utm_source%3Dpick-up-sign.com%26utm_medium%3Dwebsite%26utm_campaign%3Dde-end" target="_blank" rel="noopener noreferrer" class="app-badge app-badge--android" aria-label="Get it on Google Play">
- <img src="../google-play-badge-trimmed.png" alt="Get it on Google Play" height="50">
- </a>
- </div>
- </div>
- </div>
- </section>
+    <section class="end over" aria-label="Download call to action" data-scene="found">
+      <div class="final-cta">
+        <h2>Kostenlos im App Store und Google Play.<br>Kein Konto nötig.</h2>
+        <div class="hero__actions">
+            <a href="https://apps.apple.com/app/pickup-sign/id6762237559?pt=128761784&amp;ct=de-end&amp;mt=8" target="_blank" rel="noopener noreferrer" class="app-badge app-badge--ios" aria-label="Download on the App Store"><img src="../app-store-badge.svg" alt="Download on the App Store" width="156" height="52"></a>
+            <a href="https://play.google.com/store/apps/details?id=com.pickupsign.app&amp;referrer=utm_source%3Dpick-up-sign.com%26utm_medium%3Dwebsite%26utm_campaign%3Dde-end" target="_blank" rel="noopener noreferrer" class="app-badge app-badge--android" aria-label="Get it on Google Play"><img src="../google-play-badge-trimmed.png" alt="Get it on Google Play" width="175" height="52"></a>
+          </div>
+      </div>
+    </section>
 
- </main>
+  </main>
 
- <!-- ==================== FOOTER ==================== -->
- <footer class="footer" role="contentinfo">
- <div class="container">
- <div class="footer__inner">
- <div class="footer__brand">
- <span class="footer__company"><a href="https://skella.com.au/" target="_blank" rel="noopener noreferrer">A Skella &amp; Co Project</a></span>
- </div>
- <nav class="footer__links" aria-label="Footer navigation">
- <a href="../airport-pickup-sign/">Flughafen-Leitfäden</a>
- <a href="../blog/">Blog</a>
- <a href="../privacy/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>
- <a href="https://apps.apple.com/app/pickup-sign/id6762237559?pt=128761784&amp;ct=de-footer&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store</a>
- </nav>
- </div>
- <p class="footer__copy">&copy; <script>document.write(new Date().getFullYear())</script> Skella &amp; Co Pty Ltd</p>
- </div>
- </footer>
+  <footer class="footer" data-cover>
+    <div class="footer__inner">
+      <span class="footer__company"><a href="https://skella.com.au/" target="_blank" rel="noopener noreferrer">A Skella &amp; Co Project</a></span>
+      <nav class="footer__links" aria-label="Footer navigation">
+          <a href="../airport-pickup-sign/">Flughafen-Leitfäden</a>
+          <a href="../blog/">Blog</a>
+          <a href="../privacy/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>
+          <a href="https://apps.apple.com/app/pickup-sign/id6762237559?pt=128761784&amp;ct=de-footer&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store</a>
+      </nav>
+    </div>
+    <p class="footer__copy">&copy; 2026 Skella &amp; Co Pty Ltd</p>
+  </footer>
 
- <script src="../app.js" defer></script>
+  <button type="button" class="motion" aria-pressed="false" aria-label="Animation anhalten"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+
+  <script src="../assets/hall.js" defer></script>
+  <script src="../assets/site.js" defer></script>
 </body>
 </html>
