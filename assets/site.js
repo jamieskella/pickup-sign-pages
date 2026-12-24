@@ -32,6 +32,7 @@
     bar.className = 'lang-suggest'; a.href = link.getAttribute('href'); a.lang = want; a.textContent = link.textContent; x.innerHTML = '&times;'; x.setAttribute('aria-label', 'Dismiss');
     x.onclick = function () { bar.remove(); try { sessionStorage.setItem('lang_dismissed', '1'); } catch (e) {} };
     bar.append(a, x); document.body.append(bar);
+    addEventListener('scroll', function leave() { if (scrollY > innerHeight * .25) { bar.remove(); removeEventListener('scroll', leave); } }, { passive: true });   // only on the first screen, so it never sits on what follows
   })();
 
   /* use cases light up as they reach the middle of the screen */
@@ -42,8 +43,44 @@
   }
 
   /* the hall behind the homepage */
-  var hall = window.PickUpHall, bars = $('.bars');
+  var hall = window.PickUpHall, bars = $('.bars'), root = document.documentElement;
   if (!bars) return;
+
+  /* the words over the hall hold their place and fade, instead of scrolling across the sign */
+  var parts = all('.words').map(function (w) { return { el: w, home: w.parentNode, y: 0 }; }), covers = all('[data-cover]').map(function (c) { return { el: c, a: 0, b: 0 }; });
+  var colours = $('.colours'), title = $('.colours h2'), pauseAt = 0;
+  function layout() {
+    var y = scrollY, h = innerHeight, btn = $('.motion');
+    parts.forEach(function (p) { p.el.classList.toggle('held', p.el.offsetHeight <= h + 1); });   // too tall for the window (large text): let it scroll
+    title.style.fontSize = '';                                               // long titles shrink until the swatches fit in the window too
+    for (var size = parseFloat(getComputedStyle(title).fontSize), k = 1; colours.offsetHeight > h + 1 && k > .5; k -= .05) title.style.fontSize = size * (k - .05) + 'px';
+    colours.style.setProperty('--stick', Math.min(0, h - colours.offsetHeight) + 'px');
+    parts.forEach(function (p) { var r = p.home.getBoundingClientRect(); p.y = r.top + y + r.height / 2; });
+    covers.forEach(function (c) { var r = c.el.getBoundingClientRect(); c.a = r.top + y; c.b = r.bottom + y; });
+    if (btn) { btn = btn.getBoundingClientRect(); pauseAt = btn.top + btn.height / 2; }
+    place();
+  }
+  function place() {
+    var y = scrollY, h = innerHeight;
+    parts.forEach(function (p, i) {
+      var off = (p.y - y) / h - .5, t = Math.min(1, Math.max(0, i ? (.46 - Math.abs(off)) / .24 : (.3 + off) / .24)), s = p.el.style;
+      s.setProperty('--in', (t * t * (3 - 2 * t)).toFixed(3)); s.setProperty('--off', Math.max(-.5, Math.min(.5, off)).toFixed(3));
+      p.el.classList.toggle('gone', t === 0 && p.el.classList.contains('held'));
+    });
+    root.classList.toggle('covered', covers.some(function (c) { return c.a <= y + pauseAt && c.b >= y + pauseAt; }));   // nothing to pause where a flat section is
+  }
+  layout();
+  addEventListener('scroll', place, { passive: true });
+  addEventListener('resize', layout);
+  if ('ResizeObserver' in window) new ResizeObserver(layout).observe(document.body);
+
+  /* section links go straight there, rather than running through everything in between */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault(); root.classList.add('cut');
+    setTimeout(function () { location.hash = a.hash; place(); root.classList.remove('cut'); }, 170);
+  });
+
   if (!hall) { bars.hidden = true; return; }
   var dots = all('.bars button');
   function pick(i, focus) {
@@ -60,7 +97,5 @@
   var motion = $('.motion'), off = false;
   if (motion) {
     motion.addEventListener('click', function () { off = !off; hall.pause(off); motion.setAttribute('aria-pressed', String(off)); motion.firstElementChild.firstElementChild.setAttribute('d', off ? 'M5 3l9 5-9 5z' : 'M4 3h3v10H4zM9 3h3v10H9z'); });
-    var on = new Set(), seeCover = new IntersectionObserver(function (es) { es.forEach(function (e) { on[e.isIntersecting ? 'add' : 'delete'](e.target); }); document.documentElement.classList.toggle('covered', on.size > 0); }, { rootMargin: '-90% 0px 0px 0px' });
-    all('[data-cover]').forEach(function (c) { seeCover.observe(c); });
   }
 })();

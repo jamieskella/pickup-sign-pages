@@ -474,13 +474,13 @@
   function measure() {
     var y = scrollY, w = innerWidth, h = innerHeight, tall = w / h <= 1, head = 76, edge = w <= 760 && !tall ? 66 : 10;   // small phones on their side: stay clear of the pause button
     beats.forEach(function (b, i) {
-      var el = b.el, h1 = el.querySelector('h1'), words = [].slice.call(el.querySelectorAll('h1,h2,h3,p,.n,.app-badge')).filter(function (e) { return e.offsetParent; }), start = top(el), from = Math.min.apply(0, words.map(top));
+      var el = b.el, h1 = el.querySelector('h1'), words = [].slice.call(el.querySelectorAll('h1,h2,h3,p,.n,.app-badge')).filter(function (e) { return e.offsetParent; }), start = top(el.closest('.hold') || el), from = Math.min.apply(0, words.map(top)) + start - top(el);   // a section that's holding its place is measured where it started
       b.y = start + el.offsetHeight / 2; b.end = start + el.offsetHeight; b.top = from;
       // the free space for the sign, as left, top, right, bottom on the screen
       if (h1) {
         var above = [10, head, w - 10, from - 26], side = beside([h1], head, Math.min(top(el.querySelector('.hero__side')) - 26, h * .72), edge);
         b.box = !tall && room(side) > room(above) ? side : above;
-      } else b.box = tall ? [10, head, w - 10, from - (b.y - h / 2) - 24] : beside(words, head, h - 12, edge);
+      } else b.box = tall ? [10, head, w - 10, (el.querySelector('.held') ? from : from - (b.y - h / 2)) - 24] : beside(words, head, h - 12, edge);
     });
     coverY = covers.map(function (c) { var r = c.getBoundingClientRect(); return [r.top + y, r.bottom + y]; });
   }
