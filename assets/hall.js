@@ -173,9 +173,9 @@
         c=scr(c); c=mix(c,m>.5?c:mix(c,s.rgb*.52,.72),fl); o=vec4(finish(c,s),1.); }`],
     screen: [VS_HEAD + `layout(location=0) in vec3 aP; out vec2 q; void main(){ q=aP.xy; float c=cos(uRoll),s=sin(uRoll);
         vec3 w=vec3(mat2(c,s,-s,c)*(aP.xy*uHalf),.35)+uPhone; gl_Position=uVP*vec4(w,1.); }`,
-      FS_HEAD + `in vec2 q; uniform sampler2D uTex; void main(){ vec4 s=hue(); vec2 p=abs(q*uHalf)-uHalf+${CORNER}; float d=length(max(p,0.))-${CORNER};
+      FS_HEAD + `in vec2 q; uniform sampler2D uTex, uPast; uniform float uMix, uWords; uniform vec3 uPlain; void main(){ vec4 s=hue(); vec2 p=abs(q*uHalf)-uHalf+${CORNER}; float d=length(max(p,0.))-${CORNER};
         float a=1.-smoothstep(-fwidth(d),0.,d); if(a<.01) discard;
-        vec3 c=texture(uTex,vec2(q.x,-q.y)*.5+.5).rgb; c*=mix(.28,1.,clamp(uPower,0.,1.));
+        vec2 t=vec2(q.x,-q.y)*.5+.5; vec3 c=mix(uPlain,mix(texture(uPast,t).rgb,texture(uTex,t).rgb,uMix),uWords); c*=mix(.28,1.,clamp(uPower,0.,1.));
         vec2 h=q*uHalf-vec2(uHalf.x-.50,0.); float e=length(vec2(h.x,max(abs(h.y)-.46,0.)))-.21, l=length(h-vec2(0.,.42))-.10;      // front camera
         c=mix(c,vec3(.012),1.-smoothstep(-fwidth(e),0.,e)); c=mix(c,vec3(.07,.08,.15),(1.-smoothstep(-fwidth(l),0.,l))*.9);
         o=vec4(mix(vec3(.012),c,a),1.); }`]
@@ -367,10 +367,27 @@
   var tex = gl.createTexture(), art = document.createElement('canvas'), pen = art.getContext('2d'), TW = 1520, TH = 700, lastArt = '';
   art.width = TW; art.height = TH;
   var FACE = '-apple-system, BlinkMacSystemFont, Roboto, "Sign", "Segoe UI", "Noto Sans", "Hiragino Sans", "Noto Sans JP", sans-serif';
-  gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  var aniso = gl.getExtension('EXT_texture_filter_anisotropic'); if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+  var aniso = gl.getExtension('EXT_texture_filter_anisotropic'), past = gl.createTexture();
+  [tex, past].forEach(function (t) {
+    gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+  });
+  // nothing on the screen ever snaps: one picture melts into the next, and the words are gone while the phone turns
+  var fade = 1, words = 1, plain = null, on = null;
+  function kind(o) { return o.keys ? 'keys' + o.tall : JSON.stringify(o); }     // typing is one picture that keeps changing
+  function show(o, roll, dt, now) {
+    var bg = rgb(o.bg);
+    if (now || !on) { paint(o); on = o; fade = words = 1; plain = bg; return true; }
+    fade = Math.min(1, fade + dt * 3);
+    plain = plain.map(function (v, j) { return mix(v, bg[j], 1 - Math.exp(-dt * 7)); });
+    var turned = on.tall !== o.tall, clear = turned ? 0 : clamp((Math.abs(roll - .5) * 2 - .5) / .45, 0, 1);
+    words += clamp(clear - words, -dt * 7, dt * 4);
+    if (kind(on) === kind(o)) { paint(o); on = o; }
+    else if (turned ? words < .01 : fade === 1) { var t = tex; tex = past; past = t; paint(o); on = o; fade = turned ? 1 : 0; }
+    return fade === 1 && Math.abs(words - clear) < .01 && kind(on) === kind(o);
+  }
   function bits(x) { var c = 0; while (x) { c += x & 1; x >>= 1; } return c; }
   function wrap(text, w, h, max) {                 // biggest size that fits, trying every sensible line break
     var words = text.split(' '), best = null, n = words.length;
@@ -452,18 +469,18 @@
     });
     return [l, r];
   }
-  function beside(els, top, bottom) { var x = lines(els), w = innerWidth; return rtl ? [10, top, x[0] - 22, bottom] : [x[1] + 22, top, w - 10, bottom]; }
+  function beside(els, top, bottom, edge) { var x = lines(els), w = innerWidth; return rtl ? [edge, top, x[0] - 22, bottom] : [x[1] + 22, top, w - edge, bottom]; }
   function room(b) { return Math.min(b[2] - b[0], (b[3] - b[1]) * 2.1); }   // how wide a sign fits in there
   function measure() {
-    var y = scrollY, w = innerWidth, h = innerHeight, tall = w / h <= 1 || w <= 760, head = 76;
+    var y = scrollY, w = innerWidth, h = innerHeight, tall = w / h <= 1, head = 76, edge = w <= 760 && !tall ? 66 : 10;   // small phones on their side: stay clear of the pause button
     beats.forEach(function (b, i) {
       var el = b.el, h1 = el.querySelector('h1'), words = [].slice.call(el.querySelectorAll('h1,h2,h3,p,.n,.app-badge')).filter(function (e) { return e.offsetParent; }), start = top(el), from = Math.min.apply(0, words.map(top));
       b.y = start + el.offsetHeight / 2; b.end = start + el.offsetHeight; b.top = from;
       // the free space for the sign, as left, top, right, bottom on the screen
       if (h1) {
-        var above = [10, head, w - 10, from - 26], side = beside([h1], head, Math.min(top(el.querySelector('.hero__side')) - 26, h * .72));
+        var above = [10, head, w - 10, from - 26], side = beside([h1], head, Math.min(top(el.querySelector('.hero__side')) - 26, h * .72), edge);
         b.box = !tall && room(side) > room(above) ? side : above;
-      } else b.box = tall ? [10, head, w - 10, from - (b.y - h / 2) - 24] : beside(words, head, h - 12);
+      } else b.box = tall ? [10, head, w - 10, from - (b.y - h / 2) - 24] : beside(words, head, h - 12, edge);
     });
     coverY = covers.map(function (c) { var r = c.getBoundingClientRect(); return [r.top + y, r.bottom + y]; });
   }
@@ -570,7 +587,7 @@
     turnTo(want); wipe = calm.matches ? 9 : wipe + dt * 3.4;
 
     // what the screen says
-    var scr = { bg: COLOURS[colB], text: name0 }, tall = c.roll > .5;
+    var scr = { bg: COLOURS[colB], text: name0 };
     if (at === 'open') scr = { bg: '#000000', hint: hint };
     if (at === 'type') {
       var self = beats.find(function (b) { return b.name === 'type'; }), n = clamp(((y + vh / 2) - (self.y - vh * .34)) / (vh * .5), 0, 1);
@@ -580,7 +597,7 @@
     if (at === 'wrap') scr.text = NAMES[Math.floor(time / 1.9) % NAMES.length];
     if (at === 'colours') scr.text = name1;
     if (pose) scr = { bg: COLOURS[pose.colour], text: pose.text };
-    scr.tall = tall; paint(scr);
+    scr.tall = pose ? false : S[at].roll > .5; var settled = show(scr, c.roll, dt, pose || calm.matches) && Math.abs(c.roll - blend(k).roll) < .004;
 
     // page text over the hall: black or white, whichever reads
     var lit = c.flood > .55 && colB !== 0 && wipe > .35, col = lit ? ink(COLOURS[colB]) : '#FFFFFF';
@@ -599,7 +616,7 @@
     var pc = [0, hh + .33, 0], eye, vp, edge;
     function stand() {
       eye = c.eye.map(function (v, j) { return at3[j] + (v - at3[j]) * far; });
-      eye[0] += lean[0] * 2.6; eye[1] = Math.max(1.2, eye[1] + lean[1] * 1.2 + (1 - hold) * 1.5); eye[2] += (1 - hold) * 7; eye[0] += Math.sin(time * .22) * .5;
+      eye[0] += lean[0] * 2.6; eye[1] = Math.max(1.2, eye[1] + lean[1] * 1.2 + (1 - hold) * 1.5); eye[2] += (1 - hold) * 7; eye[0] += Math.sin(time * .22) * .5; if (eye[1] > 13.4) eye[1] = 13.4;
       vp = mul(lens(c.fov, asp, sh[0], sh[1]), look(eye, at3)); edge = [1e9, 1e9, -1e9, -1e9];
       [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (q) {   // the phone's corners on the screen, in page pixels
         var x = q[0] * (hw + .3), y = pc[1] + q[1] * (hh + .3), w = vp[3] * x + vp[7] * y + vp[15], u = ((vp[0] * x + vp[4] * y + vp[12]) / w + 1) / 2 * innerWidth, v = (1 - (vp[1] * x + vp[5] * y + vp[13]) / w) / 2 * vh;
@@ -611,7 +628,7 @@
       var near = far;
       for (var tries = 0; tries < 6; tries++) {
         var fits = Math.min((roomy[2] - roomy[0]) / (edge[2] - edge[0]), (roomy[3] - roomy[1]) / (edge[3] - edge[1])); if (fits >= .995 && (fits < 1.02 || far === near)) break;
-        far = Math.max(near, far / clamp(fits, .5, 2)); stand();
+        far = Math.min(Math.max(near, far / clamp(fits, .5, 2)), 4.4); stand();       // never so far back that the building is out of sight
       }
       var slide = function (a, b, lo, hi) { return b > hi ? hi - b : a < lo ? lo - a : 0; }, sx = slide(edge[0], edge[2], roomy[0], roomy[2]), sy = slide(edge[1], edge[3], roomy[1], roomy[3]);
       if (innerWidth <= 760 && innerWidth <= innerHeight && edge[2] + sx > innerWidth - 60) sy += clamp(136 - edge[1] - sy, 0, Math.max(0, roomy[3] - edge[3] - sy));   // phones: hang below the pause button when there's space
@@ -647,10 +664,10 @@
 
     var flick = intro < 1 ? (intro < .12 ? 0 : intro < .2 ? .7 : intro < .28 ? .15 : hold) : 1;
     var U = { uVP: vp, uEye: eye, uLight: [0, Math.min(hh + .3, 3.1), .4], uRes: [W, H], uC: centre, uA: v4(colA), uB: v4(colB), uWipe: wipe, uFlood: c.flood * 3.2, uPower: c.power * flick, uReach: c.reach, uRoll: roll,
-      uScrimX: wide ? c.sx * (rtl ? -1 : 1) : 0, uScrimY: wide ? c.sb : c.sy, uPhone: pc, uHalf: HALF, uCrowd: c.crowd, uTex: 0, uMove: 1 };
+      uScrimX: wide ? c.sx * (rtl ? -1 : 1) : 0, uScrimY: wide ? c.sb : c.sy, uPhone: pc, uHalf: HALF, uCrowd: c.crowd, uTex: 0, uPast: 3, uMix: ease(fade), uWords: ease(words), uPlain: plain, uMove: 1 };
     lastU = U;
     // the vault reaches from behind the viewer to the end window; seen from above its roof, it's cut open
-    var ribs = Math.min(30, Math.ceil((eye[2] + 12 + 82) / 7.2)); U.uFirst = -82 + 4.6 + (ribs - 1) * 7.2; U.uCut = mix(40, 5, clamp((eye[1] - 13.5) / 3, 0, 1)); U.uMirror = 2;
+    var ribs = Math.min(34, Math.ceil((eye[2] + 12 + 82) / 7.2)); U.uFirst = -82 + 4.6 + (ribs - 1) * 7.2; U.uCut = mix(40, 5, clamp((eye[1] - 13.5) / 3, 0, 1)); U.uMirror = 2;
     U.uPix = Math.tan(c.fov * Math.PI / 360) / H * 1.1;
     function sky(V) { gl.depthMask(false); set(P.back, V); gl.bindVertexArray(quadVao); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true); }
     function room3d(V) {                           // nearest first, so hidden parts cost nothing
@@ -668,7 +685,7 @@
       set(P.screen, V); gl.bindVertexArray(quadVao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.stencilMask(255);
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, past); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
 
     var M = Object.assign({}, U), mw = Math.max(1, W >> 1), mh = Math.max(1, H >> 1), low = mul(vp, new Float32Array([1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])), lw = low[7] * pc[1] + low[15];
     M.uVP = low; M.uRes = [mw, mh]; M.uC = [(low[4] * pc[1] + low[12]) / lw / 2 + .5, (low[5] * pc[1] + low[13]) / lw / 2 + .5]; M.uScrimX = M.uScrimY = 0;
@@ -689,7 +706,7 @@
 
     if (!shown) { shown = true; root.classList.add('hall-on'); }
     dirty = false;
-    if (!still) wake();
+    if (!still || !settled) wake();
   }
   var lastU;
   function wake() { if (!raf) raf = requestAnimationFrame(frame); }

@@ -7,7 +7,7 @@ body{background:var(--black)}
 .poster{object-fit:cover}
 .hall-on .poster{visibility:hidden}
 main{position:relative;z-index:1}
-.over{color:var(--hall-ink);pointer-events:none}
+.over{color:var(--hall-ink);pointer-events:none;transition:color .3s}
 .over :is(a,button,p,h1,h2,h3){pointer-events:auto}
 
 /* first screen */
@@ -29,6 +29,14 @@ main{position:relative;z-index:1}
   @media(prefers-reduced-motion:no-preference){
     .beat{view-timeline:--beat}
     .beat>*{animation:pass linear both;animation-timeline:--beat;animation-range:cover}
+    /* where the phone turns on its side or stands up, the words leave before it and arrive after it */
+    [data-scene=open]>*,[data-scene=show]>*{animation-name:arrive}
+    [data-scene=type]>*{animation-name:leave}
+    .hero{view-timeline:--hero}
+    .hero>*{animation:clear linear both;animation-timeline:--hero;animation-range:exit 2% exit 24%}
+    @keyframes clear{to{opacity:0;transform:translateY(-8vh)}}
+    @keyframes arrive{0%,28%{opacity:0;transform:translateY(8vh)}42%{opacity:1;transform:none}64%{opacity:1;transform:none}86%,100%{opacity:0;transform:translateY(-8vh)}}
+    @keyframes leave{0%,14%{opacity:0;transform:translateY(8vh)}36%{opacity:1;transform:none}58%{opacity:1;transform:none}72%,100%{opacity:0;transform:translateY(-8vh)}}
     @keyframes pass{0%,14%{opacity:0;transform:translateY(8vh)}36%{opacity:1;transform:none}64%{opacity:1;transform:none}86%,100%{opacity:0;transform:translateY(-8vh)}}
   }
 }
@@ -148,3 +156,10 @@ main{position:relative;z-index:1}
 :is(:lang(ar),:lang(hi)) :is(.hero h1,.beat h2,.beat h3,.colours h2,.flat>h2,.uses h3,.quote p,.end h2){line-height:1.22;letter-spacing:0}
 [dir=rtl] .hero h1,[dir=rtl] .beat h3,[dir=rtl] .colours h2{margin-inline-start:0}
 .no-hall .over{color:#fff}
+/* small phones on their side: words on one side, the sign on the other, as on a wide screen */
+@media(max-width:760px) and (min-aspect-ratio:1/1){
+  .beat,.features .beat{width:min(100%,56vw);justify-content:center;padding-top:80px;padding-bottom:14px}
+  .beat h2{font-size:21px;margin-bottom:12px}
+  .beat h3{font-size:min(calc(var(--fit)*1.1vw),13svh)}
+  .beat p{font-size:16px;margin-top:10px}
+}
