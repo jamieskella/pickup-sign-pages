@@ -12,7 +12,7 @@ main{position:relative;z-index:1}
 
 /* first screen */
 .hero{min-height:100svh;padding:0 var(--gut) clamp(24px,3.4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25rem);align-items:end;gap:24px clamp(24px,5vw,90px)}
-.hero h1{font-size:min(calc(var(--fit)*1vw),25svh);line-height:.86;white-space:nowrap}
+.hero h1{font-size:min(calc(var(--fit)*1vw),25svh);line-height:.86;white-space:nowrap;position:relative;z-index:1}   /* on top of the dark fade behind the text beside or below it */
 .hero h1 span{display:block}
 .hero__side{position:relative;display:grid;gap:22px;padding-bottom:.6vw}
 .hero__side::before{content:'';position:absolute;inset-block:-70px -90px;inset-inline:-120px calc(var(--gut)*-1);z-index:-1;background:radial-gradient(closest-side,rgba(6,5,6,.86) 35%,rgba(6,5,6,0))}
