@@ -90,6 +90,7 @@
     p=vec4(aP/8000.,1.)*m*iB.x; n=vec4(aN.xyz,0.)*m;
     float c=cos(iA.z),s=sin(iA.z); p.xz=vec2(p.x*c+p.z*s,-p.x*s+p.z*c); n.xz=vec2(n.x*c+n.z*s,-n.x*s+n.z*c);
     p.xz+=iA.xy; }`;
+  var CORNER = 1.12, EDGE = .3;                    // the screen's corner radius, and the border around it. The device's corner is the two added up
   // the vault's cross-section: t goes from the left wall over the top to the right wall, k is how far out from the ribs
   var ARCH = `uniform float uFirst; vec3 arch(float t, float z, float k){ float a=3.14159265*clamp(t,0.,1.); return vec3(-(25.+k)*cos(a),(19.+k)*pow(max(sin(a),0.),.72),z); }
   `;
@@ -168,11 +169,11 @@
       FS_HEAD + `in vec3 w,n; flat in float m; void main(){ vec4 s=hue(); float fl=flood(s); vec3 N=normalize(n),I=normalize(w-uEye),R=reflect(I,N); float r=pow(1.-max(dot(N,-I),0.),3.);
         float t=R.z*9.+w.x*.12, rings=mix(smoothstep(.55,.95,abs(sin(t))),.3,smoothstep(.3,1.1,fwidth(t)))*smoothstep(.1,.7,R.y), sky=smoothstep(-.2,-.9,R.z)*smoothstep(-.3,.2,R.y);   // the lights and the window, as the metal sees them
         vec3 e=vec3(.050,.052,.058)+vec3(.62,.65,.70)*rings+vec3(.20,.21,.23)*sky+lin(glow(s))*uPower*max(-R.y,0.)*.30*smoothstep(-.4,.5,N.z);
-        vec3 c=m>1.5?vec3(.004):m>.5?vec3(.0012)+e*(.03+.5*r):e*.62;
-        c=scr(c); c=mix(c,m>.5?c:mix(c,s.rgb*.30,.45),fl); o=vec4(finish(c,s),1.); }`],
+        vec3 c=m>1.5?vec3(.004):m>.5?vec3(.0012)+e*(.02+.10*r):e*.62;
+        c=scr(c); c=mix(c,m>.5?c:mix(c,s.rgb*.52,.72),fl); o=vec4(finish(c,s),1.); }`],
     screen: [VS_HEAD + `layout(location=0) in vec3 aP; out vec2 q; void main(){ q=aP.xy; float c=cos(uRoll),s=sin(uRoll);
         vec3 w=vec3(mat2(c,s,-s,c)*(aP.xy*uHalf),.35)+uPhone; gl_Position=uVP*vec4(w,1.); }`,
-      FS_HEAD + `in vec2 q; uniform sampler2D uTex; void main(){ vec4 s=hue(); vec2 p=abs(q*uHalf)-uHalf+1.12; float d=length(max(p,0.))-1.12;
+      FS_HEAD + `in vec2 q; uniform sampler2D uTex; void main(){ vec4 s=hue(); vec2 p=abs(q*uHalf)-uHalf+${CORNER}; float d=length(max(p,0.))-${CORNER};
         float a=1.-smoothstep(-fwidth(d),0.,d); if(a<.01) discard;
         vec3 c=texture(uTex,vec2(q.x,-q.y)*.5+.5).rgb; c*=mix(.28,1.,clamp(uPower,0.,1.));
         vec2 h=q*uHalf-vec2(uHalf.x-.50,0.); float e=length(vec2(h.x,max(abs(h.y)-.46,0.)))-.21, l=length(h-vec2(0.,.42))-.10;      // front camera
@@ -294,13 +295,13 @@
   var floorVao = vao(function () { buffer([-160, 0, 130, 160, 0, 130, -160, 0, -190, 160, 0, -190], [3]); });
   var quadVao = vao(function () { buffer([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0], [3]); });
   var phone = (function () {
-    var v = [], idx = [], OX = HALF[0] + .3, OY = HALF[1] + .3, SEG = 14;
-    function outline(inset) {                      // a phone's corner: flatter than a circle, so it flows into the sides
-      var p = [], hx = OX - inset, hy = OY - inset, r = 1.42 - inset;
+    var v = [], idx = [], OX = HALF[0] + EDGE, OY = HALF[1] + EDGE, SEG = 14;
+    function outline(inset) {                      // every edge turns around the same centre, so the border stays even all the way round
+      var p = [], hx = OX - inset, hy = OY - inset, r = CORNER + EDGE - inset;
       [[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]].forEach(function (c) {
         for (var i = 0; i <= SEG; i++) {
-          var t = (c[2] + 90 * i / SEG) * Math.PI / 180, x = Math.cos(t), y = Math.sin(t), e = 1 / 1.3;
-          p.push([c[0] * (hx - r) + r * Math.sign(x) * Math.pow(Math.abs(x), e), c[1] * (hy - r) + r * Math.sign(y) * Math.pow(Math.abs(y), e), x, y]);
+          var t = (c[2] + 90 * i / SEG) * Math.PI / 180, x = Math.cos(t), y = Math.sin(t);
+          p.push([c[0] * (hx - r) + r * x, c[1] * (hy - r) + r * y, x, y]);
         }
       });
       return p;
@@ -319,8 +320,8 @@
         idx.push(o, o + 1, o + 2, o, o + 2, o + 3);
       });
     }
-    loft([[.17, -.60, .2, -1], [.05, -.54, .7, -.7], [0, -.42, 1, 0], [0, .10, 1, 0], [.03, .20, .85, .5], [.09, .265, .4, .9], [.13, .28, .1, 1]], 0);
-    loft([[.115, .27, 1, .2], [.13, .305, .7, .7], [.19, .322, 0, 1]], 1);
+    loft([[.17, -.60, .2, -1], [.05, -.54, .7, -.7], [0, -.42, 1, 0], [0, .25, 1, 0], [.02, .295, .85, .5], [.05, .325, .4, .9], [.08, .335, .1, 1]], 0);
+    loft([[.07, .33, 1, .2], [.08, .34, .7, .7], [.11, .343, 0, 1]], 1);
     [[3.35, .31], [1.95, .52], [.55, .52]].forEach(function (b) { box(b[0], OY + .02, -.16, b[1], .05, .14, 0); }); box(1.6, -OY - .02, -.16, .85, .05, .14, 0);   // buttons
     [[OX - 1.8, 1], [OX - 1.8, -1], [1.8 - OX, 1], [1.8 - OX, -1]].forEach(function (b) { box(b[0], b[1] * OY, -.16, .045, .006, .28, 2); });                          // antenna lines
     return { vao: vao(function () { buffer(v, [3, 3, 1]); }, idx), n: idx.length };
