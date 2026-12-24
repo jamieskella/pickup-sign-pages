@@ -57,6 +57,12 @@
   float flood(vec4 s){ return smoothstep(uFlood,uFlood-.7,ring())*s.a; }
   vec3 base(vec4 s){ return mix(vec3(.022,.021,.024), s.rgb, flood(s)); }
   vec3 wall(vec4 s){ vec2 d=(gl_FragCoord.xy/uRes-uC)*vec2(uRes.x/uRes.y,1.); return base(s)+glow(s)*uPower*.17*exp(-dot(d,d)*4.5)*(1.-flood(s)); }
+  vec3 lin(vec3 c){ return pow(max(c,0.),vec3(2.2)); }
+  vec3 scr(vec3 c){ return pow(max(c,0.),vec3(1./2.2)); }
+  vec3 mist(vec4 s){ return mix(vec3(.115,.118,.130), s.rgb, flood(s)); }                    // what the far end fades into
+  vec3 haze(vec3 c, vec4 s, vec3 w){ return mix(c,mist(s),1.-exp(-max(length(w-uEye)-14.,0.)/mix(95.,60.,flood(s)))); }
+  // light from the phone's screen on a surface: only in front of it, softer with distance
+  float spill(vec3 w, vec3 N){ vec3 D=vec3(clamp(w.x,-uHalf.x*.7,uHalf.x*.7),uPhone.y,uPhone.z+.3)-w; float d=length(D); D/=d; return max(dot(N,D),0.)*smoothstep(-.05,.45,-D.z)/(1.+d*d/90.); }
   float grain(){ return fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5; }
   vec3 finish(vec3 c, vec4 s){
     vec2 p=gl_FragCoord.xy/uRes;
@@ -84,32 +90,52 @@
     p=vec4(aP/8000.,1.)*m*iB.x; n=vec4(aN.xyz,0.)*m;
     float c=cos(iA.z),s=sin(iA.z); p.xz=vec2(p.x*c+p.z*s,-p.x*s+p.z*c); n.xz=vec2(n.x*c+n.z*s,-n.x*s+n.z*c);
     p.xz+=iA.xy; }`;
+  var CORNER = 1.12, EDGE = .3;                    // the screen's corner radius, and the border around it. The device's corner is the two added up
+  // the vault's cross-section: t goes from the left wall over the top to the right wall, k is how far out from the ribs
+  var ARCH = `uniform float uFirst; vec3 arch(float t, float z, float k){ float a=3.14159265*clamp(t,0.,1.); return vec3(-(25.+k)*cos(a),(19.+k)*pow(max(sin(a),0.),.72),z); }
+  `;
   var SRC = {
     back: [VS_HEAD + 'void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(p*2.-1.,.9999,1.); }',
-      FS_HEAD + `void main(){ vec4 s=hue(); vec3 c=wall(s); o=vec4(finish(c,s),1.); }`],
+      FS_HEAD + `void main(){ vec4 s=hue(); o=vec4(mix(vec3(.50,.525,.565), mix(s.rgb,vec3(1.),.22), flood(s)),1.); }`],     // the sky beyond the end window
+    // the hall: one arch of the vault, repeated away from the viewer. aP: along the arch (0 to 1), depth, how far out it stands
+    hall: [VS_HEAD + ARCH + `layout(location=0) in vec3 aP; layout(location=1) in vec4 aN; out vec3 w,n; out vec2 k;
+      void main(){ float z=uFirst-7.2*float(gl_InstanceID)+aP.y; w=arch(aP.x,z,aP.z); vec3 u=normalize(arch(aP.x+.004,z,aP.z)-arch(aP.x-.004,z,aP.z)), out_=normalize(cross(u,vec3(0.,0.,1.)));
+        if(dot(out_,vec3(w.x,w.y-3.,0.))<0.) out_=-out_; n=normalize(out_*aN.y+vec3(0.,0.,aN.x)); k=vec2(aN.z,aP.y); gl_Position=uVP*vec4(w,1.); }`,
+      FS_HEAD + `in vec3 w,n; in vec2 k; uniform float uCut; void main(){ if(w.y>uCut) discard; vec4 s=hue(); float fl=flood(s); vec3 N=normalize(n);
+        float up=smoothstep(0.,16.,w.y), lamp=exp(-abs(k.y-1.33)*1.1)*step(.5,N.z+.5);
+        vec3 c=vec3(.0052,.0055,.0064)*k.x*(.55+.9*up)*(1.+.35*N.z)+vec3(.017,.018,.021)*lamp*k.x;
+        c+=lin(glow(s))*uPower*spill(w,N)*.20*k.x;
+        c=scr(c); vec3 f=s.rgb*(.80+.16*k.x+.05*N.z-.05*up);
+        o=vec4(finish(haze(mix(c,f,fl),s,w),s),1.); }`],
+    // the light along each arch, and a soft halo around it. It never gets thinner than a pixel, only fainter
+    ring: [VS_HEAD + ARCH + `layout(location=0) in vec2 aP; uniform float uWide, uPix; out vec3 w; out vec2 q;
+      void main(){ float z=uFirst-7.2*float(gl_InstanceID)+1.36; vec3 a=arch(aP.x,z,-.56), u=normalize(arch(aP.x+.004,z,-.56)-arch(aP.x-.004,z,-.56)), v=vec3(-u.y,u.x,0.);
+        float d=length(a-uEye), h=max(.055,d*uPix)*uWide; q=vec2(aP.y,.055*uWide/h); w=a+v*aP.y*h+vec3(0.,0.,.02); gl_Position=uVP*vec4(w,1.); }`,
+      FS_HEAD + `in vec3 w; in vec2 q; uniform float uCut, uWide; void main(){ if(w.y>uCut) discard; vec4 s=hue(); float fl=flood(s), far=exp(-length(w-uEye)/80.), e=1.-abs(q.x);
+        float a=uWide>2.?e*e*e*.16*far:mix(.35,1.,q.y)*mix(.35,1.,far); vec2 p=gl_FragCoord.xy/uRes;
+        a*=1.-max(abs(uScrimX)*smoothstep(.62,.30,uScrimX<0.?1.-p.x:p.x), uScrimY*smoothstep(.56,.36,p.y));
+        o=vec4(mix(vec3(.90,.95,1.),mix(s.rgb,vec3(1.),.6),fl),a*mix(1.,.75,fl)); }`],
+    glass: [VS_HEAD + 'layout(location=0) in vec3 aP; out vec3 w; void main(){ w=vec3(aP.x*30.,aP.y*12.+11.,-81.); gl_Position=uVP*vec4(w,1.); }',
+      FS_HEAD + `in vec3 w; uniform float uCut; void main(){ if(w.y>uCut) discard; vec4 s=hue(); vec2 g=abs(fract(w.xy/4.+.5)-.5)*4., f=fwidth(w.xy);
+        vec2 t=vec2(.13,.09), a=(1.-smoothstep(t,t+f,g))*min(vec2(1.),t*2./f+.25); o=vec4(mix(vec3(.10),s.rgb*.72,flood(s)),max(a.x,a.y)*.92); }`],
+    jet: [VS_HEAD + 'layout(location=0) in vec3 aP; out vec3 w; void main(){ w=aP; gl_Position=uVP*vec4(w,1.); }',
+      FS_HEAD + `in vec3 w; void main(){ vec4 s=hue(); o=vec4(mix(vec3(.10,.103,.115),s.rgb*.66,flood(s)),1.); }`],
     floor: [VS_HEAD + 'layout(location=0) in vec3 aP; out vec3 w; void main(){ w=aP; gl_Position=uVP*vec4(aP,1.); }',
-      FS_HEAD + `in vec3 w; uniform sampler2D uTex;
+      FS_HEAD + `in vec3 w; uniform sampler2D uMirror; uniform float uFirst;
       void main(){
-        vec4 s=hue(); float fl=flood(s); vec3 L=glow(s);
-        vec2 p=w.xz; float d=length(vec2(max(abs(p.x)-uHalf.x*.55,0.),p.y));
-        float lit=uPower*smoothstep(-1.2,3.2,p.y)/(1.+pow(d/uReach,2.3));
-        vec3 c=vec3(.022,.021,.024)+L*lit;
-        c=mix(c,s.rgb,fl);
-        vec2 g=abs(fract(w.xz/vec2(3.2)-.5)-.5)*3.2, fw=fwidth(w.xz);
-        float line=max(smoothstep(.02+fw.x,.02,g.x)*min(1.,.05/fw.x),smoothstep(.02+fw.y,.02,g.y)*min(1.,.05/fw.y));
-        c*=1.-.16*line*(1.-fl*.75);
-        vec3 I=normalize(w-uEye), R=reflect(I,vec3(0.,1.,0.));
-        if(w.z>uPhone.z && R.z<-.001){
-          float t=(uPhone.z-w.z)/R.z; vec2 h=(w+R*t).xy-uPhone.xy;
-          float cr=cos(-uRoll),sr=sin(-uRoll); h=vec2(h.x*cr-h.y*sr,h.x*sr+h.y*cr);
-          float soft=.15+t*.05; vec2 q=abs(h)-uHalf+soft;
-          float inside=1.-smoothstep(0.,soft*1.6,length(max(q,0.)));
-          vec3 m=textureLod(uTex,vec2(h.x/uHalf.x,-h.y/uHalf.y)*.5+.5,1.2+t*.28).rgb;
-          float fres=mix(.30,.85,pow(1.-abs(I.y),3.));
-          c=mix(c,m*uPower,inside*fres*exp(-t*.06)*mix(1.,.55,fl));
-        }
-        c=mix(c,wall(s),smoothstep(-3.,-34.,w.z));
-        o=vec4(finish(c,s),1.); }`],
+        vec4 s=hue(); float fl=flood(s); vec3 I=normalize(w-uEye); float d=length(w-uEye);
+        vec2 fw=fwidth(w.xz), g=vec2(abs(abs(w.x)-12.),abs(fract((w.z-uFirst)/7.2)-.5)*7.2);          // brass strips let into the stone
+        float line=max((1.-smoothstep(.035,.035+fw.x,g.x))*min(1.,.07/fw.x),(1.-smoothstep(.035,.035+fw.y,g.y))*min(1.,.07/fw.y))*step(abs(w.x),25.);
+        vec3 c=vec3(.0040,.0042,.0050)+lin(glow(s))*uPower*spill(w,vec3(0.,1.,0.))*.20;
+        c+=c*line*1.5;
+        // the hall upside down, blurred the way polished stone blurs it
+        vec2 p=gl_FragCoord.xy/uRes, px=vec2(uRes.y/uRes.x,1.)*.0045; float lod=clamp(log2(uRes.y/420.),0.,2.5); vec3 m=vec3(0.);
+        m+=lin(textureLod(uMirror,p,lod).rgb)*.28+lin(textureLod(uMirror,p+px*vec2(.9,1.6),lod).rgb)*.18+lin(textureLod(uMirror,p+px*vec2(-.9,-1.6),lod).rgb)*.18+lin(textureLod(uMirror,p+px*vec2(-1.1,2.6),lod+.6).rgb)*.18+lin(textureLod(uMirror,p+px*vec2(1.1,-2.6),lod+.6).rgb)*.18;
+        float fres=mix(.20,.80,pow(1.-abs(I.y),3.5))*(1.-line*.4);
+        c+=m*fres; c=scr(c);
+        vec3 f=mix(s.rgb*(1.-.10*line),scr(m),fres*.55);
+        c=mix(c,f,fl); if(w.z<-81.) c=mix(vec3(.30,.315,.34),s.rgb*.9,fl);
+        o=vec4(finish(haze(c,s,w),s),1.); }`],
     person: [VS_HEAD + PERSON + `out vec3 w,n; out vec3 v; flat out float g;
       float pick(float k){ return fract(abs(iB.z)*k); }
       void main(){ vec3 p; pose(p,n); w=p; g=iB.z; float a=pick(97.), k=aM.w, t;     // what each part is made of decides how much light it gives back
@@ -127,8 +153,8 @@
         c+=own*(v.y*tone*.75+step(.5,v.z)*.8);
         vec3 f=s.rgb*(mix(.07,.36,tone)*(.8+.2*N.y)+(dif*mix(.12,.42,tone)+rim*.4)*front)+own*step(.5,v.z)*.5;
         c=mix(c,f,fl);
-        c=mix(c,wall(s),smoothstep(-4.,-30.,w.z)*.97);
-        o=vec4(finish(c,s),1.); }`],
+        c+=vec3(.055,.058,.066)*pow(1.-max(dot(N,V),0.),2.)*max(-N.z,0.)*(1.-fl);
+        o=vec4(finish(haze(c,s,w),s),1.); }`],
     shadow: [VS_HEAD + PERSON + `out float h; out vec3 w; flat out float v;
       void main(){ vec3 p,n; pose(p,n); h=p.y; p.y=max(p.y,0.); vec3 l=uLight; l.x=clamp(p.x,-uHalf.x*.45,uHalf.x*.45);
         float k=l.y/max(l.y-p.y,.3); w=vec3(l.x+(p.x-l.x)*k,.012,l.z+(p.z-l.z)*k); v=iB.z; gl_Position=uVP*vec4(w,1.); }`,
@@ -136,17 +162,23 @@
       void main(){ vec4 s=hue(); vec2 p=gl_FragCoord.xy/uRes;
         float k=max(abs(uScrimX)*smoothstep(.62,.30,uScrimX<0.?1.-p.x:p.x), uScrimY*smoothstep(.56,.36,p.y));
         float a=(v>=0.&&uCrowd<.03?0.:1.)*mix(.95,.16,smoothstep(.0,1.75,h))*smoothstep(-1.,3.,w.z)*(1.-k)*(v<0.?1.:uCrowd);
-        o=vec4(s.rgb*.12*s.a,a*mix(1.,.62,flood(s))); }`],
-    body: [VS_HEAD + `layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; out vec3 w,n;
-      void main(){ float c=cos(uRoll),s=sin(uRoll); mat2 r=mat2(c,s,-s,c); w=vec3(r*aP.xy,aP.z)+uPhone; n=vec3(r*aN.xy,aN.z); gl_Position=uVP*vec4(w,1.); }`,
-      FS_HEAD + `in vec3 w,n; void main(){ vec4 s=hue(); vec3 N=normalize(n),V=normalize(uEye-w); float r=pow(1.-max(dot(N,V),0.),2.);
-        vec3 c=N.z>.9?vec3(.012):vec3(.10)+vec3(.55)*r+glow(s)*.12*uPower; o=vec4(finish(c,s),1.); }`],
+        o=vec4(s.rgb*.12*s.a,a*mix(.60,.62,flood(s))); }`],
+    // the phone: a metal band with rounded edges, black glass, buttons. aM: 0 metal, 1 glass, 2 dark detail
+    body: [VS_HEAD + `layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in float aM; out vec3 w,n; flat out float m;
+      void main(){ float c=cos(uRoll),s=sin(uRoll); mat2 r=mat2(c,s,-s,c); w=vec3(r*aP.xy,aP.z)+uPhone; n=vec3(r*aN.xy,aN.z); m=aM; gl_Position=uVP*vec4(w,1.); }`,
+      FS_HEAD + `in vec3 w,n; flat in float m; void main(){ vec4 s=hue(); float fl=flood(s); vec3 N=normalize(n),I=normalize(w-uEye),R=reflect(I,N); float r=pow(1.-max(dot(N,-I),0.),3.);
+        float t=R.z*9.+w.x*.12, rings=mix(smoothstep(.55,.95,abs(sin(t))),.3,smoothstep(.3,1.1,fwidth(t)))*smoothstep(.1,.7,R.y), sky=smoothstep(-.2,-.9,R.z)*smoothstep(-.3,.2,R.y);   // the lights and the window, as the metal sees them
+        vec3 e=vec3(.050,.052,.058)+vec3(.62,.65,.70)*rings+vec3(.20,.21,.23)*sky+lin(glow(s))*uPower*max(-R.y,0.)*.30*smoothstep(-.4,.5,N.z);
+        vec3 c=m>1.5?vec3(.004):m>.5?vec3(.0012)+e*(.02+.10*r):e*.62;
+        c=scr(c); c=mix(c,m>.5?c:mix(c,s.rgb*.52,.72),fl); o=vec4(finish(c,s),1.); }`],
     screen: [VS_HEAD + `layout(location=0) in vec3 aP; out vec2 q; void main(){ q=aP.xy; float c=cos(uRoll),s=sin(uRoll);
-        vec3 w=vec3(mat2(c,s,-s,c)*(aP.xy*uHalf),.27)+uPhone; gl_Position=uVP*vec4(w,1.); }`,
-      FS_HEAD + `in vec2 q; uniform sampler2D uTex; void main(){ vec4 s=hue(); vec2 p=abs(q*uHalf)-uHalf+.85; float d=length(max(p,0.))-.85;
+        vec3 w=vec3(mat2(c,s,-s,c)*(aP.xy*uHalf),.35)+uPhone; gl_Position=uVP*vec4(w,1.); }`,
+      FS_HEAD + `in vec2 q; uniform sampler2D uTex; void main(){ vec4 s=hue(); vec2 p=abs(q*uHalf)-uHalf+${CORNER}; float d=length(max(p,0.))-${CORNER};
         float a=1.-smoothstep(-fwidth(d),0.,d); if(a<.01) discard;
         vec3 c=texture(uTex,vec2(q.x,-q.y)*.5+.5).rgb; c*=mix(.28,1.,clamp(uPower,0.,1.));
-        o=vec4(mix(vec3(.012),finish(c,s),a),1.); }`]
+        vec2 h=q*uHalf-vec2(uHalf.x-.50,0.); float e=length(vec2(h.x,max(abs(h.y)-.46,0.)))-.21, l=length(h-vec2(0.,.42))-.10;      // front camera
+        c=mix(c,vec3(.012),1.-smoothstep(-fwidth(e),0.,e)); c=mix(c,vec3(.07,.08,.15),(1.-smoothstep(-fwidth(l),0.,l))*.9);
+        o=vec4(mix(vec3(.012),c,a),1.); }`]
   };
   function build(src) {
     var p = gl.createProgram();
@@ -236,16 +268,16 @@
   var P = {}, W = 1, H = 1, HALF = [7.6, 3.5], small = innerWidth < 760;
   try { for (var key in SRC) P[key] = build(SRC[key]); } catch (e) { console.warn('hall:', e.message); root.classList.add('no-hall'); return; }
 
-  var COUNT = small ? 190 : 420, folk = [], CHILD = 11, guest = { kind: 0, x: 3, z: 30, h: Math.PI, step: 0, s: 1.02, tone: -.31, clock: 0, v: 0, w: 0 };
+  var COUNT = small ? 170 : 330, folk = [], CHILD = 11, guest = { kind: 0, x: 3, z: 30, h: Math.PI, step: 0, s: 1.02, tone: -.31, clock: 0, v: 0, w: 0 };
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function gather() {
     var i, p, kind = 0;
     for (i = 0; i < COUNT; i++) {
-      p = { kind: kind++ % CHILD, x: rnd(-27, 27), z: rnd(-34, 40), step: rnd(0, 1), clock: rnd(0, 1), s: rnd(.95, 1.04), tone: rnd(.05, 1), v: 0, w: 1, dir: Math.random() < .62 ? -1 : 1, lane: rnd(0, 3.2), keen: rnd(.86, 1.06), sway: rnd(0, 6.28) };
+      p = { kind: kind++ % CHILD, x: rnd(-20, 20), z: rnd(-64, 40), step: rnd(0, 1), clock: rnd(0, 1), s: rnd(.95, 1.04), tone: rnd(.05, 1), v: 0, w: 1, dir: Math.random() < .62 ? -1 : 1, lane: rnd(0, 3.2), keen: rnd(.86, 1.06), sway: rnd(0, 6.28) };
       p.r = p.kind === 0 || p.kind === 3 || p.kind === 5 ? .62 : .48;
       p.h = p.dir < 0 ? Math.PI : 0; folk.push(p);
       if (i % 9 === 4) {                           // someone waiting, often facing a friend
-        p.waits = true; p.w = 0; p.x = (Math.random() < .5 ? -1 : 1) * rnd(10.5, 24); p.z = rnd(-6, 20); p.h = rnd(-3.1, 3.1);
+        p.waits = true; p.w = 0; p.x = (Math.random() < .5 ? -1 : 1) * rnd(10.5, 19); p.z = rnd(-6, 20); p.h = rnd(-3.1, 3.1);
         var q = folk[i - 1]; if (Math.random() < .6 && !q.with) { q.waits = true; q.w = 0; var d = rnd(.95, 1.25); q.x = p.x + Math.sin(p.h) * d; q.z = p.z + Math.cos(p.h) * d; q.h = p.h + Math.PI + rnd(-.35, .35); p.with = q; q.with = p; }
       } else if (i % 7 === 2) {                    // two who came together, sometimes a parent and child
         var a = folk[i - 1]; if (!a.waits && !a.with && !a.lead) { p.lead = a; a.with = p; p.with = a; p.side = Math.random() < .5 ? .78 : -.78; if (Math.random() < .4) { p.kind = CHILD; p.side *= .8; p.s = rnd(.92, 1.08); } p.dir = a.dir; p.h = a.h; p.x = a.x + p.side; p.z = a.z; }
@@ -260,21 +292,76 @@
       m.close = drawn(m.mesh[0], m.buf[0]); m.away = drawn(m.mesh[1], m.buf[1]); m.shade = drawn(m.mesh[1], m.buf[0]);
     });
   }
-  var floorVao = vao(function () { buffer([-160, 0, 80, 160, 0, 80, -160, 0, -140, 160, 0, -140], [3]); });
+  var floorVao = vao(function () { buffer([-160, 0, 130, 160, 0, 130, -160, 0, -190, 160, 0, -190], [3]); });
   var quadVao = vao(function () { buffer([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0], [3]); });
-  var phone = (function () {                       // rounded slab
-    var v = [], idx = [], hw = HALF[0] + .3, hh = HALF[1] + .3, r = 1.15, ring = [], q, j;
-    for (q = 0; q < 4; q++) for (j = 0; j <= 9; j++) {
-      var t = (q + j / 9) * Math.PI / 2, cx = (q === 0 || q === 3 ? 1 : -1) * (hw - r), cy = (q < 2 ? 1 : -1) * (hh - r);
-      ring.push([cx + Math.cos(t) * r, cy + Math.sin(t) * r, Math.cos(t), Math.sin(t)]);
+  var phone = (function () {
+    var v = [], idx = [], OX = HALF[0] + EDGE, OY = HALF[1] + EDGE, SEG = 14;
+    function outline(inset) {                      // every edge turns around the same centre, so the border stays even all the way round
+      var p = [], hx = OX - inset, hy = OY - inset, r = CORNER + EDGE - inset;
+      [[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]].forEach(function (c) {
+        for (var i = 0; i <= SEG; i++) {
+          var t = (c[2] + 90 * i / SEG) * Math.PI / 180, x = Math.cos(t), y = Math.sin(t);
+          p.push([c[0] * (hx - r) + r * x, c[1] * (hy - r) + r * y, x, y]);
+        }
+      });
+      return p;
     }
-    var n = ring.length;
-    v.push(0, 0, .26, 0, 0, 1); ring.forEach(function (p) { v.push(p[0], p[1], .26, 0, 0, 1); });
-    for (j = 0; j < n; j++) idx.push(0, 1 + j, 1 + (j + 1) % n);
-    var b = n + 1; ring.forEach(function (p) { v.push(p[0], p[1], .26, p[2], p[3], .15, p[0], p[1], -.3, p[2], p[3], 0); });
-    for (j = 0; j < n; j++) { var a = b + j * 2, c = b + ((j + 1) % n) * 2; idx.push(a, a + 1, c, c, a + 1, c + 1); }
-    return { vao: vao(function () { buffer(v, [3, 3]); }, idx), n: idx.length };
+    function loft(rings, m) {                      // rings: inset, depth, how much it faces out, how much it faces forward
+      var b = v.length / 7, n = (SEG + 1) * 4;
+      rings.forEach(function (g) { outline(g[0]).forEach(function (p) { v.push(p[0], p[1], g[1], p[2] * g[2], p[3] * g[2], g[3], m); }); });
+      for (var k = 0; k < rings.length - 1; k++) for (var i = 0; i < n; i++) { var a = b + k * n + i, c = b + k * n + (i + 1) % n; idx.push(a, c, a + n, c, c + n, a + n); }
+      var o = v.length / 7, l = b + (rings.length - 1) * n; v.push(0, 0, rings[rings.length - 1][1], 0, 0, 1, m);
+      for (var j = 0; j < n; j++) idx.push(o, l + j, l + (j + 1) % n);
+    }
+    function box(x, y, z, a, b, c, m) {
+      [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1]].forEach(function (d) {
+        var o = v.length / 7, u = d[0] ? [0, 1, 0] : [1, 0, 0], w = d[2] ? [0, 1, 0] : [0, 0, 1];
+        [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (q) { v.push(x + (d[0] + u[0] * q[0] + w[0] * q[1]) * a, y + (d[1] + u[1] * q[0] + w[1] * q[1]) * b, z + (d[2] + u[2] * q[0] + w[2] * q[1]) * c, d[0], d[1], d[2], m); });
+        idx.push(o, o + 1, o + 2, o, o + 2, o + 3);
+      });
+    }
+    loft([[.17, -.60, .2, -1], [.05, -.54, .7, -.7], [0, -.42, 1, 0], [0, .25, 1, 0], [.02, .295, .85, .5], [.05, .325, .4, .9], [.08, .335, .1, 1]], 0);
+    loft([[.07, .33, 1, .2], [.08, .34, .7, .7], [.11, .343, 0, 1]], 1);
+    [[3.35, .31], [1.95, .52], [.55, .52]].forEach(function (b) { box(b[0], OY + .02, -.16, b[1], .05, .14, 0); }); box(1.6, -OY - .02, -.16, .85, .05, .14, 0);   // buttons
+    [[OX - 1.8, 1], [OX - 1.8, -1], [1.8 - OX, 1], [1.8 - OX, -1]].forEach(function (b) { box(b[0], b[1] * OY, -.16, .045, .006, .28, 2); });                          // antenna lines
+    return { vao: vao(function () { buffer(v, [3, 3, 1]); }, idx), n: idx.length };
   })();
+  var hall = (function () {                        // one rib and the recess behind it
+    var v = [], idx = [], N = 56, cut = [[2.6, 1.4], [1.3, -.6], [.9, -1], [-.9, -1], [-1.3, -.6], [-2.6, 1.4], [-4.6, 1.4]], tone = [.75, 1.25, 1.5, 1.1, .6, .30];
+    for (var i = 0; i < cut.length - 1; i++) {
+      var a = cut[i], b = cut[i + 1], dz = b[0] - a[0], dk = b[1] - a[1], l = Math.hypot(dz, dk), nz = -dk / l, nk = dz / l, o = v.length / 7;
+      for (var j = 0; j <= N; j++) [a, b].forEach(function (q, e) { v.push(j / N, q[0], q[1], nz, nk, i === 0 && !e ? .35 : i === 4 && e ? .3 : tone[i], 0); });
+      for (j = 0; j < N; j++) idx.push(o + j * 2, o + j * 2 + 1, o + j * 2 + 2, o + j * 2 + 1, o + j * 2 + 3, o + j * 2 + 2);
+    }
+    return { vao: vao(function () { buffer(v, [3, 4]); }, idx), n: idx.length };
+  })();
+  var ringVao = vao(function () { for (var v = [], i = 0; i <= 90; i++) { var t = .035 + .93 * i / 90; v.push(t, -1, t, 1); } buffer(v, [2]); });
+  var jet = (function () {                         // the airliner outside, as a silhouette
+    var v = [], idx = [], S1 = 1.25, X = -1, Z = -118, yaw = Math.PI - 2.62, c = Math.cos(yaw), s = Math.sin(yaw), n = 18;
+    function put(x, y, z) { v.push(X + S1 * (x * c + z * s), S1 * y, Z + S1 * (z * c - x * s)); }
+    function tube(prof, cy, cz, rise) {
+      var o = v.length / 3; prof.forEach(function (p) { for (var i = 0; i <= n; i++) { var t = i / n * Math.PI * 2; put(p[0], cy + rise * Math.max(0, 18 - p[0] - 26) + p[1] * Math.sin(t), cz + p[1] * Math.cos(t)); } });
+      for (var k = 0; k < prof.length - 1; k++) for (var i = 0; i < n; i++) { var a = o + k * (n + 1) + i; idx.push(a, a + 1, a + n + 1, a + 1, a + n + 2, a + n + 1); }
+    }
+    function fin(p) { var o = v.length / 3; p.forEach(function (q) { put(q[0], q[1], q[2]); }); idx.push(o, o + 1, o + 2, o, o + 2, o + 3); }
+    tube([[0, .02], [.3, .55], [1, 1.05], [2.2, 1.55], [4, 1.9], [6, 2], [26, 2], [30, 1.75], [34, 1.15], [37.5, .35]].map(function (p) { return [18 - p[0], p[1]]; }), 3.9, 0, .09);
+    [-1, 1].forEach(function (g) {
+      fin([[4, 3, g * 1.8], [-8, 5.2, g * 18], [-10, 5.2, g * 18], [-6, 3, g * 1.8]]); fin([[4, 3.3, g * 1.8], [-8, 5.4, g * 18], [-10, 5.4, g * 18], [-6, 3.3, g * 1.8]]); fin([[-14, 5, g * .8], [-18.5, 5.6, g * 6.5], [-20, 5.6, g * 6.5], [-18.5, 5, g * .8]]);
+      tube([[3.6, .85], [3.4, 1.05], [2, 1.12], [0, .8], [-.6, .5]], 2.1, g * 6.2, 0); fin([[-2, 3, g * 3], [-2, 0, g * 3], [-3, 0, g * 3], [-3, 3, g * 3]]);
+    });
+    fin([[-12.5, 5.6, 0], [-18, 12.4, 0], [-20.6, 12.4, 0], [-18.8, 5.6, 0]]); fin([[13, 2.5, 0], [13, 0, 0], [12.2, 0, 0], [12.2, 2.5, 0]]);
+    return { vao: vao(function () { buffer(v, [3]); }, idx), n: idx.length };
+  })();
+  // the floor's reflection: the same hall drawn upside down into a smaller picture
+  var mirror = { fb: gl.createFramebuffer(), tex: gl.createTexture(), depth: gl.createRenderbuffer(), w: 0, h: 0 };
+  function sizeMirror(w, h) {
+    if (mirror.w === w && mirror.h === h) return; mirror.w = w; mirror.h = h; gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, mirror.tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.bindRenderbuffer(gl.RENDERBUFFER, mirror.depth); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, mirror.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, mirror.tex, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, mirror.depth);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.activeTexture(gl.TEXTURE0);
+  }
 
   /* ---------- what's on the phone's screen ---------- */
   var tex = gl.createTexture(), art = document.createElement('canvas'), pen = art.getContext('2d'), TW = 1520, TH = 700, lastArt = '';
@@ -305,7 +392,7 @@
     var id = JSON.stringify(o); if (id === lastArt) return; lastArt = id;
     var w = TW, h = TH; pen.setTransform(1, 0, 0, 1, 0, 0); pen.fillStyle = o.bg; pen.fillRect(0, 0, TW, TH);
     if (o.tall) { pen.translate(TW, 0); pen.rotate(Math.PI / 2); w = TH; h = TW; }
-    var fg = ink(o.bg); pen.fillStyle = fg; pen.textAlign = 'center'; pen.textBaseline = 'middle';
+    var mid = o.tall ? w / 2 : w * .478, fg = ink(o.bg); pen.fillStyle = fg; pen.textAlign = 'center'; pen.textBaseline = 'middle';
     if (o.keys) {
       var ky = h * .60; pen.fillStyle = '#1b1b1d'; pen.fillRect(0, ky, w, h - ky);
       ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'].forEach(function (row, r) {
@@ -320,13 +407,13 @@
       pen.strokeStyle = '#000'; pen.lineWidth = 9; pen.lineCap = pen.lineJoin = 'round'; pen.beginPath(); pen.moveTo(w * .84, ky + 417); pen.lineTo(w * .858, ky + 434); pen.lineTo(w * .893, ky + 398); pen.stroke();
       h = ky; pen.fillStyle = fg;
     }
-    if (o.hint) { pen.globalAlpha = .9; var f = wrap(o.hint, w * .8, h * .3, 74); pen.font = '600 ' + f.size + 'px ' + FACE; f.lines.forEach(function (l, k) { pen.fillText(l, w / 2, h / 2 + (k - (f.lines.length - 1) / 2) * f.size * 1.2); }); pen.globalAlpha = 1; }
+    if (o.hint) { pen.globalAlpha = .9; var f = wrap(o.hint, w * .8, h * .3, 74); pen.font = '600 ' + f.size + 'px ' + FACE; f.lines.forEach(function (l, k) { pen.fillText(l, mid, h / 2 + (k - (f.lines.length - 1) / 2) * f.size * 1.2); }); pen.globalAlpha = 1; }
     if (o.text !== undefined && (o.text || o.caret)) {
-      var b = wrap(o.fit ? o.fit.replace(/ /g, '\u00a0') : o.text || ' ', w * .86, h * .86, h * .62), n = b.lines.length; pen.font = '900 ' + b.size + 'px ' + FACE;
+      var b = wrap(o.fit ? o.fit.replace(/ /g, '\u00a0') : o.text || ' ', w * (o.tall ? .84 : .80), h * (o.tall ? .80 : .86), h * .62), n = b.lines.length; pen.font = '900 ' + b.size + 'px ' + FACE;
       if (o.fit) {                                 // typing: size is fixed by the finished name
-        var full = pen.measureText(o.fit).width, x = (w - full) / 2; pen.textAlign = 'left'; pen.fillText(o.text, x, h / 2);
+        var full = pen.measureText(o.fit).width, x = mid - full / 2; pen.textAlign = 'left'; pen.fillText(o.text, x, h / 2);
         if (o.caret) { pen.fillStyle = '#FFCB00'; pen.fillRect(x + pen.measureText(o.text).width + b.size * .05, h / 2 - b.size * .5, b.size * .07, b.size); }
-      } else b.lines.forEach(function (l, k) { pen.fillText(l, w / 2, h / 2 + (k - (n - 1) / 2) * b.size * 1.04 + b.size * .03); });
+      } else b.lines.forEach(function (l, k) { pen.fillText(l, mid, h / 2 + (k - (n - 1) / 2) * b.size * 1.04 + b.size * .03); });
     }
     gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, art); gl.generateMipmap(gl.TEXTURE_2D);
   }
@@ -337,18 +424,18 @@
      eye, at: camera and what it looks at. d / m: where the phone sits on wide and narrow screens (-1 to 1),
      then how much the text side fades out. far: extra distance on narrow screens. */
   var S = {
-    hero:    { eye: [-9, 7.2, 31], at: [0, 3.4, 0], fov: 34, roll: 0, power: 1.15, reach: 16, flood: 0, crowd: 1, d: [.27, .27], m: [0, .36], sx: 0, sy: .55, sb: .3 },
-    open:    { eye: [5, 5.2, 30], at: [0, 7.4, 0], fov: 38, roll: 1, power: .8, reach: 9, flood: 0, crowd: 1, d: [.36, .02], m: [0, .38], sx: .85, sy: .9, sb: 0 },
-    type:    { eye: [-1, 7, 25], at: [0, 7.6, 0], fov: 38, roll: 1, power: .85, reach: 11, flood: 0, crowd: 1, d: [.36, .02], m: [0, .38], sx: .85, sy: .9, sb: 0 },
-    show:    { eye: [-7, 8.5, 34], at: [0, 3.4, 0], fov: 36, roll: 0, power: 1.1, reach: 30, flood: 1, crowd: 1, d: [.34, .16], m: [0, .38], sx: 1, sy: 1, sb: 0 },
-    awake:   { eye: [10, 5.4, 27], at: [0, 3.6, 0], fov: 38, roll: 0, power: .95, reach: 6, flood: 0, crowd: 1, d: [.36, .10], m: [0, .38], sx: .9, sy: .9, sb: 0 },
-    bright:  { eye: [-6, 21, 33], at: [0, 1, 4], fov: 40, roll: 0, power: 1.2, reach: 40, flood: 1, crowd: 1, d: [.34, .10], m: [0, .38], sx: 1, sy: 1, sb: 0 },
-    wrap:    { eye: [4, 5.6, 32], at: [0, 3.8, 0], fov: 38, roll: 0, power: 1, reach: 14, flood: 1, crowd: 1, d: [.40, .10], m: [0, .38], sx: 1, sy: 1, sb: 0 },
-    offline: { eye: [0, 33, 13], at: [0, 0, 5.5], fov: 36, roll: 0, power: 1.1, reach: 9, flood: 0, crowd: 1, d: [.34, 0], m: [0, .36], sx: .9, sy: .9, sb: 0 },
-    many:    { eye: [-10, 11, 30], at: [0, 3, 0], fov: 38, roll: 0, power: 1.1, reach: 30, flood: 1, crowd: 1, d: [.36, .10], m: [0, .38], sx: 1, sy: 1, sb: 0 },
-    clean:   { eye: [0, 4.2, 30], at: [0, 3.8, 0], fov: 38, roll: 0, power: 1.1, reach: 30, flood: 1, crowd: 0, d: [.42, .02], m: [0, .38], sx: 1, sy: 1, sb: 0 },
-    colours: { eye: [8, 6.4, 30], at: [0, 3.6, 0], fov: 38, roll: 0, power: 1.1, reach: 30, flood: 1, crowd: 1, d: [.34, .12], m: [0, .38], sx: 1, sy: 1, sb: 0 },
-    found:   { eye: [-4, 4.4, 34], at: [0, 3.6, 0], fov: 36, roll: 0, power: 1.1, reach: 13, flood: 0, crowd: 0, d: [.42, .06], m: [0, .38], sx: .85, sy: .85, sb: 0 }
+    hero:    { eye: [-9, 5.2, 31], at: [0, 5, 0], fov: 40, roll: 0, power: 1.15, reach: 16, flood: 0, crowd: 1, d: [.24, .10], m: [0, .36], sx: 0, sy: .55, sb: .3 },
+    open:    { eye: [6, 4.2, 30], at: [0, 7.4, 0], fov: 38, roll: 1, power: .8, reach: 9, flood: 0, crowd: 1, d: [.36, .02], m: [0, .38], sx: .55, sy: .8, sb: 0 },
+    type:    { eye: [-3, 5.4, 26], at: [0, 7.6, 0], fov: 38, roll: 1, power: .85, reach: 11, flood: 0, crowd: 1, d: [.36, .02], m: [0, .38], sx: .55, sy: .8, sb: 0 },
+    show:    { eye: [-8, 6.6, 33], at: [0, 4.6, 0], fov: 40, roll: 0, power: 1.1, reach: 30, flood: 1, crowd: 1, d: [.34, .16], m: [0, .38], sx: .88, sy: 1, sb: 0 },
+    awake:   { eye: [11, 4.2, 26], at: [0, 4.4, 0], fov: 42, roll: 0, power: .95, reach: 6, flood: 0, crowd: 1, d: [.36, .10], m: [0, .38], sx: .6, sy: .8, sb: 0 },
+    bright:  { eye: [-7, 12.6, 31], at: [0, 3, 2], fov: 44, roll: 0, power: 1.2, reach: 40, flood: 1, crowd: 1, d: [.34, .10], m: [0, .38], sx: .88, sy: 1, sb: 0 },
+    wrap:    { eye: [5, 3.4, 31], at: [0, 4.8, 0], fov: 42, roll: 0, power: 1, reach: 14, flood: 1, crowd: 1, d: [.40, .10], m: [0, .38], sx: .88, sy: 1, sb: 0 },
+    offline: { eye: [0, 13.4, 24], at: [0, 1.6, 3], fov: 42, roll: 0, power: 1.1, reach: 9, flood: 0, crowd: 1, d: [.34, 0], m: [0, .36], sx: .6, sy: .8, sb: 0 },
+    many:    { eye: [-12, 7, 28], at: [0, 4.2, 0], fov: 42, roll: 0, power: 1.1, reach: 30, flood: 1, crowd: 1, d: [.36, .10], m: [0, .38], sx: .88, sy: 1, sb: 0 },
+    clean:   { eye: [0, 3.6, 31], at: [0, 5, 0], fov: 42, roll: 0, power: 1.1, reach: 30, flood: 1, crowd: 0, d: [.42, .02], m: [0, .38], sx: .7, sy: 1, sb: 0 },
+    colours: { eye: [9, 5.4, 29], at: [0, 4.6, 0], fov: 42, roll: 0, power: 1.1, reach: 30, flood: 1, crowd: 1, d: [.34, .12], m: [0, .38], sx: .88, sy: 1, sb: 0 },
+    found:   { eye: [-4, 3.6, 34], at: [0, 5, 0], fov: 40, roll: 0, power: 1.1, reach: 13, flood: 0, crowd: 0, d: [.42, .06], m: [0, .38], sx: .6, sy: .8, sb: 0 }
   };
   var beats = [].map.call(document.querySelectorAll('[data-scene]'), function (el) { return { el: el, name: el.dataset.scene, y: 0 }; });
   var covers = [].slice.call(document.querySelectorAll('[data-cover]')), coverY = [];
@@ -412,7 +499,7 @@
       } else {
         var ahead = -p.z * p.dir, side = p.x < 0 ? -1 : 1, clear = hw + 1.4 + p.lane;   // round the phone, in one long curve
         if (Math.abs(p.x) < clear && ahead > -1 && ahead < 17) { var ax = side * clear - p.x, az = Math.max(ahead - 1.5, 1.2) * p.dir, al = p.pace / Math.hypot(ax, az); tx = ax * al; tz = az * al; }
-        else if (Math.abs(p.x) > 25) tx -= side * .5;
+        else if (Math.abs(p.x) > 20) tx -= side * .5;
       }
       for (var a = -1; a < 2; a++) for (var b = -1; b < 2; b++) {
         var cell = cells.get(spot(p.x + a * CELL, p.z + b * CELL)); if (!cell) continue;
@@ -433,7 +520,7 @@
       p.x += Math.sin(p.h) * p.v * dt; p.z += Math.cos(p.h) * p.v * dt;
       if (Math.abs(p.x) < hw + .5 && Math.abs(p.z) < .9) p.z = p.z > 0 ? .9 : -.9;
       stride(p, dt);
-      if (p.z * p.dir > (p.dir < 0 ? 36 : 43) && (!l || Math.abs(l.z - p.z) > 6)) { p.z = p.dir < 0 ? rnd(39, 43) : rnd(-36, -33); p.x = rnd(-26, 26); p.h = p.dir < 0 ? Math.PI : 0; p.v = p.pace; if (p.with && p.with.lead === p) { p.with.x = p.x + p.with.side; p.with.z = p.z; p.with.h = p.h; } }
+      if (p.z * p.dir > (p.dir < 0 ? 69 : 43) && (!l || Math.abs(l.z - p.z) > 6)) { p.z = p.dir < 0 ? rnd(39, 43) : rnd(-70, -66); p.x = rnd(-20, 20); p.h = p.dir < 0 ? Math.PI : 0; p.v = p.pace; if (p.with && p.with.lead === p) { p.with.x = p.x + p.with.side; p.with.z = p.z; p.with.h = p.h; } }
     }
   }
   function stride(p, dt) {                         // slow walkers take shorter steps; feet always cover the ground they should
@@ -509,7 +596,7 @@
       var foot = wide ? Math.min(vh, end.end - y) - vh * .2 : Math.min(vh * .62, end.top - y - vh * .06); roomy = roomy.slice(); roomy[3] = mix(roomy[3], foot, k.a === k.b ? 1 : k.t); roomy[1] = Math.min(roomy[1], roomy[3] - 84);
     }
     var hw = HALF[0] * Math.abs(Math.cos(roll)) + HALF[1] * Math.abs(Math.sin(roll)), hh = HALF[1] * Math.abs(Math.cos(roll)) + HALF[0] * Math.abs(Math.sin(roll));
-    var pc = [0, hh + .42, 0], eye, vp, edge;
+    var pc = [0, hh + .33, 0], eye, vp, edge;
     function stand() {
       eye = c.eye.map(function (v, j) { return at3[j] + (v - at3[j]) * far; });
       eye[0] += lean[0] * 2.6; eye[1] = Math.max(1.2, eye[1] + lean[1] * 1.2 + (1 - hold) * 1.5); eye[2] += (1 - hold) * 7; eye[0] += Math.sin(time * .22) * .5;
@@ -544,7 +631,7 @@
     KINDS.forEach(function (m) {
       var n = [0, 0];
       m.mine.forEach(function (p) {
-        if (p === guest ? !guest.on : p.z > eye[2] + 5 || p.z < -33) return;
+        if (p === guest ? !guest.on : p.z > eye[2] + 5 || p.z < -68) return;
         var o = Math.hypot(p.x - eye[0], p.z - eye[2], eye[1]) < (small ? 13 : 22) || p === guest ? 0 : 1, d = o ? m.far : m.near, e = n[o]++ * 8;
         d[e] = p.x; d[e + 1] = p.z; d[e + 2] = p.h; d[e + 3] = p.step; d[e + 4] = p.s; d[e + 5] = p.clock; d[e + 6] = p.tone; d[e + 7] = p.w;
       });
@@ -562,18 +649,41 @@
     var U = { uVP: vp, uEye: eye, uLight: [0, Math.min(hh + .3, 3.1), .4], uRes: [W, H], uC: centre, uA: v4(colA), uB: v4(colB), uWipe: wipe, uFlood: c.flood * 3.2, uPower: c.power * flick, uReach: c.reach, uRoll: roll,
       uScrimX: wide ? c.sx * (rtl ? -1 : 1) : 0, uScrimY: wide ? c.sb : c.sy, uPhone: pc, uHalf: HALF, uCrowd: c.crowd, uTex: 0, uMove: 1 };
     lastU = U;
-
-    gl.viewport(0, 0, W, H); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.stencilMask(255); gl.clear(gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+    // the vault reaches from behind the viewer to the end window; seen from above its roof, it's cut open
+    var ribs = Math.min(30, Math.ceil((eye[2] + 12 + 82) / 7.2)); U.uFirst = -82 + 4.6 + (ribs - 1) * 7.2; U.uCut = mix(40, 5, clamp((eye[1] - 13.5) / 3, 0, 1)); U.uMirror = 2;
+    U.uPix = Math.tan(c.fov * Math.PI / 360) / H * 1.1;
+    function sky(V) { gl.depthMask(false); set(P.back, V); gl.bindVertexArray(quadVao); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true); }
+    function room3d(V) {                           // nearest first, so hidden parts cost nothing
+      gl.disable(gl.BLEND); set(P.hall, V); gl.bindVertexArray(hall.vao); gl.drawElementsInstanced(gl.TRIANGLES, hall.n, gl.UNSIGNED_SHORT, 0, ribs);
+      set(P.jet, V); gl.bindVertexArray(jet.vao); gl.drawElements(gl.TRIANGLES, jet.n, gl.UNSIGNED_SHORT, 0);
+    }
+    function lights(V) {
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      set(P.glass, V); gl.bindVertexArray(quadVao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.bindVertexArray(ringVao); V.uWide = 14; set(P.ring, V); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 182, ribs); V.uWide = 1; set(P.ring, V); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 182, ribs);
+      gl.disable(gl.BLEND); gl.depthMask(true);
+    }
+    function device(V) {
+      set(P.body, V); gl.bindVertexArray(phone.vao); gl.drawElements(gl.TRIANGLES, phone.n, gl.UNSIGNED_SHORT, 0);
+      set(P.screen, V); gl.bindVertexArray(quadVao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.stencilMask(255);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.disable(gl.BLEND);
-    gl.depthMask(false); set(P.back, U); gl.bindVertexArray(quadVao); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true);
-    set(P.floor, U); gl.bindVertexArray(floorVao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+    var M = Object.assign({}, U), mw = Math.max(1, W >> 1), mh = Math.max(1, H >> 1), low = mul(vp, new Float32Array([1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])), lw = low[7] * pc[1] + low[15];
+    M.uVP = low; M.uRes = [mw, mh]; M.uC = [(low[4] * pc[1] + low[12]) / lw / 2 + .5, (low[5] * pc[1] + low[13]) / lw / 2 + .5]; M.uScrimX = M.uScrimY = 0;
+    sizeMirror(mw, mh); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, mirror.fb); gl.viewport(0, 0, mw, mh); gl.clear(gl.DEPTH_BUFFER_BIT);
+    device(M); room3d(M); sky(M); lights(M);
+    if (!small && quality === 1) { set(P.person, M); each(P.person, true); }        // slower machines leave the people out of the reflection
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, mirror.tex); gl.generateMipmap(gl.TEXTURE_2D); gl.activeTexture(gl.TEXTURE0);
+
+    gl.viewport(0, 0, W, H); gl.clear(gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+    device(U); room3d(U); set(P.floor, U); gl.bindVertexArray(floorVao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); sky(U);
     // shadows: each floor pixel is darkened once, however many people overlap
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.depthMask(false);
     set(P.shadow, U); each(P.shadow, true);
-    gl.disable(gl.STENCIL_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
-    set(P.body, U); gl.bindVertexArray(phone.vao); gl.drawElements(gl.TRIANGLES, phone.n, gl.UNSIGNED_SHORT, 0);
-    set(P.screen, U); gl.bindVertexArray(quadVao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.disable(gl.STENCIL_TEST); lights(U);
     set(P.person, U); each(P.person);
     gl.bindVertexArray(null);
 
