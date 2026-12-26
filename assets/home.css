@@ -20,6 +20,8 @@ body{background:var(--black)}
   #hall{--over:70px;--under:70px}
   .pane{position:absolute;top:calc(var(--over)*-1);inset-inline:0;height:calc(100lvh + var(--over) + var(--under));--over:70px;--under:70px;z-index:0;overflow:hidden;animation:ride linear both;animation-timeline:scroll(root);animation-range:0px var(--far)}
   .pane>:is(#hall,.melt){position:absolute;height:100%;animation:stay linear both;animation-timeline:scroll(root);animation-range:var(--far) calc(var(--far) + 300px)}
+  .hall-pinned .pane{position:fixed;animation:none}
+  .hall-pinned .pane>:is(#hall,.melt){animation:none}
   @keyframes ride{to{transform:translateY(var(--far))}}
   @keyframes stay{to{transform:translateY(300px)}}
   /* Once Safari has passed something sticky and nearly as wide as the screen, it keeps both its bars one solid colour for the rest of the page.
