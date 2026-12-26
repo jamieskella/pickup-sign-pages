@@ -1,0 +1,41 @@
+name: Temporary iPhone Safari look
+concurrency: { group: ios-look, cancel-in-progress: true }
+on:
+  push:
+    branches: [claude/project-thread-dj57o5]
+permissions:
+  contents: read
+jobs:
+  look:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, xcode-27]
+        site: [new, old]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          xcodebuild -version; xcrun simctl list runtimes
+          ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          k=sorted([r for r in d if 'iOS' in r and any('iPhone' in x['name'] for x in d[r])],key=lambda r:[int(n) for n in r.split('iOS-')[1].split('-')])[-1]
+          p=[x for x in d[k] if x['name'].endswith('Pro')] or [x for x in d[k] if 'iPhone' in x['name']]
+          print(k,p[-1]['name'],file=sys.stderr);print(p[-1]['udid'])")
+          xcrun simctl boot $ID
+          if [ ${{ matrix.site }} = old ]; then git fetch -q --depth 1 origin main; for f in assets/hall.js assets/home.css assets/site.js index.html; do git show FETCH_HEAD:$f > $f; done; fi
+          (python3 -m http.server 8080 >/dev/null 2>&1 &)
+          cd iostest; ruby -e "require 'xcodeproj'" 2>/dev/null || gem install xcodeproj --user-install --no-document
+          ruby make.rb && xcodebuild build-for-testing -project T.xcodeproj -scheme T -destination "id=$ID" -derivedDataPath dd -quiet 2>&1 | tail -15
+          swiftc -O frames.swift -o frames 2>&1 | grep error || true
+          xcrun simctl bootstatus $ID -b >/dev/null; mkdir f
+          xcrun simctl openurl $ID "http://localhost:8080/" || true; sleep 45
+          shot() { xcrun simctl io $ID screenshot --type=png $1.png </dev/null; sips -Z 1000 -s format jpeg -s formatOptions 60 $1.png --out $1.jpg >/dev/null && echo "SHOT $1 $(base64 -i $1.jpg | tr -d "\n")"; }
+          shot rest
+          xcrun simctl io $ID recordVideo --codec=h264 --force v.mp4 & R=$!; sleep 2
+          xcodebuild test-without-building -project T.xcodeproj -scheme T -destination "id=$ID" -derivedDataPath dd 2>&1 | grep -E "passed|failed|error" | head -5
+          kill -INT $R; wait $R || true; shot after
+          ./frames v.mp4 f; cd f; COPYFILE_DISABLE=1 tar cf ../f.tar *.jpg; cd ..; ls -la f.tar
+          split -b 700000 f.tar part.; for p in part.*; do echo "TAR $p $(base64 -i $p | tr -d "\n")"; done

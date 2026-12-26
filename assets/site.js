@@ -70,6 +70,17 @@
     var flat = covers.find(function (c) { return c.a <= y + pauseAt && c.b >= y + pauseAt; }); if (flat) root.style.setProperty('--flat', flat.colour);
     root.classList.toggle('covered', !!flat);   // nothing to pause where a flat section is
   }
+  /* On an iPhone the page rests a little way down, so the hall can run behind the clock from the start (--lead in home.css). Pulled above that, it settles back. */
+  var lead = parseFloat(getComputedStyle(document.body).getPropertyValue('--lead')) || 0, held = false, idle;
+  function rest(how) { if (!held && scrollY < lead) scrollTo({ top: lead, behavior: how }); }
+  function pull() { root.style.setProperty('--pull', Math.max(0, 1 - scrollY / lead).toFixed(2)); clearTimeout(idle); if (scrollY < lead) idle = setTimeout(rest, 140, 'smooth'); }
+  if (lead) {
+    rest('instant'); addEventListener('load', function () { rest('instant'); });
+    addEventListener('scroll', pull, { passive: true });
+    addEventListener('touchstart', function () { held = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (t) { addEventListener(t, function (e) { held = e.touches.length > 0; pull(); }, { passive: true }); });
+  }
+
   layout();
   addEventListener('scroll', place, { passive: true });
   addEventListener('resize', layout);
