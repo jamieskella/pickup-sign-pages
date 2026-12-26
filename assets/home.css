@@ -140,6 +140,13 @@ main,.footer{transition:opacity .4s}
 .final-cta{display:grid;gap:clamp(22px,2.6vw,42px)}
 .end h2{font-size:clamp(34px,min(4.5vw,9svh),92px);line-height:.94;max-width:42vw}
 .footer{z-index:1}
+/* phones: the last scene (the sign, its words and the footer) is one still picture, and the section above lifts off it like a blind.
+   When the words slid in over a hall that stood still, the end felt disconnected. site.js, uncover, sets the distances. */
+.uncover{animation:uncover linear both;animation-timeline:scroll(root);animation-range:var(--a) var(--b)}
+@keyframes uncover{from{transform:translateY(var(--d))}}
+.end.uncover{min-height:calc(100lvh + 70px - var(--foot));z-index:-1;position:relative}
+.footer.uncover{z-index:0;box-shadow:0 90px 0 var(--brim,#000)}   /* the shadow is the footer carrying on, for when the address bar shrinks and leaves more room under it */
+@media(max-width:760px) and (max-height:700px){.end.uncover{padding-bottom:20px}.end.uncover .final-cta{gap:16px}.end.uncover h2{font-size:min(7vw,4.1svh)}.footer.uncover{padding-top:24px;padding-bottom:16px}.footer.uncover .footer__inner{gap:12px 48px}.footer.uncover .footer__copy{margin-top:8px}}
 
 .motion{position:fixed;inset-inline-end:max(14px,env(safe-area-inset-right));top:20px;z-index:90;width:var(--tap);height:var(--tap);border-radius:var(--r);background:#000;color:#fff;box-shadow:var(--edge);display:none;place-items:center}
 .hall-on .motion{display:grid}

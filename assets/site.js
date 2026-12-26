@@ -63,6 +63,12 @@
   }
   /* Browsers that can fade and move the words along with the scroll themselves do (home.css, words). A script can only do it 60 times a second, on a phone that scrolls at 120. */
   var glide = window.CSS && CSS.supports('animation-timeline', 'scroll()') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function uncover() {
+    var end = $('.end'), foot = $('.footer'), all, tall, on = glide && touch && winH >= 480;       // a phone on its side has no room for all of it at once
+    [end, foot].forEach(function (e) { e.classList.toggle('uncover', on); }); if (!on) return;
+    end.style.setProperty('--foot', foot.offsetHeight + 'px'); all = document.body.offsetHeight; tall = all - down(end);
+    [end, foot].forEach(function (e) { e.style.setProperty('--a', 'calc(' + (all - tall) + 'px - 100svh)'); e.style.setProperty('--b', 'calc(' + all + 'px - 100svh)'); e.style.setProperty('--d', -tall + 'px'); });
+  }
   /* A phone's address bar changes the window's height dozens of times in one scroll, and nothing has to be laid out again for that. */
   var touch = matchMedia('(hover: none)').matches, winW = 0, winH = 0;
   function resized() { if (touch && innerWidth === winW && Math.abs(innerHeight - winH) < 160) return; layout(); }
@@ -75,9 +81,10 @@
     for (var size = parseFloat(getComputedStyle(title).fontSize), k = 1; colours.offsetHeight > h + 1 && k > .5; k -= .05) title.style.fontSize = size * (k - .05) + 'px';
     colours.style.setProperty('--stick', Math.min(0, h - colours.offsetHeight) + 'px');
     pin();
+    uncover();
     parts.forEach(function (p) { var r = p.home.getBoundingClientRect(); p.y = r.top + y + r.height / 2;
       p.el.classList.toggle('glide', glide && p.el.classList.contains('held')); p.el.style.setProperty('--a', Math.round(p.y - h) + 'px'); p.el.style.setProperty('--b', Math.round(p.y) + 'px'); });
-    covers.forEach(function (c) { var r = c.el.getBoundingClientRect(); c.a = r.top + y; c.b = r.bottom + y; c.colour = getComputedStyle(c.el).backgroundColor; });
+    covers.forEach(function (c) { c.a = down(c.el); c.b = c.a + c.el.offsetHeight; c.colour = getComputedStyle(c.el).backgroundColor; });
     if (btn) { btn = btn.getBoundingClientRect(); pauseAt = btn.top + btn.height / 2; }
     place();
   }
