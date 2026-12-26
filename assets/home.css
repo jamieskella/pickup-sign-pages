@@ -20,8 +20,6 @@ body{background:var(--black)}
   #hall{--over:70px;--under:70px}
   .pane{position:absolute;top:calc(var(--over)*-1);inset-inline:0;height:calc(100lvh + var(--over) + var(--under));--over:70px;--under:70px;z-index:0;overflow:hidden;animation:ride linear both;animation-timeline:scroll(root);animation-range:0px var(--far)}
   .pane>:is(#hall,.melt){position:absolute;height:100%;animation:stay linear both;animation-timeline:scroll(root);animation-range:var(--far) calc(var(--far) + 300px)}
-  .hall-pinned .pane{position:fixed;animation:none}
-  .hall-pinned .pane>:is(#hall,.melt){animation:none}
   @keyframes ride{to{transform:translateY(var(--far))}}
   @keyframes stay{to{transform:translateY(300px)}}
   /* Once Safari has passed something sticky and nearly as wide as the screen, it keeps both its bars one solid colour for the rest of the page.
@@ -30,7 +28,8 @@ body{background:var(--black)}
   @keyframes pin{to{translate:0 var(--d)}}
   .home{--lead:70px}
   .home main{padding-top:var(--lead)}
-  .stage::after{content:'';position:absolute;top:0;inset-inline:0;height:calc(var(--lead)*1.6);z-index:0;background:linear-gradient(var(--brim),transparent);opacity:var(--pull,1)}
+  .stage::after{content:'';position:absolute;top:0;inset-inline:0;height:calc(var(--lead)*1.6);z-index:0;background:linear-gradient(var(--brim),transparent);animation:pull linear both;animation-timeline:scroll(root);animation-range:0px var(--lead)}
+  @keyframes pull{to{opacity:0}}
 }
 #hall{opacity:0;transition:opacity .5s}
 .hall-on #hall{opacity:1}
@@ -62,6 +61,12 @@ main,.footer{transition:opacity .4s}
 /* the words hold their place while the page scrolls and give way to the next ones, so they never cross the sign (site.js sets --in and --off) */
 .words.held{position:fixed;top:0;inset-inline-start:0;opacity:var(--in,0);transform:translateY(calc(var(--off,0)*8vh))}
 .words.gone{visibility:hidden}
+/* where the browser can do that itself, it does, so the words keep up with a fast screen. They run from one screen before their place to their place (--a, --b) */
+.words.glide{opacity:0;transform:none;animation:words linear both;animation-timeline:scroll(root);animation-range:var(--a) var(--b)}
+.hero>.words.glide{animation-name:first-words}
+.words.faded :is(a,button,p,h1,h2,h3){pointer-events:none}
+@keyframes words{0%{transform:translateY(4vh)}0%,4%{opacity:0;animation-timing-function:linear}4%{animation-timing-function:ease-in-out}28%,72%{opacity:1;animation-timing-function:ease-in-out}96%,100%{opacity:0}100%{transform:translateY(-4vh)}}
+@keyframes first-words{0%{transform:translateY(4vh)}0%,56%{opacity:1}56%{animation-timing-function:ease-in-out}80%,100%{opacity:0}100%{transform:translateY(-4vh)}}
 
 /* colours: stays put while the next section slides over it */
 .hold{position:relative}
@@ -94,6 +99,8 @@ main,.footer{transition:opacity .4s}
 .uses li.on{color:var(--i)}
 .uses li.on::before{transform:none}
 .uses li.on h3{font-stretch:130%}
+/* stretching letters lays the text out again on every frame, so touch screens get only the colour */
+@media(hover:none){.uses h3,.uses li.on h3{font-stretch:118%;transition:none}}
 @media(hover:hover){.uses li:hover{color:var(--i)}.uses li:hover::before{transform:none}.uses li:hover h3{font-stretch:130%}}
 
 /* testimonials, held up as signs */
@@ -123,6 +130,10 @@ main,.footer{transition:opacity .4s}
 .airports a{font-family:var(--big);font-weight:900;font-stretch:118%;letter-spacing:-.04em;text-decoration:none;transition:font-stretch .5s var(--out)}
 .airports a span{font-weight:400;font-stretch:80%}
 .airports a:hover{font-stretch:80%}
+
+/* ?speed: an ordinary page to compare with */
+.lab-plain :is(.words,.colours,.quote){position:relative!important;top:0!important;animation:none!important;opacity:1!important;transform:none!important;visibility:visible!important}
+.lab-plain .stage{display:none}
 
 /* the end */
 .end{min-height:150svh;display:flex;align-items:flex-end;padding:0 var(--gut) clamp(28px,5vw,80px)}
@@ -189,6 +200,7 @@ main,.footer{transition:opacity .4s}
 }
 /* iPhone Safari paints a plain colour over whatever is behind its bars when something wide and pinned touches that edge, so nothing pinned does */
 @supports (-webkit-touch-callout:none){
+  .flat,.footer{opacity:1;isolation:isolate}      /* Safari doesn't need that trick, and it would blend whole sections of the page again on every frame */
   .footer{background:var(--brim)}                  /* the last thing above the address bar, so it matches it */
   .words.held{top:14px;min-height:calc(100svh - 28px)}
   @media(max-width:760px){
