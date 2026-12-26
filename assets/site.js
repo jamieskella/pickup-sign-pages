@@ -47,7 +47,7 @@
   if (!bars) return;
 
   /* the words over the hall hold their place and fade, instead of scrolling across the sign */
-  var parts = all('.words').map(function (w) { return { el: w, home: w.parentNode, y: 0 }; }), covers = all('[data-cover]').map(function (c) { return { el: c, a: 0, b: 0 }; });
+  var parts = all('.words').map(function (w) { return { el: w, home: w.parentNode, y: 0 }; }), covers = all('[data-cover]').map(function (c) { return { el: c, a: 0, b: 0, colour: getComputedStyle(c).backgroundColor }; });
   var colours = $('.colours'), title = $('.colours h2'), pauseAt = 0;
   function layout() {
     var y = scrollY, h = innerHeight, btn = $('.motion');
@@ -56,7 +56,7 @@
     for (var size = parseFloat(getComputedStyle(title).fontSize), k = 1; colours.offsetHeight > h + 1 && k > .5; k -= .05) title.style.fontSize = size * (k - .05) + 'px';
     colours.style.setProperty('--stick', Math.min(0, h - colours.offsetHeight) + 'px');
     parts.forEach(function (p) { var r = p.home.getBoundingClientRect(); p.y = r.top + y + r.height / 2; });
-    covers.forEach(function (c) { var r = c.el.getBoundingClientRect(); c.a = r.top + y; c.b = r.bottom + y; });
+    covers.forEach(function (c) { var r = c.el.getBoundingClientRect(); c.a = r.top + y; c.b = r.bottom + y; c.colour = getComputedStyle(c.el).backgroundColor; });
     if (btn) { btn = btn.getBoundingClientRect(); pauseAt = btn.top + btn.height / 2; }
     place();
   }
@@ -67,7 +67,8 @@
       s.setProperty('--in', (t * t * (3 - 2 * t)).toFixed(3)); s.setProperty('--off', Math.max(-.5, Math.min(.5, off)).toFixed(3));
       p.el.classList.toggle('gone', t === 0 && p.el.classList.contains('held'));
     });
-    root.classList.toggle('covered', covers.some(function (c) { return c.a <= y + pauseAt && c.b >= y + pauseAt; }));   // nothing to pause where a flat section is
+    var flat = covers.find(function (c) { return c.a <= y + pauseAt && c.b >= y + pauseAt; }); if (flat) root.style.setProperty('--flat', flat.colour);
+    root.classList.toggle('covered', !!flat);   // nothing to pause where a flat section is
   }
   layout();
   addEventListener('scroll', place, { passive: true });
