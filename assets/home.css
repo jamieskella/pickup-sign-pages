@@ -19,7 +19,7 @@ body{background:var(--black)}
   @keyframes brim{from{transform:translateY(var(--from))}to{transform:translateY(var(--to))}}
   .home{--lead:70px}
   .home main{padding-top:var(--lead)}
-  .stage::after{content:'';position:absolute;top:0;inset-inline:0;height:calc(var(--lead)*1.6);z-index:0;background:linear-gradient(var(--brim),transparent);opacity:var(--pull,0)}
+  .stage::after{content:'';position:absolute;top:0;inset-inline:0;height:calc(var(--lead)*1.6);z-index:0;background:linear-gradient(var(--brim),transparent);opacity:var(--pull,1)}
 }
 #hall{opacity:0;transition:opacity .5s}
 .hall-on #hall{opacity:1}

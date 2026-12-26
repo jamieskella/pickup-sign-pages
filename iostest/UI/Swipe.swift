@@ -5,6 +5,7 @@ final class Swipe: XCTestCase {
     func drag(_ a: CGFloat, _ b: CGFloat, _ v: XCUIGestureVelocity) {
       s.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: a)).press(forDuration: 0.02, thenDragTo: s.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: b)), withVelocity: v, thenHoldForDuration: 0)
     }
+    s.coordinate(withNormalizedOffset: CGVector(dx: 0.905, dy: 0.71)).tap(); sleep(2)   // Safari's own tip, first run only
     drag(0.75, 0.45, .slow); usleep(700000)
     drag(0.80, 0.25, .fast); sleep(2)
     drag(0.80, 0.25, .fast); sleep(2)
