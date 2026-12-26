@@ -219,3 +219,19 @@ main,.footer{transition:opacity .4s}
   .quote.quote{min-height:0;height:calc(100svh - 104px);gap:8px;border-radius:38px;padding:16px 22px 14px}
   .quote.quote p{font-size:min(calc(var(--q)*.8vw),calc(var(--q)*1.5svh))}
 }
+/* no hall (very little memory, 2G, data saver, no WebGL): the colours fill this section, around a plain sign */
+.plain-sign{display:none}
+.no-hall .colours{background:var(--cnow);color:var(--inow);transition:background .35s,color .35s;padding-top:0}
+.no-hall .plain-sign{display:grid;place-items:center;flex:1 1 96px;min-height:96px;margin:92px var(--gut) clamp(18px,3svh,34px);container-type:size}
+.plain-sign p{display:grid;place-items:center;width:min(100cqw,205cqh);aspect-ratio:2.05;border:clamp(7px,2.2cqw,18px) solid #000;border-radius:min(9cqw,18cqh);box-shadow:0 0 0 1.5px #7d7a75;font-family:var(--big);font-weight:900;font-size:min(19cqw,39cqh);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+@media(min-aspect-ratio:1/1){
+  .no-hall .plain-sign{position:absolute;inset-block:104px max(34svh,190px);inset-inline:53vw var(--gut);margin:0}
+  .no-hall .colours{padding-top:88px}
+  .no-hall .colours__content{width:calc(50vw + var(--gut))}
+  .no-hall .colours h2{font-size:min(calc(var(--fit)*.8vw),20svh)}
+}
+@media(max-width:760px) and (min-aspect-ratio:1/1){
+  .no-hall .plain-sign{inset-block:84px 124px}
+  .no-hall .colours h2{font-size:min(calc(var(--fitm)*.44vw),15svh)}
+  .no-hall .colours__desc{margin-top:10px;font-size:16px}
+}

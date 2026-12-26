@@ -52,6 +52,9 @@
 
   /* the words over the hall hold their place and fade, instead of scrolling across the sign */
   var parts = all('.words').map(function (w) { return { el: w, home: w.parentNode, y: 0 }; }), covers = all('[data-cover]').map(function (c) { return { el: c, a: 0, b: 0, colour: getComputedStyle(c).backgroundColor }; });
+  // without the hall there's no phone to show the colours on, so this section holds up a plain sign of its own (home.css, plain-sign)
+  var plain = document.createElement('div'), stage = document.getElementById('hall');
+  plain.className = 'plain-sign'; plain.setAttribute('aria-hidden', 'true'); plain.appendChild(document.createElement('p')).textContent = stage ? stage.dataset.name2 : ''; $('.colours').prepend(plain);
   var colours = $('.colours'), title = $('.colours h2'), pauseAt = 0, over;
   function down(e) { for (var y = 0; e; e = e.offsetParent) y += e.offsetTop; return y - PORT; }
   /* Browsers that can fade and move the words along with the scroll themselves do (home.css, words). A script can only do it 60 times a second, on a phone that scrolls at 120. */
@@ -129,12 +132,14 @@
     setTimeout(function () { location.hash = a.hash; place(); root.classList.remove('cut'); }, 170);
   });
 
-  if (!hall) { bars.hidden = true; return; }
   var dots = all('.bars button');
   function pick(i, focus) {
     dots.forEach(function (d, k) { d.setAttribute('aria-checked', String(k === i)); d.tabIndex = k === i ? 0 : -1; });
-    if (focus) dots[i].focus(); hall.pick(i);
+    if (focus) dots[i].focus(); if (hall) hall.pick(i);
+    dress(dots[i]);
   }
+  function dress(d) { ['--c', '--i'].forEach(function (v) { colours.style.setProperty(v + 'now', d.style.getPropertyValue(v)); }); }
+  dress($('.bars [aria-checked=true]'));
   dots.forEach(function (d, i) {
     d.addEventListener('click', function () { pick(i); });
     d.addEventListener('keydown', function (e) {
@@ -143,7 +148,7 @@
     });
   });
   var motion = $('.motion'), off = false;
-  if (motion) {
+  if (motion && hall) {
     motion.addEventListener('click', function () { off = !off; hall.pause(off); motion.setAttribute('aria-pressed', String(off)); motion.firstElementChild.firstElementChild.setAttribute('d', off ? 'M5 3l9 5-9 5z' : 'M4 3h3v10H4zM9 3h3v10H9z'); });
   }
 })();
