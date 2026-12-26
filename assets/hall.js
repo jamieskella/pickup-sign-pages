@@ -491,7 +491,7 @@
   function beside(els, top, bottom, edge) { var x = lines(els), w = innerWidth; return rtl ? [edge, top, x[0] - 22, bottom] : [x[1] + 22, top, w - edge, bottom]; }
   function room(b) { return Math.min(b[2] - b[0], (b[3] - b[1]) * 2.1); }   // how wide a sign fits in there
   function measure() {
-    var y = scrollY, w = innerWidth, h = innerHeight, tall = w / h <= 1, head = 76, edge = w <= 760 && !tall ? 66 : 10;   // small phones on their side: stay clear of the pause button
+    var y = scrollY, w = innerWidth, h = tallness(), tall = w / h <= 1, head = 76, edge = w <= 760 && !tall ? 66 : 10;   // small phones on their side: stay clear of the pause button
     beats.forEach(function (b, i) {
       var el = b.el, h1 = el.querySelector('h1'), words = [].slice.call(el.querySelectorAll('h1,h2,h3,p,.n,.app-badge')).filter(function (e) { return e.offsetParent; }), start = top(el.closest('.hold') || el), from = Math.min.apply(0, words.map(top)) + start - top(el);   // a section that's holding its place is measured where it started
       b.y = start + el.offsetHeight / 2; b.end = start + el.offsetHeight; b.top = from;
@@ -532,6 +532,9 @@
   function rest() { weak = true; level = 3; root.classList.add('hall-still'); size(); wake(); }
   /* On an iPhone the canvas reaches past the window, behind the clock and Safari's address bar (--over and --under in home.css).
      Everything is still laid out for the window itself: PAGE is how much of the canvas that is, OVER how much sticks out above it. */
+  /* A phone's address bar shrinks and grows while people scroll, and the window's height changes with it, dozens of times. Nothing here needs to move for that. */
+  var winW = 0, winH = 0;
+  function tallness() { if (!handheld || innerWidth !== winW || Math.abs(innerHeight - winH) > 160) { winW = innerWidth; winH = innerHeight; } return winH; }
   var boxW = 0, boxH = 0, OVER = 0, UNDER = 0, PAGE = 1;
   function size() {
     small = innerWidth < 760;
@@ -606,12 +609,12 @@
   }
 
   /* ---------- frame ---------- */
-  var open = false, drawing = false, trial = false, lastly = '', moved = 0, skip = false, calmly = false, pose = null, cur = null, time = 0, last = 0, raf = 0, paused = false, intro = 0, dirty = true, shown = false;
+  var open = false, tired = false, drawing = false, trial = false, lastly = '', moved = 0, skip = false, calmly = false, pose = null, cur = null, time = 0, last = 0, raf = 0, paused = false, intro = 0, dirty = true, shown = false;
   function state(pos) {
     var a = beats[0], b = beats[0], t = 0;
     for (var i = 0; i < beats.length; i++) { if (beats[i].y <= pos) { a = beats[i]; b = beats[i + 1] || a; } }
     if (a !== b) t = clamp((pos - a.y) / (b.y - a.y), 0, 1);
-    return { a: a.name, b: b.name, boxA: a.box, boxB: b.box, t: calm.matches ? (t > .5 ? 1 : 0) : ease((t - .18) / .64), raw: t };
+    return { a: a.name, b: b.name, boxA: a.box, boxB: b.box, t: calm.matches || handheld ? (t > .5 ? 1 : 0) : ease((t - .18) / .64), raw: t };
   }
   function blend(k) {
     var a = S[k.a], b = S[k.b], o = {}, t = k.t;
@@ -620,19 +623,24 @@
     return o;
   }
   function chase(o, dt) {
-    if (!cur || calm.matches) { cur = o; return; }
-    var t = 1 - Math.exp(-dt * 7);
-    for (var n in o) cur[n] = Array.isArray(o[n]) ? o[n].map(function (v, j) { return mix(cur[n][j], v, t); }) : mix(cur[n], o[n], t);
+    if (!cur || calm.matches) { cur = o; mid = null; return; }
+    var t = 1 - Math.exp(-dt * (handheld ? 8 : 7));
+    /* On phones the hall moves to the next scene at its own pace once that scene is halfway in. Safari scrolls a page at 120 frames a second but only lets a
+       script draw 60, so anything here that followed the finger looked choppy next to the page (Jamie's iPhone 18 Pro, 26 Dec 2026). Two steps, so it starts gently. */
+    if (handheld) { mid = follow(mid || cur, o, t); o = mid; }
+    cur = follow(cur, o, t);
   }
+  var mid = null;
+  function follow(a, b, t) { var r = {}; for (var n in b) r[n] = Array.isArray(b[n]) ? b[n].map(function (v, j) { return mix(a[n][j], v, t); }) : mix(a[n], b[n], t); return r; }
   function shift(c, wide) { return wide ? [rtl ? -c.d[0] : c.d[0], c.d[1]] : c.m; }
   var pointer = [0, 0], lean = [0, 0];
 
   function frame(now) {
     raf = 0; if (!open && !trial) return;
     // a phone that isn't being scrolled draws every second frame, which keeps it cool enough to be quick when it is
-    var easy = handheld && !pose && calmly && now - moved > 900 && last; if (easy && (skip = !skip)) { wake(); return; }
+    var easy = handheld && tired && !pose && calmly && now - moved > 900 && last; if (easy && (skip = !skip)) { wake(); return; }
     var gap = now - last, dt = Math.min(gap / 1000 || .016, .05); last = now;
-    var still = paused || calm.matches, y = scrollY, vh = innerHeight;
+    var still = paused || calm.matches, y = scrollY, vh = tallness();
     var hidden = coverY.some(function (c) { return c[0] <= y - OVER && c[1] >= y + vh + UNDER; });
     if (hidden || document.hidden) { cur = null; return; }
     if (!still) { time += dt; if (!trial) judge(easy ? gap - 17 : gap); }
@@ -677,7 +685,8 @@
     var far = wide ? Math.max(1, 1.5 / asp) : clamp(.80 / asp, 1, 2.0), sh = shift(c, wide), at3 = c.at, roll = c.roll * Math.PI / 2;
     if (!wide && c.roll > .02) far = mix(far, clamp(.66 / asp, 1.1, 1.6) , c.roll);
     var roomy = c.box, end = beats[beats.length - 1];
-    if (!pose && k.b === 'found') {                 // the footer pushes the last words up, and the sign makes room for them
+    if (!pose && k.b === 'found') {
+      if (handheld) y = document.body.offsetHeight - vh;                             // phones go straight to where it ends up                 // the footer pushes the last words up, and the sign makes room for them
       var foot = wide ? Math.min(vh, end.end - y) - vh * .2 : Math.min(vh * .62, end.top - y - vh * .06); roomy = roomy.slice(); roomy[3] = mix(roomy[3], foot, k.a === k.b ? 1 : k.t); roomy[1] = Math.min(roomy[1], roomy[3] - 84);
     }
     var hw = HALF[0] * Math.abs(Math.cos(roll)) + HALF[1] * Math.abs(Math.sin(roll)), hh = HALF[1] * Math.abs(Math.cos(roll)) + HALF[0] * Math.abs(Math.sin(roll));
@@ -791,14 +800,14 @@
   if (/[?&]speed\b/.test(location.search)) {
     window.PickUpHall.lab = lab = { cpu: [], gpu: [], off: false,
       poll: function () { if (lab.fence && gl.getSyncParameter(lab.fence, gl.SYNC_STATUS) === gl.SIGNALED) { lab.gpu.push(performance.now() - lab.asked); gl.deleteSync(lab.fence); lab.fence = null; } },
-      set: function (o) { sure = true; weak = !!o.still; lab.off = !!o.off; level = o.level || 0; lastly = ''; cur = null; root.classList.toggle('hall-still', weak); root.classList.toggle('hall-pinned', !!o.pinned); size(); wake(); },
+      set: function (o) { sure = true; weak = !!o.still; lab.off = !!o.off; level = o.level || 0; lastly = ''; cur = null; root.classList.toggle('hall-still', weak); root.classList.toggle('lab-plain', !!o.plain); size(); wake(); },
       about: function () { return [window.PickUpHall.pace, level, W + 'x' + H, devicePixelRatio].join(' '); } };
     var test = document.createElement('script'); test.src = new URL('speed.js', CROWD); document.head.appendChild(test);
   }
 
 
   addEventListener('scroll', function () { moved = performance.now(); wake(); }, { passive: true });
-  addEventListener('resize', function () { size(); wake(); });
+  addEventListener('resize', function () { var w = winW, h = winH; if (tallness() === h && winW === w && handheld) return; size(); wake(); });
   document.addEventListener('visibilitychange', wake);
   // Safari can run this before the styles arrive, when the canvas is still 300 by 150, so its size is followed rather than read once
   function fit() { if (canvas.clientWidth !== boxW || canvas.clientHeight !== boxH) size(); else { measure(); ride(); } wake(); }
@@ -833,7 +842,7 @@
         var t = performance.now(), n = last = t - 16; trial = true; drawing = false; try { frame(n + 16); } finally { trial = false; }
         if (!drawing) { level = Math.max(level, 2); size(); return; }            // the hall isn't on the screen, so there's nothing to time yet
         gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, dot); t = performance.now() - t;
-        if (++goes > 1) best = Math.min(best, t);                                // the first one is always slow
+        if (++goes > 1) best = Math.min(best, t); tired = best > 6;                                // the first one is always slow
         if (goes < 3 && !(goes > 1 && best > 90)) return go();
         window.PickUpHall.pace = [level, Math.round(best)];
         if (best > 60 || (level > 2 && best > 28)) return rest();

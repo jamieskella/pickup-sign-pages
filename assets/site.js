@@ -48,7 +48,7 @@
 
   /* the words over the hall hold their place and fade, instead of scrolling across the sign */
   var parts = all('.words').map(function (w) { return { el: w, home: w.parentNode, y: 0 }; }), covers = all('[data-cover]').map(function (c) { return { el: c, a: 0, b: 0, colour: getComputedStyle(c).backgroundColor }; });
-  var colours = $('.colours'), title = $('.colours h2'), pauseAt = 0, over;
+  var colours = $('.colours'), title = $('.colours h2'), pauseAt = 0, leadY = 0, over;
   /* iPhone Safari: hold the colours and the quotes still with a scroll-driven animation rather than position: sticky (home.css says why).
      Each one starts to move when it reaches the place it holds, and stops at the end of the block it's in. */
   var pins = window.CSS && CSS.supports('-webkit-touch-callout', 'none') && CSS.supports('display', 'grid-lanes') ? all('.colours,.quote') : [];
@@ -61,22 +61,35 @@
       e.style.setProperty('--a', from + 'px'); e.style.setProperty('--b', from + far + 'px'); e.style.setProperty('--d', far + 'px');
     });
   }
+  /* Browsers that can fade and move the words along with the scroll themselves do (home.css, words). A script can only do it 60 times a second, on a phone that scrolls at 120. */
+  var glide = window.CSS && CSS.supports('animation-timeline', 'scroll()') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* A phone's address bar changes the window's height dozens of times in one scroll, and nothing has to be laid out again for that. */
+  var touch = matchMedia('(hover: none)').matches, winW = 0, winH = 0;
+  function resized() { if (touch && innerWidth === winW && Math.abs(innerHeight - winH) < 160) return; layout(); }
   function layout() {
-    var y = scrollY, h = innerHeight, btn = $('.motion');
+    if (!touch || innerWidth !== winW || Math.abs(innerHeight - winH) >= 160) { winW = innerWidth; winH = innerHeight; }
+    leadY = lead();
+    var y = scrollY, h = winH, btn = $('.motion');
     parts.forEach(function (p) { p.was = ''; p.el.classList.toggle('held', p.el.offsetHeight <= h + 1); });   // too tall for the window (large text): let it scroll
     title.style.fontSize = '';                                               // long titles shrink until the swatches fit in the window too
     for (var size = parseFloat(getComputedStyle(title).fontSize), k = 1; colours.offsetHeight > h + 1 && k > .5; k -= .05) title.style.fontSize = size * (k - .05) + 'px';
     colours.style.setProperty('--stick', Math.min(0, h - colours.offsetHeight) + 'px');
     pin();
-    parts.forEach(function (p) { var r = p.home.getBoundingClientRect(); p.y = r.top + y + r.height / 2; });
+    parts.forEach(function (p) { var r = p.home.getBoundingClientRect(); p.y = r.top + y + r.height / 2;
+      p.el.classList.toggle('glide', glide && p.el.classList.contains('held')); p.el.style.setProperty('--a', Math.round(p.y - h) + 'px'); p.el.style.setProperty('--b', Math.round(p.y) + 'px'); });
     covers.forEach(function (c) { var r = c.el.getBoundingClientRect(); c.a = r.top + y; c.b = r.bottom + y; c.colour = getComputedStyle(c.el).backgroundColor; });
     if (btn) { btn = btn.getBoundingClientRect(); pauseAt = btn.top + btn.height / 2; }
     place();
   }
   function place() {
-    var y = scrollY, h = innerHeight;
+    var y = scrollY, h = winH;
     parts.forEach(function (p, i) {
-      var off = (p.y - y) / h - .5, t = Math.min(1, Math.max(0, i ? (.46 - Math.abs(off)) / .24 : (.3 + off) / .24)), s = p.el.style, now = (t * t * (3 - 2 * t)).toFixed(3) + ' ' + Math.max(-.5, Math.min(.5, off)).toFixed(3);
+      var off = (p.y - y) / h - .5;
+      if (glide && p.el.classList.contains('held')) {                          // drawn a little before they're needed, so nothing is left to do as they appear
+        var far = Math.abs(off) > .95 ? 'gone' : off > .46 || off < (i ? -.46 : -.3) ? 'faded' : 'in'; if (far === p.was) return; p.was = far;
+        p.el.classList.toggle('gone', far === 'gone'); p.el.classList.toggle('faded', far === 'faded'); return;
+      }
+      var t = Math.min(1, Math.max(0, i ? (.46 - Math.abs(off)) / .24 : (.3 + off) / .24)), s = p.el.style, now = (t * t * (3 - 2 * t)).toFixed(3) + ' ' + Math.max(-.5, Math.min(.5, off)).toFixed(3);
       if (now === p.was) return; p.was = now;                                  // most of them are off the screen and don't change
       s.setProperty('--in', now.split(' ')[0]); s.setProperty('--off', now.split(' ')[1]);
       p.el.classList.toggle('gone', t === 0 && p.el.classList.contains('held'));
@@ -87,10 +100,10 @@
   }
   /* On an iPhone the page rests a little way down, so the hall can run behind the clock from the start (--lead in home.css). Pulled above that, it settles back.
      Safari can run this before the styles arrive, and drops a scroll made before the page is first shown, so it's read each time and asked for again. */
-  var held = false, pulled = false, idle, tries = 0;
+  var held = false, idle, tries = 0;
   function lead() { return parseFloat(getComputedStyle(document.body).getPropertyValue('--lead')) || 0; }
   function rest(how) { if (!held && scrollY < lead()) scrollTo({ top: lead(), behavior: how }); }
-  function pull() { if (scrollY > 400 && pulled) return; pulled = scrollY > 400; var l = lead(); root.style.setProperty('--pull', l ? Math.max(0, 1 - scrollY / l).toFixed(2) : 0); clearTimeout(idle); if (scrollY < l) idle = setTimeout(rest, 140, 'smooth'); }
+  function pull() { if (scrollY > leadY && !idle) return; clearTimeout(idle); idle = 0; if (scrollY < leadY) idle = setTimeout(rest, 140, 'smooth'); }
   if (window.CSS && CSS.supports('-webkit-touch-callout', 'none')) {
     (function again() { rest('instant'); if (++tries < 12 && !held && (!lead() || scrollY < lead() || tries < 4)) setTimeout(again, 120); })();
     addEventListener('load', function () { rest('instant'); pull(); }); addEventListener('pageshow', function () { rest('instant'); pull(); });
@@ -101,7 +114,7 @@
 
   layout();
   addEventListener('scroll', place, { passive: true });
-  addEventListener('resize', layout);
+  addEventListener('resize', resized);
   addEventListener('load', layout);
   if ('ResizeObserver' in window) new ResizeObserver(layout).observe(document.body);
 
