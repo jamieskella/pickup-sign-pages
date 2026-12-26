@@ -9,7 +9,10 @@
   if (!canvas) return;
   var root = document.documentElement;
   var CROWD = new URL('crowd.bin', document.currentScript.src).href;   // the people, see "people" below
-  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // a phone that can't draw the hall smoothly gets it as still pictures, one for each scene, the same as someone who has asked for less motion
+  var asked = matchMedia('(prefers-reduced-motion: reduce)'), weak = false, calm = { get matches() { return weak || asked.matches; } };
+  var line = navigator.connection || {}, memory = navigator.deviceMemory || 8;
+  if (line.saveData || /2g/.test(line.effectiveType) || memory < 2) { root.classList.add('no-hall'); return; }   // the picture that's already there is enough
   var gl = canvas.getContext('webgl2', { antialias: true, stencil: true, alpha: false, powerPreference: 'high-performance' });
   if (!gl) { root.classList.add('no-hall'); return; }
 
@@ -23,6 +26,13 @@
     var l = rgb(hex).map(function (c) { return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
     return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] > 0.1791 ? '#000000' : '#FFFFFF';
   }
+
+  /* ---------- phones get a lighter floor: fewer looks into its reflection for the same blur ---------- */
+  var small = innerWidth < 760, handheld = matchMedia('(hover: none)').matches;
+  var BLUR = (function (n) {                       // worked out here once, because doing it for every pixel of the floor is what made phones hot
+    for (var s = '', i = 0; i < n; i++) { var a = i * 2.39996, q = Math.sqrt((i + .5) / n); s += 'm+=lin(textureLod(uMirror,p+px*vec2(' + (q * Math.cos(a) * 1.4).toFixed(5) + ',' + (q * Math.sin(a) * 1.4).toFixed(5) + '),lod).rgb)*' + ((1.35 - .7 * q * q) / n).toFixed(6) + '; '; }
+    return s;
+  })(small ? 8 : 14);
 
   /* ---------- small maths ---------- */
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
@@ -124,7 +134,7 @@
       FS_HEAD + `in vec3 w; uniform sampler2D uMirror, uTex, uPast; uniform float uFirst, uMix, uWords, uInk;
       // on a black sign only the letters give light: a soft pool under the name, wider and fainter further out, never a hard edge
       float pool(){ float z=max(w.z-uPhone.z-.35,0.), u=w.x/(uHalf.x*(1.+z*.05))*.5+.5, r=.075+z*.012, g=0., n=0.;
-        for(int i=-4;i<=4;i++){ float k=float(i)*.5, e=exp(-k*k*.5); vec2 t=vec2(u+k*r,.5); if(t.x>0.&&t.x<1.) g+=e*mix(textureLod(uPast,t,6.).g,textureLod(uTex,t,6.).g,uMix); n+=e; }
+        for(int i=-2;i<=2;i++){ float k=float(i)*.9, e=exp(-k*k*.5); vec2 t=vec2(u+k*r,.5); if(t.x>0.&&t.x<1.) g+=e*(uMix<1.?mix(textureLod(uPast,t,6.4).g,textureLod(uTex,t,6.4).g,uMix):textureLod(uTex,t,6.4).g); n+=e; }
         return g/n*uWords; }
       void main(){
         vec4 s=hue(); float fl=flood(s); vec3 I=normalize(w-uEye); float d=length(w-uEye);
@@ -135,8 +145,8 @@
         c+=c*line*1.5;
         // the hall upside down, blurred the way polished stone blurs it
         vec2 p=gl_FragCoord.xy/uRes; vec3 m=vec3(0.); float gap=w.z>uPhone.z?min((w.z-uPhone.z)*length(I.xz)/max(-I.z,.2),26.):8.;       // softer the further the reflected thing stands from the floor
-        vec2 px=vec2(uRes.y/uRes.x,1.5)*(.0026+.00028*gap); float lod=max(log2(px.y*float(textureSize(uMirror,0).y)*.62),0.);
-        for(int i=0;i<14;i++){ float a=float(i)*2.39996, q=sqrt((float(i)+.5)/14.); m+=lin(textureLod(uMirror,p+px*q*vec2(cos(a),sin(a))*1.4,lod).rgb)*(1.35-.7*q*q)/14.; }
+        vec2 px=vec2(uRes.y/uRes.x,1.5)*(.0026+.00028*gap); float lod=max(log2(px.y*float(textureSize(uMirror,0).y)*${small ? '.8' : '.62'}),0.);
+        ${BLUR}
         float fres=mix(.20,.80,pow(1.-abs(I.y),3.5))*(1.-line*.4);
         c+=m*fres*(1.+k*.9); c=scr(c);
         vec3 f=mix(s.rgb*(1.-.10*line),scr(m),fres*.55);
@@ -191,10 +201,12 @@
     var p = gl.createProgram();
     [gl.VERTEX_SHADER, gl.FRAGMENT_SHADER].forEach(function (t, i) { var s = gl.createShader(t); gl.shaderSource(s, src[i]); gl.compileShader(s); gl.attachShader(p, s); s.t = t; p[i] = s; });
     gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getShaderInfoLog(p[0]) + gl.getShaderInfoLog(p[1]) + gl.getProgramInfoLog(p));
-    var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    return { p: p, u: null };
+  }
+  function check(prog) {                           // asked for once the people are here, so the phone can prepare the drawing in the background meanwhile
+    var p = prog.p; if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getShaderInfoLog(p[0]) + gl.getShaderInfoLog(p[1]) + gl.getProgramInfoLog(p));
+    var u = prog.u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
     for (var i = 0; i < n; i++) { var a = gl.getActiveUniform(p, i); u[a.name] = [gl.getUniformLocation(p, a.name), a.type]; }
-    return { p: p, u: u };
   }
   function set(prog, vals) {
     gl.useProgram(prog.p);
@@ -272,8 +284,8 @@
   }
 
   /* ---------- set up ---------- */
-  var P = {}, W = 1, H = 1, HALF = [7.6, 3.5], small = innerWidth < 760;
-  try { for (var key in SRC) P[key] = build(SRC[key]); } catch (e) { console.warn('hall:', e.message); root.classList.add('no-hall'); return; }
+  var P = {}, W = 1, H = 1, HALF = [7.6, 3.5];
+  for (var key in SRC) P[key] = build(SRC[key]);
 
   var COUNT = small ? 170 : 330, folk = [], CHILD = 11, guest = { kind: 0, x: 3, z: 30, h: Math.PI, step: 0, s: 1.02, tone: -.31, clock: 0, v: 0, w: 0 };
   function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -499,16 +511,25 @@
   function judge(gap) {
     if (gap > 1000 || sure) return;                                          // the tab was away
     seen += gap; if (seen < 2500) return;                                    // the page is still loading
-    pace.push(gap); if (pace.length < 45 && (seen < 5500 || pace.length < 6)) return;
+    pace.push(gap); if (pace.length < (handheld ? 24 : 45) && (seen < (handheld ? 3300 : 5500) || pace.length < 6)) return;   // phones run hot, so they get a quicker answer
     var mid = pace.sort(function (a, b) { return a - b; })[pace.length >> 1], was = level;
     pace = []; seen = 2500;
-    if (mid > 40) {
+    if (handheld && level > 2 && mid > 45) return rest();
+    if (mid > (handheld ? 36 : 40)) {
       steady = 0; if (level === 1) before = mid;
       if (level === 3 && mid > before * .85) { level = 1; sure = true; }
       else if (level < 3 || (level === 3 && mid > 70)) { level++; if (climbed) best = level; }
-    } else if (level > best && ++steady > 3) { steady = 0; climbed = true; level--; }
+    } else if (level > best && ++steady > (handheld ? 12 : 3)) { steady = 0; climbed = true; level--; }
     if (level !== was) { seen = 1500; size(); }
   }
+  /* Still pictures melt into each other: the last one lies on top of the new one and fades away. */
+  var melts = null;
+  function melt() {
+    if (!melts) melts = [0, 1].map(function () { var c = document.createElement('canvas'); c.className = 'melt'; canvas.after(c); return c; });
+    melts[0].offsetWidth; melts[0].className = 'melt';
+    var c = melts[1]; melts.reverse(); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } c.getContext('2d').drawImage(canvas, 0, 0);   // kept for next time
+  }
+  function rest() { weak = true; level = 3; root.classList.add('hall-still'); size(); wake(); }
   /* On an iPhone the canvas reaches past the window, behind the clock and Safari's address bar (--over and --under in home.css).
      Everything is still laid out for the window itself: PAGE is how much of the canvas that is, OVER how much sticks out above it. */
   var boxW = 0, boxH = 0, OVER = 0, UNDER = 0, PAGE = 1;
@@ -518,29 +539,19 @@
     OVER = parseFloat(css.getPropertyValue('--over')) || 0; UNDER = parseFloat(css.getPropertyValue('--under')) || 0; PAGE = Math.max(.2, 1 - (OVER + UNDER) / Math.max(1, h));
     W = Math.max(1, Math.round(w * d)); H = Math.max(1, Math.round(h * d));
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-    measure(); trim();
+    measure(); ride();
   }
 
-  /* The strips behind iPhone Safari's bars: [canvas, its pen, where it sits in the window, how tall]. Safari softens what's there, so they can be coarser.
-     They belong to the page, so they have to travel with the scroll to look still. Safari itself moves them (a scroll-driven animation), because a
-     script is always a frame behind a finger and the two ends visibly slid against the hall. Older versions get the script. */
-  var brims = [], LAP = 24, long = 0, glides = window.CSS && CSS.supports('animation-range', '0px 9px');
-  function trim() {
+  /* Only things that belong to the page show behind iPhone Safari's bars, so there the canvas sits in a pane that scrolls with the page, and Safari
+     itself moves the pane back into view (a scroll-driven animation, see home.css). A script can't do that: it's always a frame behind a finger.
+     The pane stops at the end of the page, or the page would get longer. The canvas inside carries on, so the hall itself never shifts. */
+  var pane = null, far = 0;
+  function ride() {
     if (!OVER) return;
-    long = document.body.offsetHeight;
-    if (!brims.length) brims = [0, 1].map(function () { var c = document.createElement('canvas'); c.className = 'brim'; canvas.parentNode.insertBefore(c, canvas); return [c, c.getContext('2d'), 0, 0]; });
-    brims[1][0].style.height = '';
-    var least = Math.min(innerHeight, brims[1][0].offsetHeight || innerHeight);   // the window with Safari's bar at its tallest, so it can grow back without a gap
-    brims.forEach(function (b, i) {
-      b[2] = i ? least - LAP : -OVER; b[3] = i ? boxH - OVER - b[2] : OVER + LAP;
-      var w = Math.ceil(boxW * 1.25), h = Math.ceil(b[3] * 1.25), far = Math.max(1, long - b[3] - b[2]), s = b[0].style;   // never past the end, or the page would get longer
-      if (b[0].width !== w || b[0].height !== h) { b[0].width = w; b[0].height = h; }
-      s.height = b[3] + 'px'; s.setProperty('--from', b[2] + 'px'); s.setProperty('--to', b[2] + far + 'px'); if (glides) s.animationRange = '0px ' + far + 'px';
-    });
-    follow();
+    if (!pane) { pane = document.createElement('div'); pane.className = 'pane'; canvas.parentNode.insertBefore(pane, canvas); pane.appendChild(canvas); }
+    var to = Math.max(1, Math.floor(document.body.offsetHeight - boxH + OVER)); if (to === far) return; far = to;
+    pane.style.setProperty('--far', far + 'px');
   }
-  function follow() { if (!glides) brims.forEach(function (b) { b[0].style.transform = 'translateY(' + Math.min(scrollY + b[2], long - b[3]) + 'px)'; }); }
-  function copy() { brims.forEach(function (b) { var k = H / boxH; b[1].drawImage(canvas, 0, (b[2] + OVER) * k, W, b[3] * k, 0, 0, b[0].width, b[0].height); }); }
 
   /* ---------- colour changes spread outwards from the phone ---------- */
   var colA = 0, colB = 0, wipe = 9, picked = YELLOW, chosen = 0, autoCol = YELLOW, manyAt = 0;
@@ -595,7 +606,7 @@
   }
 
   /* ---------- frame ---------- */
-  var pose = null, cur = null, time = 0, last = 0, raf = 0, paused = false, intro = 0, dirty = true, shown = false;
+  var open = false, drawing = false, trial = false, lastly = '', moved = 0, skip = false, calmly = false, pose = null, cur = null, time = 0, last = 0, raf = 0, paused = false, intro = 0, dirty = true, shown = false;
   function state(pos) {
     var a = beats[0], b = beats[0], t = 0;
     for (var i = 0; i < beats.length; i++) { if (beats[i].y <= pos) { a = beats[i]; b = beats[i + 1] || a; } }
@@ -617,11 +628,14 @@
   var pointer = [0, 0], lean = [0, 0];
 
   function frame(now) {
-    raf = 0; if (!KINDS.length) return; var gap = now - last, dt = Math.min(gap / 1000 || .016, .05); last = now;
+    raf = 0; if (!open && !trial) return;
+    // a phone that isn't being scrolled draws every second frame, which keeps it cool enough to be quick when it is
+    var easy = handheld && !pose && calmly && now - moved > 900 && last; if (easy && (skip = !skip)) { wake(); return; }
+    var gap = now - last, dt = Math.min(gap / 1000 || .016, .05); last = now;
     var still = paused || calm.matches, y = scrollY, vh = innerHeight;
     var hidden = coverY.some(function (c) { return c[0] <= y - OVER && c[1] >= y + vh + UNDER; });
     if (hidden || document.hidden) { cur = null; return; }
-    if (!still) { time += dt; judge(gap); }
+    if (!still) { time += dt; if (!trial) judge(easy ? gap - 17 : gap); }
 
     var k = state(y + vh / 2), at = k.t > .5 ? k.b : k.a; chase(pose ? pose.scene : blend(k), dt);
     intro = calm.matches ? 1 : Math.min(1, intro + dt / 1.5);
@@ -639,7 +653,7 @@
     var scr = { bg: COLOURS[colB], text: name0 };
     if (at === 'open') scr = { bg: '#000000', hint: hint };
     if (at === 'type') {
-      var self = beats.find(function (b) { return b.name === 'type'; }), n = clamp(((y + vh / 2) - (self.y - vh * .34)) / (vh * .5), 0, 1);
+      var self = beats.find(function (b) { return b.name === 'type'; }), n = weak ? 1 : clamp(((y + vh / 2) - (self.y - vh * .34)) / (vh * .5), 0, 1);
       var typed = name0.slice(0, Math.round(n * name0.length));
       scr = { bg: '#000000', text: typed, fit: name0, caret: still || (time * 1.7 % 1) < .6, keys: 1, press: n < 1 ? typed.slice(-1).toUpperCase() : '' };
     }
@@ -653,6 +667,10 @@
     if (root.dataset.ink !== col) { root.dataset.ink = col; root.style.setProperty('--hall-ink', col); root.style.setProperty('--hall-ink-rgb', col === '#000000' ? '0,0,0' : '255,255,255'); }
     var under = lit ? COLOURS[colB] : '#060506';
     if (root.style.getPropertyValue('--hall-bg') !== under) { root.style.setProperty('--hall-bg', under); root.style.setProperty('--brim', lit ? under : '#101012'); }
+
+    if (weak && !pose && !trial) {                  // one picture for each scene: scrolling within it draws nothing
+      var id = [at, k.b, colB, lastArt, W, H, vh].join(); if (id === lastly) return; lastly = id; if (shown && melts) melts[0].className = 'melt on'; y = k.b === 'found' ? document.documentElement.scrollHeight - vh : y;
+    }
 
     // camera
     lean[0] += (pointer[0] - lean[0]) * Math.min(1, dt * 3); lean[1] += (pointer[1] - lean[1]) * Math.min(1, dt * 3);
@@ -738,7 +756,7 @@
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.stencilMask(255);
     gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, past); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
 
-    var M = Object.assign({}, U), part = level ? 3 : 2, mw = Math.max(1, Math.round(W / part)), mh = Math.max(1, Math.round(H / part)), low = mul(vp, new Float32Array([1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])), lw = low[7] * pc[1] + low[15];
+    var M = Object.assign({}, U), part = level || small ? 3 : 2, mw = Math.max(1, Math.round(W / part)), mh = Math.max(1, Math.round(H / part)), low = mul(vp, new Float32Array([1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])), lw = low[7] * pc[1] + low[15];
     M.uVP = low; M.uRes = [mw, mh]; M.uC = [(low[4] * pc[1] + low[12]) / lw / 2 + .5, (low[5] * pc[1] + low[13]) / lw / 2 + .5]; M.uScrimX = M.uScrimY = 0;
     sizeMirror(mw, mh); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0);
     gl.bindFramebuffer(gl.FRAMEBUFFER, mirror.fb); gl.viewport(0, 0, mw, mh); gl.clear(gl.DEPTH_BUFFER_BIT);
@@ -755,19 +773,20 @@
     set(P.person, U); each(P.person);
     gl.bindVertexArray(null);
 
+    drawing = true; if (trial) return;
+    if (weak && !pose) melt();
     if (!shown) { shown = true; root.classList.add('hall-on'); }
-    copy();
-    dirty = false;
+    dirty = false; calmly = settled && intro === 1 && wipe > 4;
     if (!still || !settled) wake();
   }
   var lastU;
   function wake() { if (!raf) raf = requestAnimationFrame(frame); }
 
-  addEventListener('scroll', function () { follow(); wake(); }, { passive: true });
+  addEventListener('scroll', function () { moved = performance.now(); wake(); }, { passive: true });
   addEventListener('resize', function () { size(); wake(); });
   document.addEventListener('visibilitychange', wake);
   // Safari can run this before the styles arrive, when the canvas is still 300 by 150, so its size is followed rather than read once
-  function fit() { if (canvas.clientWidth !== boxW || canvas.clientHeight !== boxH) size(); else { measure(); trim(); } wake(); }
+  function fit() { if (canvas.clientWidth !== boxW || canvas.clientHeight !== boxH) size(); else { measure(); ride(); } wake(); }
   if ('ResizeObserver' in window) { var watch = new ResizeObserver(fit); watch.observe(document.body); watch.observe(canvas); }
   addEventListener('load', fit); addEventListener('pageshow', fit);
   if (matchMedia('(hover: hover)').matches) {
@@ -784,10 +803,29 @@
   if (document.fonts && document.fonts.load) document.fonts.load('900 40px Sign').then(function () { lastArt = ''; wake(); }, function () {});
   size();
   // the still picture stays up until the people have arrived; without them there's no hall
-  window.PickUpHall.ready = fetch(CROWD).then(function (r) { if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (raw) {
-    people(raw); gather(); for (var i = 0; i < 90; i++) walk(.08, HALF[0]);   // let them settle before anyone sees it
-    wake();
-  }).catch(function (e) { console.warn('hall:', e.message); root.classList.add('no-hall'); });
+  window.PickUpHall.ready = fetch(CROWD, { priority: 'low' }).then(function (r) { if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (raw) {
+    for (var k in P) check(P[k]);
+    people(raw); gather(); return settle(90);
+  }).then(function () { return handheld ? tryOut() : 0; }).then(function () { open = true; cur = null; intro = 0; wake(); }).catch(function (e) { console.warn('hall:', e.message); root.classList.add('no-hall'); });
+  function next() { return new Promise(function (go) { setTimeout(go, 16); }); }
+  function settle(n) { for (var i = 0; i < 15; i++) walk(.08, HALF[0]); return n > 15 ? next().then(function () { return settle(n - 15); }) : 0; }   // let them walk a little before anyone sees them, in short turns so the page stays quick
+  /* Phones draw the hall a few times behind the first picture and time it, so each one opens at a detail it can keep up with. */
+  function tryOut() {
+    var dot = new Uint8Array(4), goes = 0, best = 1e9;
+    if (memory <= 4) { level = 2; size(); }
+    return (function go() {
+      return next().then(function () {
+        var t = performance.now(), n = last = t - 16; trial = true; drawing = false; try { frame(n + 16); } finally { trial = false; }
+        if (!drawing) { level = Math.max(level, 2); size(); return; }            // the hall isn't on the screen, so there's nothing to time yet
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, dot); t = performance.now() - t;
+        if (++goes > 1) best = Math.min(best, t);                                // the first one is always slow
+        if (goes < 3 && !(goes > 1 && best > 90)) return go();
+        window.PickUpHall.pace = [level, Math.round(best)];
+        if (best > 60 || (level > 2 && best > 28)) return rest();
+        if (best > 13 && level < 3) { level = best > 24 ? 3 : level + 1; goes = 0; best = 1e9; size(); return go(); }
+      });
+    })();
+  }
   // for the pictures on other pages: one still, any name and colour (see _tools/draw-signs.js)
   window.PickUpHall.still = function (o) {
     pose = { text: o.text, colour: o.colour, scene: Object.assign({}, S.hero, o.scene) }; cur = null; intro = 1; time = 0;

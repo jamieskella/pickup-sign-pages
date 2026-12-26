@@ -48,10 +48,10 @@
 
   /* the words over the hall hold their place and fade, instead of scrolling across the sign */
   var parts = all('.words').map(function (w) { return { el: w, home: w.parentNode, y: 0 }; }), covers = all('[data-cover]').map(function (c) { return { el: c, a: 0, b: 0, colour: getComputedStyle(c).backgroundColor }; });
-  var colours = $('.colours'), title = $('.colours h2'), pauseAt = 0;
+  var colours = $('.colours'), title = $('.colours h2'), pauseAt = 0, over;
   function layout() {
     var y = scrollY, h = innerHeight, btn = $('.motion');
-    parts.forEach(function (p) { p.el.classList.toggle('held', p.el.offsetHeight <= h + 1); });   // too tall for the window (large text): let it scroll
+    parts.forEach(function (p) { p.was = ''; p.el.classList.toggle('held', p.el.offsetHeight <= h + 1); });   // too tall for the window (large text): let it scroll
     title.style.fontSize = '';                                               // long titles shrink until the swatches fit in the window too
     for (var size = parseFloat(getComputedStyle(title).fontSize), k = 1; colours.offsetHeight > h + 1 && k > .5; k -= .05) title.style.fontSize = size * (k - .05) + 'px';
     colours.style.setProperty('--stick', Math.min(0, h - colours.offsetHeight) + 'px');
@@ -63,19 +63,21 @@
   function place() {
     var y = scrollY, h = innerHeight;
     parts.forEach(function (p, i) {
-      var off = (p.y - y) / h - .5, t = Math.min(1, Math.max(0, i ? (.46 - Math.abs(off)) / .24 : (.3 + off) / .24)), s = p.el.style;
-      s.setProperty('--in', (t * t * (3 - 2 * t)).toFixed(3)); s.setProperty('--off', Math.max(-.5, Math.min(.5, off)).toFixed(3));
+      var off = (p.y - y) / h - .5, t = Math.min(1, Math.max(0, i ? (.46 - Math.abs(off)) / .24 : (.3 + off) / .24)), s = p.el.style, now = (t * t * (3 - 2 * t)).toFixed(3) + ' ' + Math.max(-.5, Math.min(.5, off)).toFixed(3);
+      if (now === p.was) return; p.was = now;                                  // most of them are off the screen and don't change
+      s.setProperty('--in', now.split(' ')[0]); s.setProperty('--off', now.split(' ')[1]);
       p.el.classList.toggle('gone', t === 0 && p.el.classList.contains('held'));
     });
-    var flat = covers.find(function (c) { return c.a <= y + pauseAt && c.b >= y + pauseAt; }); if (flat) root.style.setProperty('--flat', flat.colour);
+    var flat = covers.find(function (c) { return c.a <= y + pauseAt && c.b >= y + pauseAt; }); if (flat === over) return; over = flat;
+    if (flat) root.style.setProperty('--flat', flat.colour);
     root.classList.toggle('covered', !!flat);   // nothing to pause where a flat section is
   }
   /* On an iPhone the page rests a little way down, so the hall can run behind the clock from the start (--lead in home.css). Pulled above that, it settles back.
      Safari can run this before the styles arrive, and drops a scroll made before the page is first shown, so it's read each time and asked for again. */
-  var held = false, idle, tries = 0;
+  var held = false, pulled = false, idle, tries = 0;
   function lead() { return parseFloat(getComputedStyle(document.body).getPropertyValue('--lead')) || 0; }
   function rest(how) { if (!held && scrollY < lead()) scrollTo({ top: lead(), behavior: how }); }
-  function pull() { var l = lead(); root.style.setProperty('--pull', l ? Math.max(0, 1 - scrollY / l).toFixed(2) : 0); clearTimeout(idle); if (scrollY < l) idle = setTimeout(rest, 140, 'smooth'); }
+  function pull() { if (scrollY > 400 && pulled) return; pulled = scrollY > 400; var l = lead(); root.style.setProperty('--pull', l ? Math.max(0, 1 - scrollY / l).toFixed(2) : 0); clearTimeout(idle); if (scrollY < l) idle = setTimeout(rest, 140, 'smooth'); }
   if (window.CSS && CSS.supports('-webkit-touch-callout', 'none')) {
     (function again() { rest('instant'); if (++tries < 12 && !held && (!lead() || scrollY < lead() || tries < 4)) setTimeout(again, 120); })();
     addEventListener('load', function () { rest('instant'); pull(); }); addEventListener('pageshow', function () { rest('instant'); pull(); });
