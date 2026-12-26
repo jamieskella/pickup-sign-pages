@@ -1,3 +1,0 @@
-P 36 iostest/home.html?x=.hero%3A%3Abefore%7Bcontent%3A%27%27%3Bposition%3Aabsolute%3Bleft%3A0%3Bright%3A0%3Btop%3Acalc%28100svh%20-%2024px%29%3Bheight%3A134px%3Bbackground%3Arepeating-linear-gradient%28%230c0%200%2012px%2C%23c0c%2012px%2024px%29%7D
-Q 20 iostest/home.html?x=%23decoy%7Bposition%3Afixed%3Bbottom%3A0%3Bleft%3A30%25%3Bwidth%3A40%25%3Bheight%3A20px%3Bz-index%3A99%7D
-R 20 iostest/home.html?x=%23decoy%7Bposition%3Afixed%3Bbottom%3A0%3Bleft%3A30%25%3Bwidth%3A40%25%3Bheight%3A20px%3Bz-index%3A99%3Bbackground%3A%23f00%7D
