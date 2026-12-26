@@ -28,7 +28,7 @@ jobs:
           mkdir shots; xcrun simctl openurl $ID "http://localhost:8080/iostest/?v=sticky" || true; sleep 60
           while read -r name wait url; do
             case "$name" in ''|\#*) continue;; esac
-            xcrun simctl openurl $ID "http://localhost:8080/$url" || true; sleep $wait
-            xcrun simctl io $ID screenshot --type=png shots/$name.png || true
+            xcrun simctl openurl $ID "http://localhost:8080/$url" </dev/null || true; sleep $wait
+            xcrun simctl io $ID screenshot --type=png shots/$name.png </dev/null || true
             sips -Z 1000 -s format jpeg -s formatOptions 60 shots/$name.png --out shots/$name.jpg >/dev/null && echo "SHOT $name $(base64 -i shots/$name.jpg | tr -d "\n")"
           done < iostest/list.txt
