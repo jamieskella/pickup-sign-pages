@@ -50,7 +50,7 @@
   var COMMON = `#version 300 es
   precision highp float;
   uniform mat4 uVP; uniform vec3 uEye, uLight; uniform vec2 uRes, uC; uniform vec4 uA, uB;
-  uniform float uWipe, uFlood, uPower, uReach, uRoll, uScrimX, uScrimY; uniform vec3 uPhone; uniform vec2 uHalf;
+  uniform vec2 uPage; uniform float uWipe, uFlood, uPower, uReach, uRoll, uScrimX, uScrimY; uniform vec3 uPhone; uniform vec2 uHalf;
   float ring(){ vec2 d=(gl_FragCoord.xy/uRes-uC)*vec2(uRes.x/uRes.y,1.); return length(d); }
   vec4 hue(){ return mix(uA,uB,smoothstep(uWipe,uWipe-.03,ring())); }
   vec3 glow(vec4 s){ return mix(vec3(.92,.94,1.)*.8, s.rgb, s.a); }
@@ -66,7 +66,7 @@
   float grain(){ return fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5; }
   vec3 finish(vec3 c, vec4 s){
     vec2 p=gl_FragCoord.xy/uRes;
-    float k=max(abs(uScrimX)*smoothstep(.62,.30,uScrimX<0.?1.-p.x:p.x), uScrimY*smoothstep(.56,.36,p.y));
+    float k=max(abs(uScrimX)*smoothstep(.62,.30,uScrimX<0.?1.-p.x:p.x), uScrimY*smoothstep(.56,.36,(p.y-uPage.x)/uPage.y));
     return mix(c,base(s),k)+grain()*.012*(1.-flood(s));
   }`;
   var FS_HEAD = COMMON + '\nout vec4 o;\n';
@@ -113,7 +113,7 @@
         float d=length(a-uEye), h=max(.055,d*uPix)*uWide; q=vec2(aP.y,.055*uWide/h); w=a+v*aP.y*h+vec3(0.,0.,.02); gl_Position=uVP*vec4(w,1.); }`,
       FS_HEAD + `in vec3 w; in vec2 q; uniform float uCut, uWide; void main(){ if(w.y>uCut) discard; vec4 s=hue(); float fl=flood(s), far=exp(-length(w-uEye)/80.), e=1.-abs(q.x);
         float a=uWide>2.?e*e*e*.16*far:mix(.35,1.,q.y)*mix(.35,1.,far); vec2 p=gl_FragCoord.xy/uRes;
-        a*=1.-max(abs(uScrimX)*smoothstep(.62,.30,uScrimX<0.?1.-p.x:p.x), uScrimY*smoothstep(.56,.36,p.y));
+        a*=1.-max(abs(uScrimX)*smoothstep(.62,.30,uScrimX<0.?1.-p.x:p.x), uScrimY*smoothstep(.56,.36,(p.y-uPage.x)/uPage.y));
         o=vec4(mix(vec3(.90,.95,1.),mix(s.rgb,vec3(1.),.6),fl),a*mix(1.,.75,fl)); }`],
     glass: [VS_HEAD + 'layout(location=0) in vec3 aP; out vec3 w; void main(){ w=vec3(aP.x*30.,aP.y*12.+11.,-81.); gl_Position=uVP*vec4(w,1.); }',
       FS_HEAD + `in vec3 w; uniform float uCut; void main(){ if(w.y>uCut) discard; vec4 s=hue(); vec2 g=abs(fract(w.xy/4.+.5)-.5)*4., f=fwidth(w.xy);
@@ -122,20 +122,21 @@
       FS_HEAD + `in vec3 w; void main(){ vec4 s=hue(); o=vec4(mix(vec3(.10,.103,.115),s.rgb*.66,flood(s)),1.); }`],
     floor: [VS_HEAD + 'layout(location=0) in vec3 aP; out vec3 w; void main(){ w=aP; gl_Position=uVP*vec4(aP,1.); }',
       FS_HEAD + `in vec3 w; uniform sampler2D uMirror, uTex, uPast; uniform float uFirst, uMix, uWords, uInk;
-      // on a black sign only the letters give light, so each one throws its own beam across the floor, wider and softer further out
-      float beams(){ float z=max(w.z-uPhone.z-.35,0.), u=w.x/(uHalf.x*(1.+z*.055))*.5+.5, l=1.6+z*.42, g=0.;
-        for(int i=0;i<7;i++){ vec2 t=vec2(u,.2+.1*float(i)); g+=mix(textureLod(uPast,t,l).g,textureLod(uTex,t,l).g,uMix); }
-        return g/7.*uWords; }
+      // on a black sign only the letters give light: a soft pool under the name, wider and fainter further out, never a hard edge
+      float pool(){ float z=max(w.z-uPhone.z-.35,0.), u=w.x/(uHalf.x*(1.+z*.05))*.5+.5, r=.075+z*.012, g=0., n=0.;
+        for(int i=-4;i<=4;i++){ float k=float(i)*.5, e=exp(-k*k*.5); vec2 t=vec2(u+k*r,.5); if(t.x>0.&&t.x<1.) g+=e*mix(textureLod(uPast,t,6.).g,textureLod(uTex,t,6.).g,uMix); n+=e; }
+        return g/n*uWords; }
       void main(){
         vec4 s=hue(); float fl=flood(s); vec3 I=normalize(w-uEye); float d=length(w-uEye);
         vec2 fw=fwidth(w.xz), g=vec2(abs(abs(w.x)-12.),abs(fract((w.z-uFirst)/7.2)-.5)*7.2);          // brass strips let into the stone
         float line=max((1.-smoothstep(.035,.035+fw.x,g.x))*min(1.,.07/fw.x),(1.-smoothstep(.035,.035+fw.y,g.y))*min(1.,.07/fw.y))*step(abs(w.x),25.);
-        float k=uInk*(1.-s.a), lamp=.20; if(k>0.) lamp*=mix(1.,.22+beams()*17.,k);
+        float k=uInk*(1.-s.a), lamp=.20; if(k>0.) lamp*=mix(1.,.14+pool()*19.*exp(-max(w.z-uPhone.z,0.)*.055),k);
         vec3 c=vec3(.0040,.0042,.0050)+lin(glow(s))*uPower*spill(w,vec3(0.,1.,0.))*lamp;
         c+=c*line*1.5;
         // the hall upside down, blurred the way polished stone blurs it
-        vec2 p=gl_FragCoord.xy/uRes, px=vec2(uRes.y/uRes.x,1.)*.0045; float lod=clamp(log2(uRes.y/420.),0.,2.5); vec3 m=vec3(0.);
-        m+=lin(textureLod(uMirror,p,lod).rgb)*.28+lin(textureLod(uMirror,p+px*vec2(.9,1.6),lod).rgb)*.18+lin(textureLod(uMirror,p+px*vec2(-.9,-1.6),lod).rgb)*.18+lin(textureLod(uMirror,p+px*vec2(-1.1,2.6),lod+.6).rgb)*.18+lin(textureLod(uMirror,p+px*vec2(1.1,-2.6),lod+.6).rgb)*.18;
+        vec2 p=gl_FragCoord.xy/uRes; vec3 m=vec3(0.); float gap=w.z>uPhone.z?min((w.z-uPhone.z)*length(I.xz)/max(-I.z,.2),26.):8.;       // softer the further the reflected thing stands from the floor
+        vec2 px=vec2(uRes.y/uRes.x,1.5)*(.0026+.00028*gap); float lod=max(log2(px.y*float(textureSize(uMirror,0).y)*.62),0.);
+        for(int i=0;i<14;i++){ float a=float(i)*2.39996, q=sqrt((float(i)+.5)/14.); m+=lin(textureLod(uMirror,p+px*q*vec2(cos(a),sin(a))*1.4,lod).rgb)*(1.35-.7*q*q)/14.; }
         float fres=mix(.20,.80,pow(1.-abs(I.y),3.5))*(1.-line*.4);
         c+=m*fres*(1.+k*.9); c=scr(c);
         vec3 f=mix(s.rgb*(1.-.10*line),scr(m),fres*.55);
@@ -165,7 +166,7 @@
         float k=l.y/max(l.y-p.y,.3); w=vec3(l.x+(p.x-l.x)*k,.012,l.z+(p.z-l.z)*k); v=iB.z; gl_Position=uVP*vec4(w,1.); }`,
       FS_HEAD + `in float h; in vec3 w; flat in float v; uniform float uCrowd;
       void main(){ vec4 s=hue(); vec2 p=gl_FragCoord.xy/uRes;
-        float k=max(abs(uScrimX)*smoothstep(.62,.30,uScrimX<0.?1.-p.x:p.x), uScrimY*smoothstep(.56,.36,p.y));
+        float k=max(abs(uScrimX)*smoothstep(.62,.30,uScrimX<0.?1.-p.x:p.x), uScrimY*smoothstep(.56,.36,(p.y-uPage.x)/uPage.y));
         float a=(v>=0.&&uCrowd<.03?0.:1.)*mix(.95,.16,smoothstep(.0,1.75,h))*smoothstep(-1.,3.,w.z)*(1.-k)*(v<0.?1.:uCrowd);
         o=vec4(s.rgb*.12*s.a,a*mix(.60,.62,flood(s))); }`],
     // the phone: a metal band with rounded edges, black glass, buttons. aM: 0 metal, 1 glass, 2 dark detail
@@ -508,10 +509,13 @@
     } else if (level > best && ++steady > 3) { steady = 0; climbed = true; level--; }
     if (level !== was) { seen = 1500; size(); }
   }
-  var boxW = 0, boxH = 0;
+  /* On an iPhone the canvas reaches past the window, behind the clock and Safari's address bar (--over and --under in home.css).
+     Everything is still laid out for the window itself: PAGE is how much of the canvas that is, OVER how much sticks out above it. */
+  var boxW = 0, boxH = 0, OVER = 0, UNDER = 0, PAGE = 1;
   function size() {
     small = innerWidth < 760;
-    var d = Math.min(devicePixelRatio || 1, SHARP[level] * (small ? 1.15 : 1)), w = boxW = canvas.clientWidth, h = boxH = canvas.clientHeight;
+    var d = Math.min(devicePixelRatio || 1, SHARP[level] * (small ? 1.15 : 1)), w = boxW = canvas.clientWidth, h = boxH = canvas.clientHeight, css = getComputedStyle(canvas);
+    OVER = parseFloat(css.getPropertyValue('--over')) || 0; UNDER = parseFloat(css.getPropertyValue('--under')) || 0; PAGE = Math.max(.2, 1 - (OVER + UNDER) / Math.max(1, h));
     W = Math.max(1, Math.round(w * d)); H = Math.max(1, Math.round(h * d));
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
     measure();
@@ -594,13 +598,13 @@
   function frame(now) {
     raf = 0; if (!KINDS.length) return; var gap = now - last, dt = Math.min(gap / 1000 || .016, .05); last = now;
     var still = paused || calm.matches, y = scrollY, vh = innerHeight;
-    var hidden = coverY.some(function (c) { return c[0] <= y && c[1] >= y + vh; });
+    var hidden = coverY.some(function (c) { return c[0] <= y - OVER && c[1] >= y + vh + UNDER; });
     if (hidden || document.hidden) { cur = null; return; }
     if (!still) { time += dt; judge(gap); }
 
     var k = state(y + vh / 2), at = k.t > .5 ? k.b : k.a; chase(pose ? pose.scene : blend(k), dt);
     intro = calm.matches ? 1 : Math.min(1, intro + dt / 1.5);
-    var c = cur, wide = W / H > 1, asp = W / H, hold = ease(intro);
+    var c = cur, asp = W / (H * PAGE), wide = asp > 1, hold = ease(intro);
 
     // which colour the sign should be
     var want = YELLOW;
@@ -658,6 +662,7 @@
       if (innerWidth <= 760 && innerWidth <= innerHeight && edge[2] + sx > innerWidth - 60) sy += clamp(136 - edge[1] - sy, 0, Math.max(0, roomy[3] - edge[3] - sy));   // phones: hang below the pause button when there's space
       if (sx || sy) { sh = [sh[0] + sx / innerWidth * 2, sh[1] - sy / vh * 2]; stand(); }
     }
+    if (PAGE < 1) vp = mul(new Float32Array([1, 0, 0, 0, 0, PAGE, 0, 0, 0, 0, 1, 0, 0, 1 - 2 * OVER / boxH - PAGE, 0, 1]), vp);   // from the window to the bigger canvas
     var cw = vp[3] * pc[0] + vp[7] * pc[1] + vp[11] * pc[2] + vp[15];
     var centre = [((vp[0] * pc[0] + vp[4] * pc[1] + vp[8] * pc[2] + vp[12]) / cw + 1) / 2, ((vp[1] * pc[0] + vp[5] * pc[1] + vp[9] * pc[2] + vp[13]) / cw + 1) / 2];
 
@@ -687,12 +692,12 @@
     }
 
     var flick = intro < 1 ? (intro < .12 ? 0 : intro < .2 ? .7 : intro < .28 ? .15 : hold) : 1;
-    var U = { uVP: vp, uEye: eye, uLight: [0, Math.min(hh + .3, 3.1), .4], uRes: [W, H], uC: centre, uA: v4(colA), uB: v4(colB), uWipe: wipe, uFlood: c.flood * 3.2, uPower: c.power * flick, uReach: c.reach, uRoll: roll,
+    var U = { uVP: vp, uEye: eye, uLight: [0, Math.min(hh + .3, 3.1), .4], uRes: [W, H], uPage: [UNDER / boxH, PAGE], uC: centre, uA: v4(colA), uB: v4(colB), uWipe: wipe, uFlood: c.flood * 3.2, uPower: c.power * flick, uReach: c.reach, uRoll: roll,
       uScrimX: wide ? c.sx * (rtl ? -1 : 1) : 0, uScrimY: wide ? c.sb : c.sy, uPhone: pc, uHalf: HALF, uCrowd: c.crowd, uTex: 0, uPast: 3, uMix: ease(fade), uWords: ease(words), uPlain: plain, uMove: 1, uInk: scr.tall ? 0 : 1 - clamp(c.roll * 4, 0, 1) };
     lastU = U;
     // the vault reaches from behind the viewer to the end window; seen from above its roof, it's cut open
     var ribs = Math.min(34, Math.ceil((eye[2] + 12 + 82) / 7.2)); U.uFirst = -82 + 4.6 + (ribs - 1) * 7.2; U.uCut = mix(40, 5, clamp((eye[1] - 13.5) / 3, 0, 1)); U.uMirror = 2;
-    U.uPix = Math.tan(c.fov * Math.PI / 360) / H * 1.1;
+    U.uPix = Math.tan(c.fov * Math.PI / 360) / (H * PAGE) * 1.1;
     function sky(V) { gl.depthMask(false); set(P.back, V); gl.bindVertexArray(quadVao); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true); }
     function room3d(V) {                           // nearest first, so hidden parts cost nothing
       gl.disable(gl.BLEND); set(P.hall, V); gl.bindVertexArray(hall.vao); gl.drawElementsInstanced(gl.TRIANGLES, hall.n, gl.UNSIGNED_SHORT, 0, ribs);

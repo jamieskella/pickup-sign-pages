@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-latest]
+        os: [macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -24,7 +24,7 @@ jobs:
           print(k,p[-1]['name'],file=sys.stderr);print(p[-1]['udid'])")
           xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b >/dev/null
           (python3 -m http.server 8080 >/dev/null 2>&1 &)
-          mkdir shots; xcrun simctl openurl $ID http://localhost:8080/iostest/ || true; sleep 45
+          mkdir shots; xcrun simctl openurl $ID "http://localhost:8080/iostest/?v=sticky" || true; sleep 60
           while read -r name wait url; do
             case "$name" in ''|\#*) continue;; esac
             xcrun simctl openurl $ID "http://localhost:8080/$url" || true; sleep $wait

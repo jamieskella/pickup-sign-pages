@@ -2,6 +2,16 @@
 :root{--hall-ink:#fff;--hall-ink-rgb:255,255,255;--hall-bg:#060506}
 body{background:var(--black)}
 #hall,.poster{position:fixed;inset:0;width:100%;height:100lvh;z-index:0}
+/* iPhone Safari cuts anything fixed off at its bars, but lets the page itself run behind them. So there the hall belongs to the page and
+   sticks, reaching past the window at both ends: --over goes behind the clock, --under behind the address bar (hall.js reads both) */
+.stage{display:contents}
+@supports (-webkit-touch-callout:none){
+  body{position:relative}
+  .stage{display:block;position:absolute;inset:0;pointer-events:none}
+  .stage picture{display:contents}
+  .stage>#hall,.stage .poster{--over:80px;--under:130px;position:sticky;display:block;inset:auto;top:calc(var(--over)*-1);height:calc(100lvh + var(--over) + var(--under))}
+  .stage .poster{margin:calc(var(--over)*-1) 0 calc(-100lvh - var(--over) - var(--under))}
+}
 #hall{opacity:0;transition:opacity .5s}
 .hall-on #hall{opacity:1}
 .poster{object-fit:cover}
