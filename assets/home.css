@@ -4,11 +4,12 @@ body{background:var(--black)}
 #hall,.poster,.melt{position:fixed;inset:0;width:100%;height:100lvh;z-index:0}
 .melt{opacity:0;transition:opacity .5s;pointer-events:none}
 .melt.on{opacity:1;transition:none}
-/* iPhone Safari cuts anything fixed or sticky off at its bars, but lets the page itself run behind them. So there the hall is part of the page:
-   it sits in a pane a little taller than the window (--over goes behind the clock, --under behind the address bar), and Safari moves the pane along
-   with the scroll (hall.js, ride). Safari tints both ends with the page's own colour, so --brim follows the hall. At the very top of a page nothing
-   can sit behind the clock, so the page starts --lead further down (site.js) and that first bit is only seen when someone pulls past it.
-   Only Safari 26.4 and later moves the pane smoothly (grid-lanes arrived in the same version). Older ones keep the plain hall between tinted bars. */
+/* iPhone Safari cuts anything fixed or sticky off at its bars, but lets the page itself run behind them. So there the page doesn't scroll. It is a little
+   taller than the screen, the hall lies still in it, and everything else scrolls inside .roll, on top (hall.js and site.js, port). Nothing has to be moved to
+   hold the hall in place, and because Safari's address bar only shrinks for a page that scrolls, the window never changes size either.
+   --over is how much of it goes behind the clock, and site.js keeps the page scrolled down by that much.
+   Safari 26 and 27 only (grid-lanes arrived in 26.4). Older ones keep the plain hall between tinted bars. */
+:root{--port:0px;--line:scroll(root)}
 .stage{display:contents}
 @supports (-webkit-touch-callout:none){
   :root{--brim:#101012}
@@ -16,21 +17,19 @@ body{background:var(--black)}
   .covered,.covered body.home{background:var(--flat,var(--black))}
 }
 @supports (-webkit-touch-callout:none) and (display:grid-lanes){
-  .stage{display:block;position:absolute;inset:0;pointer-events:none}   /* no overflow here: Safari would cut the hall off at its bar */
-  #hall{--over:70px;--under:70px}
-  .pane{position:absolute;top:calc(var(--over)*-1);inset-inline:0;height:calc(100lvh + var(--over) + var(--under));--over:70px;--under:70px;z-index:0;overflow:hidden;animation:ride linear both;animation-timeline:scroll(root);animation-range:0px var(--far)}
-  .pane>:is(#hall,.melt){position:absolute;height:100%;animation:stay linear both;animation-timeline:scroll(root);animation-range:var(--far) calc(var(--far) + 300px)}
-  @keyframes ride{to{transform:translateY(var(--far))}}
-  @keyframes stay{to{transform:translateY(300px)}}
-  /* Once Safari has passed something sticky and nearly as wide as the screen, it keeps both its bars one solid colour for the rest of the page.
-     So the sections that hold still are ordinary ones that Safari moves along with the scroll instead (site.js, pin). */
-  :is(.colours,.quote).pin{position:relative;top:0;animation:pin linear both;animation-timeline:scroll(root);animation-range:var(--a) var(--b)}
-  @keyframes pin{to{translate:0 var(--d)}}
-  .home{--lead:70px}
-  .home main{padding-top:var(--lead)}
-  .stage::after{content:'';position:absolute;top:0;inset-inline:0;height:calc(var(--lead)*1.6);z-index:0;background:linear-gradient(var(--brim),transparent);animation:pull linear both;animation-timeline:scroll(root);animation-range:0px var(--lead)}
-  @keyframes pull{to{opacity:0}}
+  :root{--port:70px;--line:--page}
+  html:has(> body.home){overflow:hidden auto;overscroll-behavior:none}   /* it has to be able to scroll, or a tap on the clock never reaches the page */
+  body.home{position:relative;height:calc(100lvh + 140px);overflow:clip}
+  .header{touch-action:none}
+  #hall,.poster,.melt{position:absolute;height:100%}
+  .roll{position:absolute;inset:0;z-index:1;overflow:hidden auto;overscroll-behavior:none;scroll-padding-top:var(--port);scroll-timeline-name:--page}
+  .roll::before{content:'';display:block;height:var(--port)}
+  .footer{padding-bottom:calc(98px + 100lvh - 100svh)!important}   /* the last lines stay clear of the address bar */
 }
+/* While its address bar changes size, Safari tells the page where it is only 10 times a second, unless something on the page follows the scroll that it
+   can't hand to the graphics chip. This is that something: a colour nobody sees. Measured on a simulated iPhone 18 Pro (26 Dec 2026): 12 a second without, 30 or more with. */
+.roll::after{content:'';position:absolute;top:0;width:1px;height:1px;outline:1px solid transparent;animation:tick linear both;animation-timeline:var(--line);pointer-events:none}
+@keyframes tick{from{outline-color:rgba(0,0,0,0)}to{outline-color:rgba(1,1,1,0)}}
 #hall{opacity:0;transition:opacity .5s}
 .hall-on #hall{opacity:1}
 .poster{object-fit:cover}
@@ -62,7 +61,7 @@ main,.footer{transition:opacity .4s}
 .words.held{position:fixed;top:0;inset-inline-start:0;opacity:var(--in,0);transform:translateY(calc(var(--off,0)*8vh))}
 .words.gone{visibility:hidden}
 /* where the browser can do that itself, it does, so the words keep up with a fast screen. They run from one screen before their place to their place (--a, --b) */
-.words.glide{opacity:0;transform:none;animation:words linear both;animation-timeline:scroll(root);animation-range:var(--a) var(--b)}
+.words.glide{opacity:0;transform:none;animation:words linear both;animation-timeline:var(--line);animation-range:var(--a) var(--b)}
 .hero>.words.glide{animation-name:first-words}
 .words.faded :is(a,button,p,h1,h2,h3){pointer-events:none}
 @keyframes words{0%{transform:translateY(4vh)}0%,4%{opacity:0;animation-timing-function:linear}4%{animation-timing-function:ease-in-out}28%,72%{opacity:1;animation-timing-function:ease-in-out}96%,100%{opacity:0}100%{transform:translateY(-4vh)}}
@@ -70,7 +69,7 @@ main,.footer{transition:opacity .4s}
 
 /* colours: stays put while the next section slides over it */
 .hold{position:relative}
-.colours{position:sticky;top:var(--stick,0px);min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:110px 0 0}
+.colours{position:sticky;top:calc(var(--port) + var(--stick,0px));min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:110px 0 0}
 .colours__content{padding:0 var(--gut);width:min(100%,46vw)}
 .colours h2{font-size:min(calc(var(--fit)*1vw),24svh);line-height:.86;margin-inline-start:-.04em}
 .colours__desc{margin-top:clamp(16px,1.7vw,28px);max-width:20em;font-size:clamp(18px,1.55vw,25px);line-height:1.4}
@@ -84,6 +83,7 @@ main,.footer{transition:opacity .4s}
 
 /* flat sections cover the hall */
 .hold>.flat{min-height:100svh}
+@media(hover:none){.hold>.flat{margin-top:32svh}}   /* the colours stay long enough to tap one before the next section arrives */
 /* not quite opaque on purpose: some browsers clip the hall upside down behind fully opaque layers */
 .flat,.footer{opacity:.999}
 .flat{position:relative;padding:clamp(88px,11vw,190px) var(--gut)}
@@ -106,14 +106,14 @@ main,.footer{transition:opacity .4s}
 /* testimonials, held up as signs */
 .quotes{background:var(--ivory);color:#000}
 .quotes .stack{margin-top:clamp(40px,6vw,110px);display:grid;gap:clamp(20px,3vw,48px)}
-.quote{position:sticky;top:clamp(84px,11vh,112px);scroll-margin-top:clamp(84px,11vh,112px);width:100%;max-width:1500px;margin-inline:auto;aspect-ratio:2.08;max-height:calc(100svh - 130px);display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);border:clamp(10px,1vw,18px) solid #000;border-radius:clamp(34px,5vw,86px);background:var(--c);color:var(--i);padding:clamp(20px,3.2vw,60px) clamp(22px,4.4vw,84px) clamp(18px,2.4vw,42px);rotate:var(--r);box-shadow:0 0 0 1.5px #7d7a75}
+.quote{position:sticky;top:calc(var(--port) + clamp(84px,11vh,112px));scroll-margin-top:clamp(84px,11vh,112px);width:100%;max-width:1500px;margin-inline:auto;aspect-ratio:2.08;max-height:calc(100svh - 130px);display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);border:clamp(10px,1vw,18px) solid #000;border-radius:clamp(34px,5vw,86px);background:var(--c);color:var(--i);padding:clamp(20px,3.2vw,60px) clamp(22px,4.4vw,84px) clamp(18px,2.4vw,42px);rotate:var(--r);box-shadow:0 0 0 1.5px #7d7a75}
 .quote p{align-self:center;text-align:center;font-family:var(--big);font-weight:900;font-size:min(calc(var(--q)*1vw),calc(var(--q)*1.85svh),calc(var(--q)*16px));line-height:1;letter-spacing:-.03em;text-wrap:balance}
 .quote footer{text-align:center;font-weight:700;font-size:clamp(16px,1.3vw,21px)}
 .quote footer span{font-weight:400}
 
 /* questions */
 .faq{background:#fff;color:#000;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px clamp(32px,6vw,120px);align-items:start}
-.faq>h2{position:sticky;top:110px;font-size:clamp(40px,min(calc(var(--fit)*1vw),6vw),110px)}
+.faq>h2{position:sticky;top:calc(var(--port) + 110px);font-size:clamp(40px,min(calc(var(--fit)*1vw),6vw),110px)}
 .faq__item{border-top:3px solid #000}
 .faq__item:last-child{border-bottom:3px solid #000}
 .faq__question{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:clamp(16px,1.5vw,24px) 0;font-weight:800;font-stretch:108%;letter-spacing:-.02em;font-size:clamp(20px,1.75vw,29px);line-height:1.15}
@@ -131,22 +131,20 @@ main,.footer{transition:opacity .4s}
 .airports a span{font-weight:400;font-stretch:80%}
 .airports a:hover{font-stretch:80%}
 
-/* ?speed: an ordinary page to compare with */
-.lab-plain :is(.words,.colours,.quote){position:relative!important;top:0!important;animation:none!important;opacity:1!important;transform:none!important;visibility:visible!important}
-.lab-plain .stage{display:none}
-
 /* the end */
 .end{min-height:150svh;display:flex;align-items:flex-end;padding:0 var(--gut) clamp(28px,5vw,80px)}
 .final-cta{display:grid;gap:clamp(22px,2.6vw,42px)}
 .end h2{font-size:clamp(34px,min(4.5vw,9svh),92px);line-height:.94;max-width:42vw}
 .footer{z-index:1}
-/* phones: the last scene (the sign, its words and the footer) is one still picture, and the section above lifts off it like a blind.
-   When the words slid in over a hall that stood still, the end felt disconnected. site.js, uncover, sets the distances. */
-.uncover{animation:uncover linear both;animation-timeline:scroll(root);animation-range:var(--a) var(--b)}
-@keyframes uncover{from{transform:translateY(var(--d))}}
-.end.uncover{min-height:calc(100lvh + 70px - var(--foot));z-index:-1;position:relative}
-.footer.uncover{z-index:0;box-shadow:0 90px 0 var(--brim,#000)}   /* the shadow is the footer carrying on, for when the address bar shrinks and leaves more room under it */
-@media(max-width:760px) and (max-height:700px){.end.uncover{padding-bottom:20px}.end.uncover .final-cta{gap:16px}.end.uncover h2{font-size:min(7vw,4.1svh)}.footer.uncover{padding-top:24px;padding-bottom:16px}.footer.uncover .footer__inner{gap:12px 48px}.footer.uncover .footer__copy{margin-top:8px}}
+/* phones: the last scene is a scene like the others. The section above lifts off a full hall, the words appear in place and hold, then they and the
+   footer move up together while the sign rises ahead of them (hall.js, end.stand). Sticky, not fixed, because the footer has to push it. */
+.end.stand{display:block;min-height:175svh;padding-bottom:0}
+.end.stand .final-cta{position:sticky;top:calc(var(--port) + 14px);min-height:calc(100svh - 28px);align-content:end;gap:20px;padding-bottom:max(3svh,18px);animation:arrive linear both;animation-timeline:var(--line);animation-range:var(--a) var(--b)}
+@keyframes arrive{from{opacity:0;transform:translateY(5vh)}}
+.footer.stand{padding-block:26px 22px}.footer.stand .footer__inner{gap:12px 48px}.footer.stand .footer__copy{margin-top:12px}
+@media(max-width:374px){.end.stand .hero__actions{flex-wrap:nowrap;gap:8px}.end.stand .app-badge img{height:40px}}
+@media(max-width:760px) and (max-height:660px){.end.stand .final-cta{gap:14px;padding-bottom:12px}.end.stand h2{font-size:min(7.4vw,4.3svh)}.footer.stand{padding-top:16px}.footer.stand .footer__links{gap:0 18px}.footer.stand .footer__company a{font-size:20px}.footer.stand .footer__inner{gap:4px 40px}.footer.stand .footer__copy{margin-top:2px}}
+
 
 .motion{position:fixed;inset-inline-end:max(14px,env(safe-area-inset-right));top:20px;z-index:90;width:var(--tap);height:var(--tap);border-radius:var(--r);background:#000;color:#fff;box-shadow:var(--edge);display:none;place-items:center}
 .hall-on .motion{display:grid}
@@ -215,4 +213,9 @@ main,.footer{transition:opacity .4s}
     .quote{width:86%}
     .quote p{font-size:min(calc(var(--qm)*.93vw),calc(var(--qm)*.5svh))}
   }
+}
+/* a phone on its side: the whole quote fits under the header */
+@media(max-width:760px) and (min-aspect-ratio:1/1){
+  .quote.quote{min-height:0;height:calc(100svh - 104px);gap:8px;border-radius:38px;padding:16px 22px 14px}
+  .quote.quote p{font-size:min(calc(var(--q)*.8vw),calc(var(--q)*1.5svh))}
 }
