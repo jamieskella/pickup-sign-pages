@@ -1,0 +1,35 @@
+name: Temporary iPhone Safari look
+on:
+  push:
+    branches: [claude/project-thread-dj57o5]
+permissions:
+  contents: read
+jobs:
+  look:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          ls /Applications | grep Xcode; xcrun simctl list runtimes
+          ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          k=sorted([r for r in d if 'iOS' in r and any('iPhone' in x['name'] for x in d[r])],key=lambda r:[int(n) for n in r.split('iOS-')[1].split('-')])[-1]
+          p=[x for x in d[k] if x['name'].endswith('Pro')] or [x for x in d[k] if 'iPhone' in x['name']]
+          print(k,p[-1]['name'],file=sys.stderr);print(p[-1]['udid'])")
+          xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b >/dev/null
+          (python3 -m http.server 8080 >/dev/null 2>&1 &)
+          mkdir shots; xcrun simctl openurl $ID http://localhost:8080/iostest/ || true; sleep 45
+          while read -r name wait url; do
+            case "$name" in ''|\#*) continue;; esac
+            xcrun simctl openurl $ID "http://localhost:8080/$url" || true; sleep $wait
+            xcrun simctl io $ID screenshot --type=jpeg shots/$name.jpg || true
+          done < iostest/list.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "shots-${{ matrix.os }}", path: shots }

@@ -1,0 +1,10 @@
+fixed0 8 iostest/?v=fixed
+fixed300 8 iostest/?v=fixed&s=300
+sticky0 8 iostest/?v=sticky
+sticky300 8 iostest/?v=sticky&s=300
+stickyc0 8 iostest/?v=sticky&c=1
+stickyc300 8 iostest/?v=sticky&s=300&c=1
+abs0 8 iostest/?v=abs&t=200
+abs300 8 iostest/?v=abs&s=300&t=200
+sticky100 8 iostest/?v=sticky&s=100
+live 25 
