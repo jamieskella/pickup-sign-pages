@@ -4,8 +4,8 @@ body{background:var(--black)}
 #hall,.poster{position:fixed;inset:0;width:100%;height:100lvh;z-index:0}
 /* iPhone Safari cuts anything fixed or sticky off at its bars, but lets the page itself run behind them. So the hall is drawn a little taller
    than the window (--over goes behind the clock, --under behind the address bar) and hall.js copies those two ends onto strips that belong
-   to the page. Safari tints them with the page's own colour, so --brim follows the hall. At the very top of the page nothing can sit behind
-   the clock, so there the roof fades into that colour. */
+   to the page. Safari tints them with the page's own colour, so --brim follows the hall. At the very top of a page nothing can sit behind the
+   clock, so the page starts --lead further down (site.js) and that first bit is only seen when someone pulls past it. */
 .stage{display:contents}
 .brim{display:none}
 @supports (-webkit-touch-callout:none){
@@ -14,8 +14,12 @@ body{background:var(--black)}
   .covered,.covered body.home{background:var(--flat,var(--black))}
   .stage{display:block;position:absolute;inset:0;pointer-events:none}   /* no overflow here: Safari would cut the lower strip off at its bar */
   .stage>#hall{--over:70px;--under:70px;top:calc(var(--over)*-1);bottom:auto;height:calc(100lvh + var(--over) + var(--under))}
-  .stage .brim{display:block;position:absolute;top:0;inset-inline:0;width:100%;z-index:0}
-  .stage::after{content:'';position:absolute;top:0;inset-inline:0;height:120px;z-index:0;background:linear-gradient(var(--brim),transparent)}
+  .stage .brim{display:block;position:absolute;top:0;inset-inline:0;width:100%;height:100svh;z-index:0;opacity:0;transition:opacity .5s;animation:brim linear both;animation-timeline:scroll(root)}
+  .hall-on .brim{opacity:1}
+  @keyframes brim{from{transform:translateY(var(--from))}to{transform:translateY(var(--to))}}
+  .home{--lead:70px}
+  .home main{padding-top:var(--lead)}
+  .stage::after{content:'';position:absolute;top:0;inset-inline:0;height:calc(var(--lead)*1.6);z-index:0;background:linear-gradient(var(--brim),transparent);opacity:var(--pull,1)}
 }
 #hall{opacity:0;transition:opacity .5s}
 .hall-on #hall{opacity:1}

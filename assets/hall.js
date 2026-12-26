@@ -521,19 +521,25 @@
     measure(); trim();
   }
 
-  /* The strips behind iPhone Safari's bars: [canvas, its pen, where it sits in the window, how tall]. Safari softens what's there, so they can be coarser. */
-  var brims = [], LAP = 24, long = 0;
+  /* The strips behind iPhone Safari's bars: [canvas, its pen, where it sits in the window, how tall]. Safari softens what's there, so they can be coarser.
+     They belong to the page, so they have to travel with the scroll to look still. Safari itself moves them (a scroll-driven animation), because a
+     script is always a frame behind a finger and the two ends visibly slid against the hall. Older versions get the script. */
+  var brims = [], LAP = 24, long = 0, glides = window.CSS && CSS.supports('animation-range', '0px 9px');
   function trim() {
     if (!OVER) return;
     long = document.body.offsetHeight;
     if (!brims.length) brims = [0, 1].map(function () { var c = document.createElement('canvas'); c.className = 'brim'; canvas.parentNode.insertBefore(c, canvas); return [c, c.getContext('2d'), 0, 0]; });
+    brims[1][0].style.height = '';
+    var least = Math.min(innerHeight, brims[1][0].offsetHeight || innerHeight);   // the window with Safari's bar at its tallest, so it can grow back without a gap
     brims.forEach(function (b, i) {
-      b[2] = i ? innerHeight - LAP : -OVER; b[3] = i ? boxH - OVER - b[2] : OVER + LAP;
-      b[0].width = Math.ceil(boxW * 1.25); b[0].height = Math.ceil(b[3] * 1.25); b[0].style.height = b[3] + 'px';
+      b[2] = i ? least - LAP : -OVER; b[3] = i ? boxH - OVER - b[2] : OVER + LAP;
+      var w = Math.ceil(boxW * 1.25), h = Math.ceil(b[3] * 1.25), far = Math.max(1, long - b[3] - b[2]), s = b[0].style;   // never past the end, or the page would get longer
+      if (b[0].width !== w || b[0].height !== h) { b[0].width = w; b[0].height = h; }
+      s.height = b[3] + 'px'; s.setProperty('--from', b[2] + 'px'); s.setProperty('--to', b[2] + far + 'px'); if (glides) s.animationRange = '0px ' + far + 'px';
     });
     follow();
   }
-  function follow() { brims.forEach(function (b) { b[0].style.transform = 'translateY(' + Math.min(scrollY + b[2], long - b[3]) + 'px)'; }); }   // never past the end, or the page would get longer
+  function follow() { if (!glides) brims.forEach(function (b) { b[0].style.transform = 'translateY(' + Math.min(scrollY + b[2], long - b[3]) + 'px)'; }); }
   function copy() { brims.forEach(function (b) { var k = H / boxH; b[1].drawImage(canvas, 0, (b[2] + OVER) * k, W, b[3] * k, 0, 0, b[0].width, b[0].height); }); }
 
   /* ---------- colour changes spread outwards from the phone ---------- */
