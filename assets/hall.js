@@ -121,18 +121,23 @@
     jet: [VS_HEAD + 'layout(location=0) in vec3 aP; out vec3 w; void main(){ w=aP; gl_Position=uVP*vec4(w,1.); }',
       FS_HEAD + `in vec3 w; void main(){ vec4 s=hue(); o=vec4(mix(vec3(.10,.103,.115),s.rgb*.66,flood(s)),1.); }`],
     floor: [VS_HEAD + 'layout(location=0) in vec3 aP; out vec3 w; void main(){ w=aP; gl_Position=uVP*vec4(aP,1.); }',
-      FS_HEAD + `in vec3 w; uniform sampler2D uMirror; uniform float uFirst;
+      FS_HEAD + `in vec3 w; uniform sampler2D uMirror, uTex, uPast; uniform float uFirst, uMix, uWords, uInk;
+      // on a black sign only the letters give light, so each one throws its own beam across the floor, wider and softer further out
+      float beams(){ float z=max(w.z-uPhone.z-.35,0.), u=w.x/(uHalf.x*(1.+z*.055))*.5+.5, l=1.6+z*.42, g=0.;
+        for(int i=0;i<7;i++){ vec2 t=vec2(u,.2+.1*float(i)); g+=mix(textureLod(uPast,t,l).g,textureLod(uTex,t,l).g,uMix); }
+        return g/7.*uWords; }
       void main(){
         vec4 s=hue(); float fl=flood(s); vec3 I=normalize(w-uEye); float d=length(w-uEye);
         vec2 fw=fwidth(w.xz), g=vec2(abs(abs(w.x)-12.),abs(fract((w.z-uFirst)/7.2)-.5)*7.2);          // brass strips let into the stone
         float line=max((1.-smoothstep(.035,.035+fw.x,g.x))*min(1.,.07/fw.x),(1.-smoothstep(.035,.035+fw.y,g.y))*min(1.,.07/fw.y))*step(abs(w.x),25.);
-        vec3 c=vec3(.0040,.0042,.0050)+lin(glow(s))*uPower*spill(w,vec3(0.,1.,0.))*.20;
+        float k=uInk*(1.-s.a), lamp=.20; if(k>0.) lamp*=mix(1.,.22+beams()*17.,k);
+        vec3 c=vec3(.0040,.0042,.0050)+lin(glow(s))*uPower*spill(w,vec3(0.,1.,0.))*lamp;
         c+=c*line*1.5;
         // the hall upside down, blurred the way polished stone blurs it
         vec2 p=gl_FragCoord.xy/uRes, px=vec2(uRes.y/uRes.x,1.)*.0045; float lod=clamp(log2(uRes.y/420.),0.,2.5); vec3 m=vec3(0.);
         m+=lin(textureLod(uMirror,p,lod).rgb)*.28+lin(textureLod(uMirror,p+px*vec2(.9,1.6),lod).rgb)*.18+lin(textureLod(uMirror,p+px*vec2(-.9,-1.6),lod).rgb)*.18+lin(textureLod(uMirror,p+px*vec2(-1.1,2.6),lod+.6).rgb)*.18+lin(textureLod(uMirror,p+px*vec2(1.1,-2.6),lod+.6).rgb)*.18;
         float fres=mix(.20,.80,pow(1.-abs(I.y),3.5))*(1.-line*.4);
-        c+=m*fres; c=scr(c);
+        c+=m*fres*(1.+k*.9); c=scr(c);
         vec3 f=mix(s.rgb*(1.-.10*line),scr(m),fres*.55);
         c=mix(c,f,fl); if(w.z<-81.) c=mix(vec3(.30,.315,.34),s.rgb*.9,fl);
         o=vec4(finish(haze(c,s,w),s),1.); }`],
@@ -141,10 +146,10 @@
       void main(){ vec3 p; pose(p,n); w=p; g=iB.z; float a=pick(97.), k=aM.w, t;     // what each part is made of decides how much light it gives back
         if(k<.5) t=mix(.42,.95,pick(13.)); else if(k<1.5) t=.03+.92*a*a; else if(k<2.5) t=.03+.45*pow(pick(41.),2.); else if(k<3.5) t=.02+.4*pow(pick(29.),4.); else if(k<4.5) t=.03; else t=.04+.7*pow(pick(61.),2.);
         v=vec3(t,aN.w,k>5.5?1.:0.); gl_Position=uVP*vec4(p,1.); }`,
-      FS_HEAD + `in vec3 w,n; in vec3 v; flat in float g; uniform float uCrowd;
+      FS_HEAD + `in vec3 w,n; in vec3 v; flat in float g; uniform float uCrowd, uInk;
       void main(){
         float keep=g<0.?1.:uCrowd; if(keep<.03) discard; if(keep<.999 && fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))>=keep) discard;
-        vec4 s=hue(); float fl=flood(s); vec3 L=glow(s), N=normalize(n), V=normalize(uEye-w), D=uLight-w;
+        vec4 s=hue(); float fl=flood(s); vec3 L=glow(s)*(1.+.7*uInk*(1.-s.a)), N=normalize(n), V=normalize(uEye-w), D=uLight-w;
         float dist=length(D); D/=dist; float tone=v.x;
         float front=smoothstep(-2.,3.,w.z), att=uPower*front/(1.+pow(dist/(uReach*1.5),2.));
         float dif=max(dot(N,D)*.85+.15,0.), rim=pow(1.-max(dot(N,V),0.),2.6)*max(dot(N,D)+.5,0.);
@@ -173,9 +178,10 @@
         c=scr(c); c=mix(c,m>.5?c:mix(c,s.rgb*.52,.72),fl); o=vec4(finish(c,s),1.); }`],
     screen: [VS_HEAD + `layout(location=0) in vec3 aP; out vec2 q; void main(){ q=aP.xy; float c=cos(uRoll),s=sin(uRoll);
         vec3 w=vec3(mat2(c,s,-s,c)*(aP.xy*uHalf),.35)+uPhone; gl_Position=uVP*vec4(w,1.); }`,
-      FS_HEAD + `in vec2 q; uniform sampler2D uTex, uPast; uniform float uMix, uWords; uniform vec3 uPlain; void main(){ vec4 s=hue(); vec2 p=abs(q*uHalf)-uHalf+${CORNER}; float d=length(max(p,0.))-${CORNER};
+      FS_HEAD + `in vec2 q; uniform sampler2D uTex, uPast; uniform float uMix, uWords, uInk; uniform vec3 uPlain; void main(){ vec4 s=hue(); vec2 p=abs(q*uHalf)-uHalf+${CORNER}; float d=length(max(p,0.))-${CORNER};
         float a=1.-smoothstep(-fwidth(d),0.,d); if(a<.01) discard;
-        vec2 t=vec2(q.x,-q.y)*.5+.5; vec3 c=mix(uPlain,mix(texture(uPast,t).rgb,texture(uTex,t).rgb,uMix),uWords); c*=mix(.28,1.,clamp(uPower,0.,1.));
+        vec2 t=vec2(q.x,-q.y)*.5+.5; vec3 c=mix(uPlain,mix(texture(uPast,t).rgb,texture(uTex,t).rgb,uMix),uWords); c+=uInk*(1.-s.a)*uWords*(textureLod(uTex,t,5.).rgb*.10+textureLod(uTex,t,6.5).rgb*.10)*uMix*(1.-c);      // white letters on black glow a little into the glass
+        c*=mix(.28,1.,clamp(uPower,0.,1.));
         vec2 h=q*uHalf-vec2(uHalf.x-.50,0.); float e=length(vec2(h.x,max(abs(h.y)-.46,0.)))-.21, l=length(h-vec2(0.,.42))-.10;      // front camera
         c=mix(c,vec3(.012),1.-smoothstep(-fwidth(e),0.,e)); c=mix(c,vec3(.07,.08,.15),(1.-smoothstep(-fwidth(l),0.,l))*.9);
         o=vec4(mix(vec3(.012),c,a),1.); }`]
@@ -512,7 +518,7 @@
   }
 
   /* ---------- colour changes spread outwards from the phone ---------- */
-  var colA = YELLOW, colB = YELLOW, wipe = 9, picked = YELLOW, autoCol = YELLOW, manyAt = 0;
+  var colA = 0, colB = 0, wipe = 9, picked = YELLOW, autoCol = YELLOW, manyAt = 0;
   function v4(i) { var c = rgb(COLOURS[i]); return [c[0], c[1], c[2], i === 0 ? 0 : 1]; }
   function turnTo(i) { if (i === colB) return; colA = colB; colB = i; wipe = 0; }
   window.PickUpHall = { colours: COLOURS, ink: ink, pick: function (i) { picked = i; wake(); }, pause: function (v) { paused = v; wake(); } };
@@ -598,7 +604,7 @@
 
     // which colour the sign should be
     var want = YELLOW;
-    if (at === 'open' || at === 'type') want = 0;
+    if (at === 'hero' || at === 'open' || at === 'type') want = 0;   // black is what the app starts with
     if (at === 'many') { if (!still && time - manyAt > 1.15) { manyAt = time; do { autoCol = 1 + Math.floor(Math.random() * 21); } while (autoCol === colB); } want = autoCol; }
     if (at === 'colours') want = picked;
     if (pose) { colA = colB = pose.colour; wipe = 9; want = colB; }
@@ -682,7 +688,7 @@
 
     var flick = intro < 1 ? (intro < .12 ? 0 : intro < .2 ? .7 : intro < .28 ? .15 : hold) : 1;
     var U = { uVP: vp, uEye: eye, uLight: [0, Math.min(hh + .3, 3.1), .4], uRes: [W, H], uC: centre, uA: v4(colA), uB: v4(colB), uWipe: wipe, uFlood: c.flood * 3.2, uPower: c.power * flick, uReach: c.reach, uRoll: roll,
-      uScrimX: wide ? c.sx * (rtl ? -1 : 1) : 0, uScrimY: wide ? c.sb : c.sy, uPhone: pc, uHalf: HALF, uCrowd: c.crowd, uTex: 0, uPast: 3, uMix: ease(fade), uWords: ease(words), uPlain: plain, uMove: 1 };
+      uScrimX: wide ? c.sx * (rtl ? -1 : 1) : 0, uScrimY: wide ? c.sb : c.sy, uPhone: pc, uHalf: HALF, uCrowd: c.crowd, uTex: 0, uPast: 3, uMix: ease(fade), uWords: ease(words), uPlain: plain, uMove: 1, uInk: scr.tall ? 0 : 1 - clamp(c.roll * 4, 0, 1) };
     lastU = U;
     // the vault reaches from behind the viewer to the end window; seen from above its roof, it's cut open
     var ribs = Math.min(34, Math.ceil((eye[2] + 12 + 82) / 7.2)); U.uFirst = -82 + 4.6 + (ribs - 1) * 7.2; U.uCut = mix(40, 5, clamp((eye[1] - 13.5) / 3, 0, 1)); U.uMirror = 2;
