@@ -173,6 +173,7 @@ main,.footer{transition:opacity .4s}
 }
 /* iPhone Safari paints a plain colour over whatever is behind its bars when something wide and pinned touches that edge, so nothing pinned does */
 @supports (-webkit-touch-callout:none){
+  .footer{background:var(--brim)}                  /* the last thing above the address bar, so it matches it */
   .words.held{top:14px;min-height:calc(100svh - 28px)}
   @media(max-width:760px){
     .hero>.words.held{padding-bottom:12px}
