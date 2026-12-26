@@ -491,7 +491,7 @@
   function beside(els, top, bottom, edge) { var x = lines(els), w = innerWidth; return rtl ? [edge, top, x[0] - 22, bottom] : [x[1] + 22, top, w - edge, bottom]; }
   function room(b) { return Math.min(b[2] - b[0], (b[3] - b[1]) * 2.1); }   // how wide a sign fits in there
   function measure() {
-    var y = scrollY, w = innerWidth, h = tallness(), tall = w / h <= 1, head = 76, edge = w <= 760 && !tall ? 66 : 10;   // small phones on their side: stay clear of the pause button
+    var w = innerWidth, h = tallness(), tall = w / h <= 1, head = 76, edge = w <= 760 && !tall ? 66 : 10;   // small phones on their side: stay clear of the pause button
     beats.forEach(function (b, i) {
       var el = b.el, h1 = el.querySelector('h1'), words = [].slice.call(el.querySelectorAll('h1,h2,h3,p,.n,.app-badge')).filter(function (e) { return e.offsetParent; }), start = top(el.closest('.hold') || el), from = Math.min.apply(0, words.map(top)) + start - top(el);   // a section that's holding its place is measured where it started
       b.y = start + el.offsetHeight / 2; b.end = start + el.offsetHeight; b.top = from;
@@ -501,7 +501,8 @@
         b.box = !tall && room(side) > room(above) ? side : above;
       } else b.box = tall ? [10, head, w - 10, (el.querySelector('.held') ? from : from - (b.y - h / 2)) - 24] : beside(words, head, h - 12, edge);
     });
-    coverY = covers.map(function (c) { var r = c.getBoundingClientRect(); return [r.top + y, r.bottom + y]; });
+    coverY = [];                                    // neighbouring sections count as one, so nothing is drawn behind the seam between them
+    covers.forEach(function (c) { var t = top(c), b = t + c.offsetHeight, l = coverY[coverY.length - 1]; if (l && t <= l[1] + 1) l[1] = Math.max(l[1], b); else coverY.push([t, b]); });
   }
   /* How much detail the machine can keep up with. 0 is everything; 1 leaves the people out of the floor's reflection; 2 and 3 are a little softer.
      4 is properly coarse, only for machines that can't manage 14 frames a second otherwise.
@@ -645,7 +646,7 @@
     if (hidden || document.hidden) { cur = null; return; }
     if (!still) { time += dt; if (!trial) judge(easy ? gap - 17 : gap); }
 
-    var k = state(y + vh / 2), at = k.t > .5 ? k.b : k.a; chase(pose ? pose.scene : blend(k), dt);
+    var k = state(y + vh / 2), at = k.t > .5 ? k.b : k.a, fresh = handheld && !cur; chase(pose ? pose.scene : blend(k), dt);
     intro = calm.matches ? 1 : Math.min(1, intro + dt / 1.5);
     var c = cur, asp = W / (H * PAGE), wide = asp > 1, hold = ease(intro);
 
@@ -655,7 +656,7 @@
     if (at === 'many') { if (!still && time - manyAt > 1.15) { manyAt = time; do { autoCol = 1 + Math.floor(Math.random() * 21); } while (autoCol === colB); } want = autoCol; }
     if (at === 'colours') want = picked;
     if (pose) { colA = colB = pose.colour; wipe = 9; want = colB; }
-    turnTo(want); wipe = calm.matches ? 9 : wipe + dt * 3.4;
+    turnTo(want); wipe = calm.matches || fresh ? 9 : wipe + dt * 3.4;
 
     // what the screen says
     var scr = { bg: COLOURS[colB], text: name0 };
@@ -668,7 +669,7 @@
     if (at === 'wrap') scr.text = NAMES[Math.floor(time / 1.9) % NAMES.length];
     if (at === 'colours') scr.text = name1;
     if (pose) scr = { bg: COLOURS[pose.colour], text: pose.text };
-    scr.tall = pose ? false : S[at].roll > .5; var settled = show(scr, c.roll, dt, pose || calm.matches) && Math.abs(c.roll - blend(k).roll) < .004;
+    scr.tall = pose ? false : S[at].roll > .5; var settled = show(scr, c.roll, dt, pose || calm.matches || fresh) && Math.abs(c.roll - blend(k).roll) < .004;
 
     // page text over the hall: black or white, whichever reads
     var lit = c.flood > .55 && colB !== 0 && wipe > .35, col = lit ? ink(COLOURS[colB]) : '#FFFFFF';
@@ -684,9 +685,9 @@
     lean[0] += (pointer[0] - lean[0]) * Math.min(1, dt * 3); lean[1] += (pointer[1] - lean[1]) * Math.min(1, dt * 3);
     var far = wide ? Math.max(1, 1.5 / asp) : clamp(.80 / asp, 1, 2.0), sh = shift(c, wide), at3 = c.at, roll = c.roll * Math.PI / 2;
     if (!wide && c.roll > .02) far = mix(far, clamp(.66 / asp, 1.1, 1.6) , c.roll);
-    var roomy = c.box, end = beats[beats.length - 1];
+    var roomy = c.box, end = beats[beats.length - 1], here = y;
     if (!pose && k.b === 'found') {
-      if (handheld) y = document.body.offsetHeight - vh;                             // phones go straight to where it ends up                 // the footer pushes the last words up, and the sign makes room for them
+      if (end.el.classList.contains('uncover')) y = document.body.offsetHeight - vh;                             // on phones the last scene is laid out as it will end up, and uncovered (home.css, uncover)                 // the footer pushes the last words up, and the sign makes room for them
       var foot = wide ? Math.min(vh, end.end - y) - vh * .2 : Math.min(vh * .62, end.top - y - vh * .06); roomy = roomy.slice(); roomy[3] = mix(roomy[3], foot, k.a === k.b ? 1 : k.t); roomy[1] = Math.min(roomy[1], roomy[3] - 84);
     }
     var hw = HALF[0] * Math.abs(Math.cos(roll)) + HALF[1] * Math.abs(Math.sin(roll)), hh = HALF[1] * Math.abs(Math.cos(roll)) + HALF[0] * Math.abs(Math.sin(roll));
@@ -717,7 +718,7 @@
 
     if (!still || !shown) walk(still ? .001 : dt, hw);
     // the one who was being waited for: walks up as the last scene arrives, then stands and waits
-    var f = beats[beats.length - 1], g = clamp(((y + vh) - (f.y - vh * .5)) / (vh * .95), 0, 1); guest.on = c.crowd < .5 && k.b === 'found';
+    var f = beats[beats.length - 1], g = clamp(((here + vh) - (f.y - vh * .5)) / (vh * .95), 0, 1); guest.on = c.crowd < .5 && k.b === 'found';
     var gz = mix(17, 6.2, g); if (!guest.on) guest.z = 17;
     if (calm.matches) { guest.z = 6.2; guest.w = 0; }
     else if (!still) { var go = clamp((guest.z - gz) * 1.6, 0, 2.1); guest.v += clamp(go - guest.v, -2.6 * dt, 2 * dt); if (guest.v < .02) guest.v = 0; guest.z -= guest.v * dt; stride(guest, dt); guest.clock += dt / 7; }
