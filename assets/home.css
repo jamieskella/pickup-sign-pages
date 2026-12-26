@@ -2,15 +2,20 @@
 :root{--hall-ink:#fff;--hall-ink-rgb:255,255,255;--hall-bg:#060506}
 body{background:var(--black)}
 #hall,.poster{position:fixed;inset:0;width:100%;height:100lvh;z-index:0}
-/* iPhone Safari cuts anything fixed off at its bars, but lets the page itself run behind them. So there the hall belongs to the page and
-   sticks, reaching past the window at both ends: --over goes behind the clock, --under behind the address bar (hall.js reads both) */
+/* iPhone Safari cuts anything fixed or sticky off at its bars, but lets the page itself run behind them. So the hall is drawn a little taller
+   than the window (--over goes behind the clock, --under behind the address bar) and hall.js copies those two ends onto strips that belong
+   to the page. Safari tints them with the page's own colour, so --brim follows the hall. At the very top of the page nothing can sit behind
+   the clock, so there the roof fades into that colour. */
 .stage{display:contents}
+.brim{display:none}
 @supports (-webkit-touch-callout:none){
-  body{position:relative}
-  .stage{display:block;position:absolute;inset:0;pointer-events:none}
-  .stage picture{display:contents}
-  .stage>#hall,.stage .poster{--over:80px;--under:130px;position:sticky;display:block;inset:auto;top:calc(var(--over)*-1);height:calc(100lvh + var(--over) + var(--under))}
-  .stage .poster{margin:calc(var(--over)*-1) 0 calc(-100lvh - var(--over) - var(--under))}
+  :root{--brim:#141416}
+  html,body.home{background:var(--brim)}
+  .covered,.covered body.home{background:var(--flat,var(--black))}
+  .stage{display:block;position:absolute;inset:0;overflow:clip;pointer-events:none}
+  .stage>#hall{--over:70px;--under:70px;top:calc(var(--over)*-1);bottom:auto;height:calc(100lvh + var(--over) + var(--under))}
+  .stage .brim{display:block;position:absolute;top:0;inset-inline:0;width:100%;z-index:0}
+  .stage::after{content:'';position:absolute;top:0;inset-inline:0;height:120px;z-index:0;background:linear-gradient(var(--brim),transparent)}
 }
 #hall{opacity:0;transition:opacity .5s}
 .hall-on #hall{opacity:1}

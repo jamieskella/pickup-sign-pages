@@ -518,8 +518,22 @@
     OVER = parseFloat(css.getPropertyValue('--over')) || 0; UNDER = parseFloat(css.getPropertyValue('--under')) || 0; PAGE = Math.max(.2, 1 - (OVER + UNDER) / Math.max(1, h));
     W = Math.max(1, Math.round(w * d)); H = Math.max(1, Math.round(h * d));
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-    measure();
+    measure(); trim();
   }
+
+  /* The strips behind iPhone Safari's bars: [canvas, its pen, where it sits in the window, how tall]. Safari blurs what's there, so they're small. */
+  var brims = [], LAP = 24;
+  function trim() {
+    if (!OVER) return;
+    if (!brims.length) brims = [0, 1].map(function () { var c = document.createElement('canvas'); c.className = 'brim'; canvas.parentNode.insertBefore(c, canvas); return [c, c.getContext('2d'), 0, 0]; });
+    brims.forEach(function (b, i) {
+      b[2] = i ? innerHeight - LAP : -OVER; b[3] = i ? boxH - OVER - b[2] : OVER + LAP;
+      b[0].width = Math.ceil(boxW / 3); b[0].height = Math.ceil(b[3] / 3); b[0].style.height = b[3] + 'px';
+    });
+    follow();
+  }
+  function follow() { brims.forEach(function (b) { b[0].style.transform = 'translateY(' + (scrollY + b[2]) + 'px)'; }); }
+  function copy() { brims.forEach(function (b) { var k = H / boxH; b[1].drawImage(canvas, 0, (b[2] + OVER) * k, W, b[3] * k, 0, 0, b[0].width, b[0].height); }); }
 
   /* ---------- colour changes spread outwards from the phone ---------- */
   var colA = 0, colB = 0, wipe = 9, picked = YELLOW, autoCol = YELLOW, manyAt = 0;
@@ -630,7 +644,8 @@
     // page text over the hall: black or white, whichever reads
     var lit = c.flood > .55 && colB !== 0 && wipe > .35, col = lit ? ink(COLOURS[colB]) : '#FFFFFF';
     if (root.dataset.ink !== col) { root.dataset.ink = col; root.style.setProperty('--hall-ink', col); root.style.setProperty('--hall-ink-rgb', col === '#000000' ? '0,0,0' : '255,255,255'); }
-    if (root.style.getPropertyValue('--hall-bg') !== (lit ? COLOURS[colB] : '#060506')) root.style.setProperty('--hall-bg', lit ? COLOURS[colB] : '#060506');
+    var under = lit ? COLOURS[colB] : '#060506';
+    if (root.style.getPropertyValue('--hall-bg') !== under) { root.style.setProperty('--hall-bg', under); root.style.setProperty('--brim', lit ? under : '#141416'); }
 
     // camera
     lean[0] += (pointer[0] - lean[0]) * Math.min(1, dt * 3); lean[1] += (pointer[1] - lean[1]) * Math.min(1, dt * 3);
@@ -734,13 +749,14 @@
     gl.bindVertexArray(null);
 
     if (!shown) { shown = true; root.classList.add('hall-on'); }
+    copy();
     dirty = false;
     if (!still || !settled) wake();
   }
   var lastU;
   function wake() { if (!raf) raf = requestAnimationFrame(frame); }
 
-  addEventListener('scroll', wake, { passive: true });
+  addEventListener('scroll', function () { follow(); wake(); }, { passive: true });
   addEventListener('resize', function () { size(); wake(); });
   document.addEventListener('visibilitychange', wake);
   // Safari can run this before the styles arrive, when the canvas is still 300 by 150, so its size is followed rather than read once

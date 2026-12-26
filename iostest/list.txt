@@ -1,11 +1,7 @@
-sticky0 6 iostest/?v=sticky
-sticky300 6 iostest/?v=sticky&s=300
-stickyc0 6 iostest/?v=sticky&c=1
-abs0 6 iostest/?v=abs&t=200
-abs300 6 iostest/?v=abs&t=200&s=300
-fixed0 6 iostest/?v=fixed
 hero 45 iostest/home.html
-hero-b 5 iostest/home.html?s=.03
-half 40 iostest/home.html?s=.5
-show 40 iostest/home.html?s=3
-wrap 40 iostest/home.html?s=5.9
+half 35 iostest/home.html?s=.5
+show 35 iostest/home.html?s=3
+wrap 35 iostest/home.html?s=5.9
+off 35 iostest/home.html?s=7
+flat 30 iostest/home.html?s=13
+flat2 20 iostest/home.html?s=16.5
