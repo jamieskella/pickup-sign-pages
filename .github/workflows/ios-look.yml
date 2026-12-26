@@ -1,4 +1,5 @@
 name: Temporary iPhone Safari look
+concurrency: { group: ios-look, cancel-in-progress: true }
 on:
   push:
     branches: [claude/project-thread-dj57o5]
@@ -28,8 +29,6 @@ jobs:
           while read -r name wait url; do
             case "$name" in ''|\#*) continue;; esac
             xcrun simctl openurl $ID "http://localhost:8080/$url" || true; sleep $wait
-            xcrun simctl io $ID screenshot --type=jpeg shots/$name.jpg || true
+            xcrun simctl io $ID screenshot --type=png shots/$name.png || true
+            sips -Z 1000 -s format jpeg -s formatOptions 60 shots/$name.png --out shots/$name.jpg >/dev/null && echo "SHOT $name $(base64 -i shots/$name.jpg | tr -d "\n")"
           done < iostest/list.txt
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "shots-${{ matrix.os }}", path: shots }
