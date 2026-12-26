@@ -522,9 +522,10 @@
   }
 
   /* The strips behind iPhone Safari's bars: [canvas, its pen, where it sits in the window, how tall]. Safari softens what's there, so they can be coarser. */
-  var brims = [], LAP = 24;
+  var brims = [], LAP = 24, long = 0;
   function trim() {
     if (!OVER) return;
+    long = document.body.offsetHeight;
     if (!brims.length) brims = [0, 1].map(function () { var c = document.createElement('canvas'); c.className = 'brim'; canvas.parentNode.insertBefore(c, canvas); return [c, c.getContext('2d'), 0, 0]; });
     brims.forEach(function (b, i) {
       b[2] = i ? innerHeight - LAP : -OVER; b[3] = i ? boxH - OVER - b[2] : OVER + LAP;
@@ -532,7 +533,7 @@
     });
     follow();
   }
-  function follow() { brims.forEach(function (b) { b[0].style.transform = 'translateY(' + (scrollY + b[2]) + 'px)'; }); }
+  function follow() { brims.forEach(function (b) { b[0].style.transform = 'translateY(' + Math.min(scrollY + b[2], long - b[3]) + 'px)'; }); }   // never past the end, or the page would get longer
   function copy() { brims.forEach(function (b) { var k = H / boxH; b[1].drawImage(canvas, 0, (b[2] + OVER) * k, W, b[3] * k, 0, 0, b[0].width, b[0].height); }); }
 
   /* ---------- colour changes spread outwards from the phone ---------- */
@@ -760,7 +761,7 @@
   addEventListener('resize', function () { size(); wake(); });
   document.addEventListener('visibilitychange', wake);
   // Safari can run this before the styles arrive, when the canvas is still 300 by 150, so its size is followed rather than read once
-  function fit() { if (canvas.clientWidth !== boxW || canvas.clientHeight !== boxH) size(); else measure(); wake(); }
+  function fit() { if (canvas.clientWidth !== boxW || canvas.clientHeight !== boxH) size(); else { measure(); trim(); } wake(); }
   if ('ResizeObserver' in window) { var watch = new ResizeObserver(fit); watch.observe(document.body); watch.observe(canvas); }
   addEventListener('load', fit); addEventListener('pageshow', fit);
   if (matchMedia('(hover: hover)').matches) {

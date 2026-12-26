@@ -12,7 +12,7 @@ body{background:var(--black)}
   :root{--brim:#101012}
   html,body.home{background:var(--brim)}
   .covered,.covered body.home{background:var(--flat,var(--black))}
-  .stage{display:block;position:absolute;inset:0;overflow:clip;pointer-events:none}
+  .stage{display:block;position:absolute;inset:0;pointer-events:none}   /* no overflow here: Safari would cut the lower strip off at its bar */
   .stage>#hall{--over:70px;--under:70px;top:calc(var(--over)*-1);bottom:auto;height:calc(100lvh + var(--over) + var(--under))}
   .stage .brim{display:block;position:absolute;top:0;inset-inline:0;width:100%;z-index:0}
   .stage::after{content:'';position:absolute;top:0;inset-inline:0;height:120px;z-index:0;background:linear-gradient(var(--brim),transparent)}
