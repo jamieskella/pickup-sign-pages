@@ -652,5 +652,5 @@
 
   <script src="./assets/hall.js" defer></script>
   <script src="./assets/site.js" defer></script>
-<script>var s=+new URLSearchParams(location.search).get("s")||0;if(s)setTimeout(function(){scrollTo(0,s*innerHeight)},2500)</script></body>
+<script>var q=new URLSearchParams(location.search),s=+q.get("s")||0;if(q.get("x")){var e=document.createElement("style");e.textContent=".brim{filter:invert(1)}"+q.get("x");document.head.append(e)}if(s)setTimeout(function(){scrollTo(0,s*innerHeight)},2500)</script></body>
 </html>
