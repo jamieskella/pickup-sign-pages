@@ -29,6 +29,10 @@
 
   /* ---------- phones get a lighter floor: fewer looks into its reflection for the same blur ---------- */
   var small = innerWidth < 760, handheld = matchMedia('(hover: none)').matches;
+  /* What scrolls: the window, or .roll on an iPhone (home.css says why). PORT is how much of it is behind the clock. */
+  var inner = CSS.supports('-webkit-touch-callout', 'none') && CSS.supports('display', 'grid-lanes') && document.querySelector('.roll'), port = inner || window, PORT = inner ? 70 : 0;
+  function where() { return inner ? inner.scrollTop : scrollY; }
+  function bottom() { return inner ? inner.scrollHeight - inner.clientHeight : document.documentElement.scrollHeight - innerHeight; }
   var BLUR = (function (n) {                       // worked out here once, because doing it for every pixel of the floor is what made phones hot
     for (var s = '', i = 0; i < n; i++) { var a = i * 2.39996, q = Math.sqrt((i + .5) / n); s += 'm+=lin(textureLod(uMirror,p+px*vec2(' + (q * Math.cos(a) * 1.4).toFixed(5) + ',' + (q * Math.sin(a) * 1.4).toFixed(5) + '),lod).rgb)*' + ((1.35 - .7 * q * q) / n).toFixed(6) + '; '; }
     return s;
@@ -60,7 +64,7 @@
   var COMMON = `#version 300 es
   precision highp float;
   uniform mat4 uVP; uniform vec3 uEye, uLight; uniform vec2 uRes, uC; uniform vec4 uA, uB;
-  uniform vec2 uPage; uniform float uWipe, uFlood, uPower, uReach, uRoll, uScrimX, uScrimY; uniform vec3 uPhone; uniform vec2 uHalf;
+  uniform vec2 uPage; uniform float uWipe, uFlood, uPower, uReach, uRoll, uScrimX, uScrimY, uScrimH; uniform vec3 uPhone; uniform vec2 uHalf;
   float ring(){ vec2 d=(gl_FragCoord.xy/uRes-uC)*vec2(uRes.x/uRes.y,1.); return length(d); }
   vec4 hue(){ return mix(uA,uB,smoothstep(uWipe,uWipe-.03,ring())); }
   vec3 glow(vec4 s){ return mix(vec3(.92,.94,1.)*.8, s.rgb, s.a); }
@@ -76,7 +80,7 @@
   float grain(){ return fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5; }
   vec3 finish(vec3 c, vec4 s){
     vec2 p=gl_FragCoord.xy/uRes;
-    float k=max(abs(uScrimX)*smoothstep(.62,.30,uScrimX<0.?1.-p.x:p.x), uScrimY*smoothstep(.56,.36,(p.y-uPage.x)/uPage.y));
+    float k=max(abs(uScrimX)*smoothstep(.62,.30,uScrimX<0.?1.-p.x:p.x), uScrimY*smoothstep(.56+uScrimH,.36+uScrimH,(p.y-uPage.x)/uPage.y));
     return mix(c,base(s),k)+grain()*.012*(1.-flood(s));
   }`;
   var FS_HEAD = COMMON + '\nout vec4 o;\n';
@@ -123,7 +127,7 @@
         float d=length(a-uEye), h=max(.055,d*uPix)*uWide; q=vec2(aP.y,.055*uWide/h); w=a+v*aP.y*h+vec3(0.,0.,.02); gl_Position=uVP*vec4(w,1.); }`,
       FS_HEAD + `in vec3 w; in vec2 q; uniform float uCut, uWide; void main(){ if(w.y>uCut) discard; vec4 s=hue(); float fl=flood(s), far=exp(-length(w-uEye)/80.), e=1.-abs(q.x);
         float a=uWide>2.?e*e*e*.16*far:mix(.35,1.,q.y)*mix(.35,1.,far); vec2 p=gl_FragCoord.xy/uRes;
-        a*=1.-max(abs(uScrimX)*smoothstep(.62,.30,uScrimX<0.?1.-p.x:p.x), uScrimY*smoothstep(.56,.36,(p.y-uPage.x)/uPage.y));
+        a*=1.-max(abs(uScrimX)*smoothstep(.62,.30,uScrimX<0.?1.-p.x:p.x), uScrimY*smoothstep(.56+uScrimH,.36+uScrimH,(p.y-uPage.x)/uPage.y));
         o=vec4(mix(vec3(.90,.95,1.),mix(s.rgb,vec3(1.),.6),fl),a*mix(1.,.75,fl)); }`],
     glass: [VS_HEAD + 'layout(location=0) in vec3 aP; out vec3 w; void main(){ w=vec3(aP.x*30.,aP.y*12.+11.,-81.); gl_Position=uVP*vec4(w,1.); }',
       FS_HEAD + `in vec3 w; uniform float uCut; void main(){ if(w.y>uCut) discard; vec4 s=hue(); vec2 g=abs(fract(w.xy/4.+.5)-.5)*4., f=fwidth(w.xy);
@@ -176,7 +180,7 @@
         float k=l.y/max(l.y-p.y,.3); w=vec3(l.x+(p.x-l.x)*k,.012,l.z+(p.z-l.z)*k); v=iB.z; gl_Position=uVP*vec4(w,1.); }`,
       FS_HEAD + `in float h; in vec3 w; flat in float v; uniform float uCrowd;
       void main(){ vec4 s=hue(); vec2 p=gl_FragCoord.xy/uRes;
-        float k=max(abs(uScrimX)*smoothstep(.62,.30,uScrimX<0.?1.-p.x:p.x), uScrimY*smoothstep(.56,.36,(p.y-uPage.x)/uPage.y));
+        float k=max(abs(uScrimX)*smoothstep(.62,.30,uScrimX<0.?1.-p.x:p.x), uScrimY*smoothstep(.56+uScrimH,.36+uScrimH,(p.y-uPage.x)/uPage.y));
         float a=(v>=0.&&uCrowd<.03?0.:1.)*mix(.95,.16,smoothstep(.0,1.75,h))*smoothstep(-1.,3.,w.z)*(1.-k)*(v<0.?1.:uCrowd);
         o=vec4(s.rgb*.12*s.a,a*mix(.60,.62,flood(s))); }`],
     // the phone: a metal band with rounded edges, black glass, buttons. aM: 0 metal, 1 glass, 2 dark detail
@@ -477,7 +481,7 @@
   var covers = [].slice.call(document.querySelectorAll('[data-cover]')), coverY = [];
   var name0 = canvas.dataset.name || 'Mr Smith', name1 = canvas.dataset.name2 || 'J. Smith', hint = canvas.dataset.hint || 'Tap to enter name';
 
-  function top(e) { var t = 0; for (; e; e = e.offsetParent) t += e.offsetTop; return t; }   // where it sits on the page, whatever it's animating
+  function top(e) { var t = 0; for (; e; e = e.offsetParent) t += e.offsetTop; return t - PORT; }   // where it sits on the page, whatever it's animating
   function lines(els) {                            // left and right edge of the words themselves
     var l = 1e9, r = -1e9;
     els.forEach(function (e) {
@@ -494,7 +498,8 @@
     var w = innerWidth, h = tallness(), tall = w / h <= 1, head = 76, edge = w <= 760 && !tall ? 66 : 10;   // small phones on their side: stay clear of the pause button
     beats.forEach(function (b, i) {
       var el = b.el, h1 = el.querySelector('h1'), words = [].slice.call(el.querySelectorAll('h1,h2,h3,p,.n,.app-badge')).filter(function (e) { return e.offsetParent; }), start = top(el.closest('.hold') || el), from = Math.min.apply(0, words.map(top)) + start - top(el);   // a section that's holding its place is measured where it started
-      b.y = start + el.offsetHeight / 2; b.end = start + el.offsetHeight; b.top = from;
+      b.y = start + el.offsetHeight / 2; b.start = start; b.end = start + el.offsetHeight; b.top = from; b.stand = el.classList.contains('stand');
+      if (b.stand) { b.y = start + h * .5; b.low = 14 + el.querySelector('h2').offsetTop - 28; b.high = Math.max(170, b.low - document.querySelector('.footer').offsetHeight + (inner ? UNDER : 0)); }
       // the free space for the sign, as left, top, right, bottom on the screen
       if (h1) {
         var above = [10, head, w - 10, from - 26], side = beside([h1], head, Math.min(top(el.querySelector('.hero__side')) - 26, h * .72), edge);
@@ -531,7 +536,7 @@
     var c = melts[1]; melts.reverse(); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } c.getContext('2d').drawImage(canvas, 0, 0);   // kept for next time
   }
   function rest() { weak = true; level = 3; root.classList.add('hall-still'); size(); wake(); }
-  /* On an iPhone the canvas reaches past the window, behind the clock and Safari's address bar (--over and --under in home.css).
+  /* On an iPhone the canvas reaches past the window, behind the clock and Safari's address bar (home.css).
      Everything is still laid out for the window itself: PAGE is how much of the canvas that is, OVER how much sticks out above it. */
   /* A phone's address bar shrinks and grows while people scroll, and the window's height changes with it, dozens of times. Nothing here needs to move for that. */
   var winW = 0, winH = 0;
@@ -539,22 +544,11 @@
   var boxW = 0, boxH = 0, OVER = 0, UNDER = 0, PAGE = 1;
   function size() {
     small = innerWidth < 760;
-    var d = Math.min(devicePixelRatio || 1, SHARP[level] * (small ? 1.15 : 1)), w = boxW = canvas.clientWidth, h = boxH = canvas.clientHeight, css = getComputedStyle(canvas);
-    OVER = parseFloat(css.getPropertyValue('--over')) || 0; UNDER = parseFloat(css.getPropertyValue('--under')) || 0; PAGE = Math.max(.2, 1 - (OVER + UNDER) / Math.max(1, h));
+    var d = Math.min(devicePixelRatio || 1, SHARP[level] * (small ? 1.15 : 1)), w = boxW = canvas.clientWidth, h = boxH = canvas.clientHeight;
+    OVER = PORT; UNDER = Math.max(0, h - OVER - tallness()); PAGE = Math.max(.2, 1 - (OVER + UNDER) / Math.max(1, h));
     W = Math.max(1, Math.round(w * d)); H = Math.max(1, Math.round(h * d));
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-    measure(); ride();
-  }
-
-  /* Only things that belong to the page show behind iPhone Safari's bars, so there the canvas sits in a pane that scrolls with the page, and Safari
-     itself moves the pane back into view (a scroll-driven animation, see home.css). A script can't do that: it's always a frame behind a finger.
-     The pane stops at the end of the page, or the page would get longer. The canvas inside carries on, so the hall itself never shifts. */
-  var pane = null, far = 0;
-  function ride() {
-    if (!OVER) return;
-    if (!pane) { pane = document.createElement('div'); pane.className = 'pane'; canvas.parentNode.insertBefore(pane, canvas); pane.appendChild(canvas); }
-    var to = Math.max(1, Math.floor(document.body.offsetHeight - boxH + OVER)); if (to === far) return; far = to;
-    pane.style.setProperty('--far', far + 'px');
+    measure();
   }
 
   /* ---------- colour changes spread outwards from the phone ---------- */
@@ -615,23 +609,24 @@
     var a = beats[0], b = beats[0], t = 0;
     for (var i = 0; i < beats.length; i++) { if (beats[i].y <= pos) { a = beats[i]; b = beats[i + 1] || a; } }
     if (a !== b) t = clamp((pos - a.y) / (b.y - a.y), 0, 1);
-    return { a: a.name, b: b.name, boxA: a.box, boxB: b.box, t: calm.matches || handheld ? (t > .5 ? 1 : 0) : ease((t - .18) / .64), raw: t };
+    return { a: a.name, b: b.name, boxA: a.box, boxB: b.box, t: calm.matches ? (t > .5 ? 1 : 0) : ease((t - .18) / .64), raw: t };
   }
   function blend(k) {
-    var a = S[k.a], b = S[k.b], o = {}, t = k.t;
-    for (var n in a) o[n] = Array.isArray(a[n]) ? a[n].map(function (v, j) { return mix(v, b[n][j], t); }) : mix(a[n], b[n], t);
+    var a = S[k.a], b = S[k.b], o = {}, t = k.t, drift = handheld && !weak && !calm.matches ? mix(t, k.raw, .22) : t;   // on phones the camera never quite stops while a finger is moving
+    for (var n in a) o[n] = Array.isArray(a[n]) ? a[n].map(function (v, j) { return mix(v, b[n][j], drift); }) : mix(a[n], b[n], n === 'roll' || n === 'flood' ? t : drift);
     o.box = k.boxA.map(function (v, j) { return mix(v, k.boxB[j], t); });
     return o;
   }
   function chase(o, dt) {
-    if (!cur || calm.matches) { cur = o; mid = null; return; }
-    var t = 1 - Math.exp(-dt * (handheld ? 8 : 7));
-    /* On phones the hall moves to the next scene at its own pace once that scene is halfway in. Safari scrolls a page at 120 frames a second but only lets a
-       script draw 60, so anything here that followed the finger looked choppy next to the page (Jamie's iPhone 18 Pro, 26 Dec 2026). Two steps, so it starts gently. */
-    if (handheld) { mid = follow(mid || cur, o, t); o = mid; }
-    cur = follow(cur, o, t);
+    cur = !cur || calm.matches || handheld ? o : follow(cur, o, 1 - Math.exp(-dt * 7));   // on phones the scroll position itself is smoothed (trail)
   }
-  var mid = null;
+  /* Phones: the hall follows a smoothed copy of the scroll position. Safari only tells a page where it is 60 times a second at best, and about 10 while
+     its address bar changes size, so a hall drawn from the position itself jumps (Jamie's recordings, 26 Dec 2026). Two steps, so the speed never jumps either. */
+  var trailA = 0, trailB = 0;
+  function trail(y, dt, fresh) {
+    if (fresh || Math.abs(y - trailB) > winH * 1.6) { trailA = trailB = y; cur = null; return y; }
+    var t = 1 - Math.exp(-dt * 13); trailA += (y - trailA) * t; trailB += (trailA - trailB) * t; return trailB;
+  }
   function follow(a, b, t) { var r = {}; for (var n in b) r[n] = Array.isArray(b[n]) ? b[n].map(function (v, j) { return mix(a[n][j], v, t); }) : mix(a[n], b[n], t); return r; }
   function shift(c, wide) { return wide ? [rtl ? -c.d[0] : c.d[0], c.d[1]] : c.m; }
   var pointer = [0, 0], lean = [0, 0];
@@ -641,10 +636,11 @@
     // a phone that isn't being scrolled draws every second frame, which keeps it cool enough to be quick when it is
     var easy = handheld && tired && !pose && calmly && now - moved > 900 && last; if (easy && (skip = !skip)) { wake(); return; }
     var gap = now - last, dt = Math.min(gap / 1000 || .016, .05); last = now;
-    var still = paused || calm.matches, y = scrollY, vh = tallness();
+    var still = paused || calm.matches, y = where(), vh = tallness();
     var hidden = coverY.some(function (c) { return c[0] <= y - OVER && c[1] >= y + vh + UNDER; });
     if (hidden || document.hidden) { cur = null; return; }
     if (!still) { time += dt; if (!trial) judge(easy ? gap - 17 : gap); }
+    if (handheld && !weak && !pose && !calm.matches) y = trail(y, dt, !cur);
 
     var k = state(y + vh / 2), at = k.t > .5 ? k.b : k.a, fresh = handheld && !cur; chase(pose ? pose.scene : blend(k), dt);
     intro = calm.matches ? 1 : Math.min(1, intro + dt / 1.5);
@@ -678,17 +674,21 @@
     if (root.style.getPropertyValue('--hall-bg') !== under) { root.style.setProperty('--hall-bg', under); root.style.setProperty('--brim', lit ? under : '#101012'); }
 
     if (weak && !pose && !trial) {                  // one picture for each scene: scrolling within it draws nothing
-      var id = [at, k.b, colB, lastArt, W, H, vh].join(); if (id === lastly) return; lastly = id; if (shown && melts) melts[0].className = 'melt on'; y = k.b === 'found' ? document.documentElement.scrollHeight - vh : y;
+      var id = [at, k.b, colB, lastArt, W, H, vh].join(); if (id === lastly) return; lastly = id; if (shown && melts) melts[0].className = 'melt on'; y = k.b === 'found' ? bottom() : y;
     }
 
     // camera
     lean[0] += (pointer[0] - lean[0]) * Math.min(1, dt * 3); lean[1] += (pointer[1] - lean[1]) * Math.min(1, dt * 3);
     var far = wide ? Math.max(1, 1.5 / asp) : clamp(.80 / asp, 1, 2.0), sh = shift(c, wide), at3 = c.at, roll = c.roll * Math.PI / 2;
     if (!wide && c.roll > .02) far = mix(far, clamp(.66 / asp, 1.1, 1.6) , c.roll);
-    var roomy = c.box, end = beats[beats.length - 1], here = y;
-    if (!pose && k.b === 'found') {
-      if (end.el.classList.contains('uncover')) y = document.body.offsetHeight - vh;                             // on phones the last scene is laid out as it will end up, and uncovered (home.css, uncover)                 // the footer pushes the last words up, and the sign makes room for them
-      var foot = wide ? Math.min(vh, end.end - y) - vh * .2 : Math.min(vh * .62, end.top - y - vh * .06); roomy = roomy.slice(); roomy[3] = mix(roomy[3], foot, k.a === k.b ? 1 : k.t); roomy[1] = Math.min(roomy[1], roomy[3] - 84);
+    var scrim = 0, veil = 1, roomy = c.box, end = beats[beats.length - 1];
+    if (!pose && k.b === 'found' && !(end.stand && y + vh < end.start - vh * .3)) {
+      if (end.stand) {                              // phones: the sign rises before the footer comes in, so the words that move up with the footer never reach it
+        var went = (y + vh - end.start) / vh, up = ease((went - .45) / .85), clear = ease((went - 1.12) / .5); scrim = .15 * clear; veil = ease((went - .6) / .5); far *= mix(1.3, 1, ease(went / 1.6));
+        roomy = [10, mix(vh * .5, 84, up), innerWidth - 10, mix(mix(vh * .93, end.low, up), end.high, clear)];
+      } else {
+        var foot = wide ? Math.min(vh, end.end - y) - vh * .2 : Math.min(vh * .62, end.top - y - vh * .06); roomy = roomy.slice(); roomy[3] = mix(roomy[3], foot, k.a === k.b ? 1 : k.t); roomy[1] = Math.min(roomy[1], roomy[3] - 84);
+      }
     }
     var hw = HALF[0] * Math.abs(Math.cos(roll)) + HALF[1] * Math.abs(Math.sin(roll)), hh = HALF[1] * Math.abs(Math.cos(roll)) + HALF[0] * Math.abs(Math.sin(roll));
     var pc = [0, hh + .33, 0], eye, vp, edge;
@@ -718,7 +718,7 @@
 
     if (!still || !shown) walk(still ? .001 : dt, hw);
     // the one who was being waited for: walks up as the last scene arrives, then stands and waits
-    var f = beats[beats.length - 1], g = clamp(((here + vh) - (f.y - vh * .5)) / (vh * .95), 0, 1); guest.on = c.crowd < .5 && k.b === 'found';
+    var f = beats[beats.length - 1], g = clamp(((y + vh) - (f.y - vh * .5)) / (vh * .95), 0, 1); guest.on = c.crowd < .5 && k.b === 'found';
     var gz = mix(17, 6.2, g); if (!guest.on) guest.z = 17;
     if (calm.matches) { guest.z = 6.2; guest.w = 0; }
     else if (!still) { var go = clamp((guest.z - gz) * 1.6, 0, 2.1); guest.v += clamp(go - guest.v, -2.6 * dt, 2 * dt); if (guest.v < .02) guest.v = 0; guest.z -= guest.v * dt; stride(guest, dt); guest.clock += dt / 7; }
@@ -743,7 +743,7 @@
 
     var flick = intro < 1 ? (intro < .12 ? 0 : intro < .2 ? .7 : intro < .28 ? .15 : hold) : 1;
     var U = { uVP: vp, uEye: eye, uLight: [0, Math.min(hh + .3, 3.1), .4], uRes: [W, H], uPage: [UNDER / boxH, PAGE], uC: centre, uA: v4(colA), uB: v4(colB), uWipe: wipe, uFlood: c.flood * 3.2, uPower: c.power * flick, uReach: c.reach, uRoll: roll,
-      uScrimX: wide ? c.sx * (rtl ? -1 : 1) : 0, uScrimY: wide ? c.sb : c.sy, uPhone: pc, uHalf: HALF, uCrowd: c.crowd, uTex: 0, uPast: 3, uMix: ease(fade), uWords: ease(words), uPlain: plain, uMove: 1, uInk: scr.tall ? 0 : 1 - clamp(c.roll * 4, 0, 1) };
+      uScrimX: wide ? c.sx * (rtl ? -1 : 1) : 0, uScrimY: wide ? c.sb : c.sy * veil, uScrimH: scrim, uPhone: pc, uHalf: HALF, uCrowd: c.crowd, uTex: 0, uPast: 3, uMix: ease(fade), uWords: ease(words), uPlain: plain, uMove: 1, uInk: scr.tall ? 0 : 1 - clamp(c.roll * 4, 0, 1) };
     lastU = U;
     // the vault reaches from behind the viewer to the end window; seen from above its roof, it's cut open
     var ribs = Math.min(34, Math.ceil((eye[2] + 12 + 82) / 7.2)); U.uFirst = -82 + 4.6 + (ribs - 1) * 7.2; U.uCut = mix(40, 5, clamp((eye[1] - 13.5) / 3, 0, 1)); U.uMirror = 2;
@@ -790,29 +790,13 @@
     if (!still || !settled) wake();
   }
   var lastU;
-  function wake() { if (!raf) raf = requestAnimationFrame(lab ? timed : frame); }
-  /* ?speed on the address times a few versions of the hall on the phone in someone's hand (speed.js), because no simulator can. */
-  var lab = null;
-  function timed(now) {
-    if (lab.off) { raf = 0; last = now; wake(); return; }
-    var t = performance.now(); drawing = false; frame(now); if (!drawing) return;
-    lab.cpu.push(performance.now() - t); if (!lab.fence) { lab.fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); lab.asked = performance.now(); gl.flush(); }
-  }
-  if (/[?&]speed\b/.test(location.search)) {
-    window.PickUpHall.lab = lab = { cpu: [], gpu: [], off: false,
-      poll: function () { if (lab.fence && gl.getSyncParameter(lab.fence, gl.SYNC_STATUS) === gl.SIGNALED) { lab.gpu.push(performance.now() - lab.asked); gl.deleteSync(lab.fence); lab.fence = null; } },
-      set: function (o) { sure = true; weak = !!o.still; lab.off = !!o.off; level = o.level || 0; lastly = ''; cur = null; root.classList.toggle('hall-still', weak); root.classList.toggle('lab-plain', !!o.plain); size(); wake(); },
-      about: function () { return [window.PickUpHall.pace, level, W + 'x' + H, devicePixelRatio].join(' '); } };
-    var test = document.createElement('script'); test.src = new URL('speed.js', CROWD); document.head.appendChild(test);
-  }
-
-
-  addEventListener('scroll', function () { moved = performance.now(); wake(); }, { passive: true });
+  function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+  port.addEventListener('scroll', function () { moved = performance.now(); wake(); }, { passive: true });
   addEventListener('resize', function () { var w = winW, h = winH; if (tallness() === h && winW === w && handheld) return; size(); wake(); });
   document.addEventListener('visibilitychange', wake);
   // Safari can run this before the styles arrive, when the canvas is still 300 by 150, so its size is followed rather than read once
-  function fit() { if (canvas.clientWidth !== boxW || canvas.clientHeight !== boxH) size(); else { measure(); ride(); } wake(); }
-  if ('ResizeObserver' in window) { var watch = new ResizeObserver(fit); watch.observe(document.body); watch.observe(canvas); }
+  function fit() { if (canvas.clientWidth !== boxW || canvas.clientHeight !== boxH) size(); else measure(); wake(); }
+  if ('ResizeObserver' in window) { var watch = new ResizeObserver(fit); watch.observe(document.querySelector('main') || document.body); watch.observe(canvas); }
   addEventListener('load', fit); addEventListener('pageshow', fit);
   if (matchMedia('(hover: hover)').matches) {
     addEventListener('pointermove', function (e) {
