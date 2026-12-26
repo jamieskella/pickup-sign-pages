@@ -10,8 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-27]
-    runs-on: ${{ matrix.os }}
+        part: [1, 2, 3, 4]
+    runs-on: macos-26
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -31,4 +31,4 @@ jobs:
             xcrun simctl openurl $ID "http://localhost:8080/$url" </dev/null || true; sleep $wait
             xcrun simctl io $ID screenshot --type=png shots/$name.png </dev/null || true
             sips -Z 1000 -s format jpeg -s formatOptions 60 shots/$name.png --out shots/$name.jpg >/dev/null && echo "SHOT $name $(base64 -i shots/$name.jpg | tr -d "\n")"
-          done < iostest/list.txt
+          done < iostest/list${{ matrix.part }}.txt

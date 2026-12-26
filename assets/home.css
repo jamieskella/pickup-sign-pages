@@ -9,7 +9,7 @@ body{background:var(--black)}
 .stage{display:contents}
 .brim{display:none}
 @supports (-webkit-touch-callout:none){
-  :root{--brim:#141416}
+  :root{--brim:#101012}
   html,body.home{background:var(--brim)}
   .covered,.covered body.home{background:var(--flat,var(--black))}
   .stage{display:block;position:absolute;inset:0;overflow:clip;pointer-events:none}
@@ -170,4 +170,13 @@ main,.footer{transition:opacity .4s}
   .beat h2{font-size:21px;margin-bottom:12px}
   .beat h3{font-size:min(calc(var(--fit)*1.1vw),13svh)}
   .beat p{font-size:16px;margin-top:10px}
+}
+/* iPhone Safari paints a plain colour over whatever is behind its bars when something wide and pinned touches that edge, so nothing pinned does */
+@supports (-webkit-touch-callout:none){
+  .words.held{top:14px;min-height:calc(100svh - 28px)}
+  @media(max-width:760px){
+    .hero>.words.held{padding-bottom:12px}
+    .quote{width:86%}
+    .quote p{font-size:min(calc(var(--qm)*.93vw),calc(var(--qm)*.5svh))}
+  }
 }

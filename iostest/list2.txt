@@ -1,0 +1,2 @@
+open 45 iostest/home.html?s=1
+off 30 iostest/home.html?s=7

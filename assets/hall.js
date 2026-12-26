@@ -521,14 +521,14 @@
     measure(); trim();
   }
 
-  /* The strips behind iPhone Safari's bars: [canvas, its pen, where it sits in the window, how tall]. Safari blurs what's there, so they're small. */
+  /* The strips behind iPhone Safari's bars: [canvas, its pen, where it sits in the window, how tall]. Safari softens what's there, so they can be coarser. */
   var brims = [], LAP = 24;
   function trim() {
     if (!OVER) return;
     if (!brims.length) brims = [0, 1].map(function () { var c = document.createElement('canvas'); c.className = 'brim'; canvas.parentNode.insertBefore(c, canvas); return [c, c.getContext('2d'), 0, 0]; });
     brims.forEach(function (b, i) {
       b[2] = i ? innerHeight - LAP : -OVER; b[3] = i ? boxH - OVER - b[2] : OVER + LAP;
-      b[0].width = Math.ceil(boxW / 3); b[0].height = Math.ceil(b[3] / 3); b[0].style.height = b[3] + 'px';
+      b[0].width = Math.ceil(boxW * 1.25); b[0].height = Math.ceil(b[3] * 1.25); b[0].style.height = b[3] + 'px';
     });
     follow();
   }
@@ -645,7 +645,7 @@
     var lit = c.flood > .55 && colB !== 0 && wipe > .35, col = lit ? ink(COLOURS[colB]) : '#FFFFFF';
     if (root.dataset.ink !== col) { root.dataset.ink = col; root.style.setProperty('--hall-ink', col); root.style.setProperty('--hall-ink-rgb', col === '#000000' ? '0,0,0' : '255,255,255'); }
     var under = lit ? COLOURS[colB] : '#060506';
-    if (root.style.getPropertyValue('--hall-bg') !== under) { root.style.setProperty('--hall-bg', under); root.style.setProperty('--brim', lit ? under : '#141416'); }
+    if (root.style.getPropertyValue('--hall-bg') !== under) { root.style.setProperty('--hall-bg', under); root.style.setProperty('--brim', lit ? under : '#101012'); }
 
     // camera
     lean[0] += (pointer[0] - lean[0]) * Math.min(1, dt * 3); lean[1] += (pointer[1] - lean[1]) * Math.min(1, dt * 3);
