@@ -20,8 +20,14 @@ body{background:var(--black)}
   #hall{--over:70px;--under:70px}
   .pane{position:absolute;top:calc(var(--over)*-1);inset-inline:0;height:calc(100lvh + var(--over) + var(--under));--over:70px;--under:70px;z-index:0;overflow:hidden;animation:ride linear both;animation-timeline:scroll(root);animation-range:0px var(--far)}
   .pane>:is(#hall,.melt){position:absolute;height:100%;animation:stay linear both;animation-timeline:scroll(root);animation-range:var(--far) calc(var(--far) + 300px)}
+  .hall-pinned .pane{position:fixed;animation:none}
+  .hall-pinned .pane>:is(#hall,.melt){animation:none}
   @keyframes ride{to{transform:translateY(var(--far))}}
   @keyframes stay{to{transform:translateY(300px)}}
+  /* Once Safari has passed something sticky and nearly as wide as the screen, it keeps both its bars one solid colour for the rest of the page.
+     So the sections that hold still are ordinary ones that Safari moves along with the scroll instead (site.js, pin). */
+  :is(.colours,.quote).pin{position:relative;top:0;animation:pin linear both;animation-timeline:scroll(root);animation-range:var(--a) var(--b)}
+  @keyframes pin{to{translate:0 var(--d)}}
   .home{--lead:70px}
   .home main{padding-top:var(--lead)}
   .stage::after{content:'';position:absolute;top:0;inset-inline:0;height:calc(var(--lead)*1.6);z-index:0;background:linear-gradient(var(--brim),transparent);opacity:var(--pull,1)}
@@ -93,7 +99,7 @@ main,.footer{transition:opacity .4s}
 /* testimonials, held up as signs */
 .quotes{background:var(--ivory);color:#000}
 .quotes .stack{margin-top:clamp(40px,6vw,110px);display:grid;gap:clamp(20px,3vw,48px)}
-.quote{position:sticky;top:clamp(84px,11vh,112px);width:100%;max-width:1500px;margin-inline:auto;aspect-ratio:2.08;max-height:calc(100svh - 130px);display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);border:clamp(10px,1vw,18px) solid #000;border-radius:clamp(34px,5vw,86px);background:var(--c);color:var(--i);padding:clamp(20px,3.2vw,60px) clamp(22px,4.4vw,84px) clamp(18px,2.4vw,42px);rotate:var(--r);box-shadow:0 0 0 1.5px #7d7a75}
+.quote{position:sticky;top:clamp(84px,11vh,112px);scroll-margin-top:clamp(84px,11vh,112px);width:100%;max-width:1500px;margin-inline:auto;aspect-ratio:2.08;max-height:calc(100svh - 130px);display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);border:clamp(10px,1vw,18px) solid #000;border-radius:clamp(34px,5vw,86px);background:var(--c);color:var(--i);padding:clamp(20px,3.2vw,60px) clamp(22px,4.4vw,84px) clamp(18px,2.4vw,42px);rotate:var(--r);box-shadow:0 0 0 1.5px #7d7a75}
 .quote p{align-self:center;text-align:center;font-family:var(--big);font-weight:900;font-size:min(calc(var(--q)*1vw),calc(var(--q)*1.85svh),calc(var(--q)*16px));line-height:1;letter-spacing:-.03em;text-wrap:balance}
 .quote footer{text-align:center;font-weight:700;font-size:clamp(16px,1.3vw,21px)}
 .quote footer span{font-weight:400}

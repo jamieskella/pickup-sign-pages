@@ -780,7 +780,22 @@
     if (!still || !settled) wake();
   }
   var lastU;
-  function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+  function wake() { if (!raf) raf = requestAnimationFrame(lab ? timed : frame); }
+  /* ?speed on the address times a few versions of the hall on the phone in someone's hand (speed.js), because no simulator can. */
+  var lab = null;
+  function timed(now) {
+    if (lab.off) { raf = 0; last = now; wake(); return; }
+    var t = performance.now(); drawing = false; frame(now); if (!drawing) return;
+    lab.cpu.push(performance.now() - t); if (!lab.fence) { lab.fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); lab.asked = performance.now(); gl.flush(); }
+  }
+  if (/[?&]speed\b/.test(location.search)) {
+    window.PickUpHall.lab = lab = { cpu: [], gpu: [], off: false,
+      poll: function () { if (lab.fence && gl.getSyncParameter(lab.fence, gl.SYNC_STATUS) === gl.SIGNALED) { lab.gpu.push(performance.now() - lab.asked); gl.deleteSync(lab.fence); lab.fence = null; } },
+      set: function (o) { sure = true; weak = !!o.still; lab.off = !!o.off; level = o.level || 0; lastly = ''; cur = null; root.classList.toggle('hall-still', weak); root.classList.toggle('hall-pinned', !!o.pinned); size(); wake(); },
+      about: function () { return [window.PickUpHall.pace, level, W + 'x' + H, devicePixelRatio].join(' '); } };
+    var test = document.createElement('script'); test.src = new URL('speed.js', CROWD); document.head.appendChild(test);
+  }
+
 
   addEventListener('scroll', function () { moved = performance.now(); wake(); }, { passive: true });
   addEventListener('resize', function () { size(); wake(); });

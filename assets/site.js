@@ -49,12 +49,25 @@
   /* the words over the hall hold their place and fade, instead of scrolling across the sign */
   var parts = all('.words').map(function (w) { return { el: w, home: w.parentNode, y: 0 }; }), covers = all('[data-cover]').map(function (c) { return { el: c, a: 0, b: 0, colour: getComputedStyle(c).backgroundColor }; });
   var colours = $('.colours'), title = $('.colours h2'), pauseAt = 0, over;
+  /* iPhone Safari: hold the colours and the quotes still with a scroll-driven animation rather than position: sticky (home.css says why).
+     Each one starts to move when it reaches the place it holds, and stops at the end of the block it's in. */
+  var pins = window.CSS && CSS.supports('-webkit-touch-callout', 'none') && CSS.supports('display', 'grid-lanes') ? all('.colours,.quote') : [];
+  function down(e) { for (var y = 0; e; e = e.offsetParent) y += e.offsetTop; return y; }
+  function pin() {
+    pins.forEach(function (e) {
+      e.classList.add('pin');
+      var box = e.parentNode, y = down(e), at = e === colours ? parseFloat(e.style.getPropertyValue('--stick')) || 0 : parseFloat(getComputedStyle(e).scrollMarginTop);
+      var far = Math.max(1, Math.round(down(box) + box.offsetHeight - y - e.offsetHeight)), from = Math.round(y - at);
+      e.style.setProperty('--a', from + 'px'); e.style.setProperty('--b', from + far + 'px'); e.style.setProperty('--d', far + 'px');
+    });
+  }
   function layout() {
     var y = scrollY, h = innerHeight, btn = $('.motion');
     parts.forEach(function (p) { p.was = ''; p.el.classList.toggle('held', p.el.offsetHeight <= h + 1); });   // too tall for the window (large text): let it scroll
     title.style.fontSize = '';                                               // long titles shrink until the swatches fit in the window too
     for (var size = parseFloat(getComputedStyle(title).fontSize), k = 1; colours.offsetHeight > h + 1 && k > .5; k -= .05) title.style.fontSize = size * (k - .05) + 'px';
     colours.style.setProperty('--stick', Math.min(0, h - colours.offsetHeight) + 'px');
+    pin();
     parts.forEach(function (p) { var r = p.home.getBoundingClientRect(); p.y = r.top + y + r.height / 2; });
     covers.forEach(function (c) { var r = c.el.getBoundingClientRect(); c.a = r.top + y; c.b = r.bottom + y; c.colour = getComputedStyle(c.el).backgroundColor; });
     if (btn) { btn = btn.getBoundingClientRect(); pauseAt = btn.top + btn.height / 2; }
