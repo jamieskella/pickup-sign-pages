@@ -453,7 +453,7 @@
     type:    { eye: [-3, 5.4, 26], at: [0, 7.6, 0], fov: 38, roll: 1, power: .85, reach: 11, flood: 0, crowd: 1, d: [.36, .02], m: [0, .38], sx: .55, sy: .8, sb: 0 },
     show:    { eye: [-8, 6.6, 33], at: [0, 4.6, 0], fov: 40, roll: 0, power: 1.1, reach: 30, flood: 1, crowd: 1, d: [.34, .16], m: [0, .38], sx: .88, sy: 1, sb: 0 },
     awake:   { eye: [11, 4.2, 26], at: [0, 4.4, 0], fov: 42, roll: 0, power: .95, reach: 6, flood: 0, crowd: 1, d: [.36, .10], m: [0, .38], sx: .6, sy: .8, sb: 0 },
-    bright:  { eye: [-7, 12.6, 31], at: [0, 3, 2], fov: 44, roll: 0, power: 1.2, reach: 40, flood: 1, crowd: 1, d: [.34, .10], m: [0, .38], sx: .88, sy: 1, sb: 0 },
+    bright:  { eye: [-7, 12.6, 31], at: [0, 3, 2], fov: 44, roll: 0, power: 1.9, reach: 40, flood: 1, crowd: 1, d: [.34, .10], m: [0, .38], sx: .88, sy: 1, sb: 0 },
     wrap:    { eye: [5, 3.4, 31], at: [0, 4.8, 0], fov: 42, roll: 0, power: 1, reach: 14, flood: 1, crowd: 1, d: [.40, .10], m: [0, .38], sx: .88, sy: 1, sb: 0 },
     offline: { eye: [0, 13.4, 24], at: [0, 1.6, 3], fov: 42, roll: 0, power: 1.1, reach: 9, flood: 0, crowd: 1, d: [.34, 0], m: [0, .36], sx: .6, sy: .8, sb: 0 },
     many:    { eye: [-12, 7, 28], at: [0, 4.2, 0], fov: 42, roll: 0, power: 1.1, reach: 30, flood: 1, crowd: 1, d: [.36, .10], m: [0, .38], sx: .88, sy: 1, sb: 0 },
@@ -536,10 +536,10 @@
   function copy() { brims.forEach(function (b) { var k = H / boxH; b[1].drawImage(canvas, 0, (b[2] + OVER) * k, W, b[3] * k, 0, 0, b[0].width, b[0].height); }); }
 
   /* ---------- colour changes spread outwards from the phone ---------- */
-  var colA = 0, colB = 0, wipe = 9, picked = YELLOW, autoCol = YELLOW, manyAt = 0;
+  var colA = 0, colB = 0, wipe = 9, picked = YELLOW, chosen = 0, autoCol = YELLOW, manyAt = 0;
   function v4(i) { var c = rgb(COLOURS[i]); return [c[0], c[1], c[2], i === 0 ? 0 : 1]; }
   function turnTo(i) { if (i === colB) return; colA = colB; colB = i; wipe = 0; }
-  window.PickUpHall = { colours: COLOURS, ink: ink, pick: function (i) { picked = i; wake(); }, pause: function (v) { paused = v; wake(); } };
+  window.PickUpHall = { colours: COLOURS, ink: ink, pick: function (i) { picked = chosen = i; wake(); }, pause: function (v) { paused = v; wake(); } };
 
   /* ---------- the crowd ----------
      People go where they face. They turn and change pace gradually, look ahead, and step aside before they'd bump into someone. */
@@ -621,8 +621,8 @@
     var c = cur, asp = W / (H * PAGE), wide = asp > 1, hold = ease(intro);
 
     // which colour the sign should be
-    var want = YELLOW;
-    if (at === 'hero' || at === 'open' || at === 'type') want = 0;   // black is what the app starts with
+    var want = 0;                                   // black is what the app starts with, so it stays until the page talks about colours
+    if (at === 'found') want = chosen;              // ends on the colour the visitor picked, if they picked one
     if (at === 'many') { if (!still && time - manyAt > 1.15) { manyAt = time; do { autoCol = 1 + Math.floor(Math.random() * 21); } while (autoCol === colB); } want = autoCol; }
     if (at === 'colours') want = picked;
     if (pose) { colA = colB = pose.colour; wipe = 9; want = colB; }
