@@ -236,11 +236,13 @@ main,.footer{transition:opacity .4s}
   .no-hall .colours__desc{margin-top:10px;font-size:16px}
 }
 
-/* cookie banner: a joke with nothing to ask, on the English home page. assets/cookie.js shows it until it's closed */
-.cookie{position:fixed;right:clamp(12px,2vw,24px);bottom:max(clamp(12px,2vw,24px),env(safe-area-inset-bottom));z-index:90;width:min(380px,100% - 24px);padding:20px;background:#000;color:#fff;border-radius:var(--r-out);box-shadow:var(--edge)}
+/* cookie banner: a joke with nothing to ask, on every home page. assets/cookie.js shows it until it's closed */
+.cookie{position:fixed;inset-inline-end:clamp(12px,2vw,24px);bottom:max(clamp(12px,2vw,24px),env(safe-area-inset-bottom));z-index:90;width:min(380px,100% - 24px);padding:20px;background:#000;color:#fff;border-radius:var(--r-out);box-shadow:var(--edge)}
 .cookie[hidden]{display:none}
 /* on a wide screen it stands in the empty arch, clear of the words and the store badge */
-@media(min-width:1100px) and (min-height:640px){.cookie{top:88px;right:auto;bottom:auto;left:clamp(12px,2vw,24px)}}
+@media(min-width:1100px) and (min-height:640px){.cookie{top:88px;inset-inline:clamp(12px,2vw,24px) auto;bottom:auto}}
 .cookie h2{margin:0;font-size:22px;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
 .cookie p{margin:8px 0 16px;font-size:15px;line-height:1.45;color:var(--soft)}
 .cookie button{min-height:var(--tap);padding:0 16px;border-radius:var(--r);background:var(--yellow);color:#000;font-weight:700}
+.cookie:is(:lang(ar),:lang(hi)) h2{letter-spacing:0;line-height:1.35}
+.cookie button:focus-visible{outline:3px solid #fff;outline-offset:3px}
