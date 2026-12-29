@@ -243,6 +243,9 @@ main,.footer{transition:opacity .4s}
 @media(min-width:1100px) and (min-height:640px){.cookie{top:88px;inset-inline:clamp(12px,2vw,24px) auto;bottom:auto}}
 .cookie h2{margin:0;font-size:22px;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
 .cookie p{margin:8px 0 16px;font-size:15px;line-height:1.45;color:var(--soft)}
+.cookie .joke{margin-bottom:0;color:#fff;text-wrap:balance}
+/* Mr Cookie stands up over the top edge */
+.cookie img{float:right;float:inline-end;width:142px;height:auto;margin-block:-62px 0;margin-inline:10px -8px}
 .cookie button{min-height:var(--tap);padding:0 16px;border-radius:var(--r);background:var(--yellow);color:#000;font-weight:700}
 .cookie:is(:lang(ar),:lang(hi)) h2{letter-spacing:0;line-height:1.35}
 .cookie button:focus-visible{outline:3px solid #fff;outline-offset:3px}
