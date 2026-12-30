@@ -8,7 +8,7 @@
   // It waits a moment for the picture, so it arrives whole
   const show = () => { const on = () => { box.hidden = false; }; Promise.race([box.querySelector('img').decode(), new Promise((done) => setTimeout(done, 1500))]).then(on, on); };
   const later = document.querySelectorAll('main > section:not(:first-of-type)');
-  if (!later.length || matchMedia('(min-width:1100px) and (min-height:640px)').matches) show();
+  if (!later.length || (matchMedia('(min-width:1280px) and (min-height:790px)').matches && !/^(ar|ja|ko|zh)/.test(document.documentElement.lang))) show();
   else {
     const watch = new IntersectionObserver((all) => {
       if (!all.some((e) => e.isIntersecting)) return;

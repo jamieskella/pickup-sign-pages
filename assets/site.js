@@ -59,6 +59,9 @@
   function down(e) { for (var y = 0; e; e = e.offsetParent) y += e.offsetTop; return y - PORT; }
   /* Browsers that can fade and move the words along with the scroll themselves do (home.css, words). A script can only do it 60 times a second, on a phone that scrolls at 120. */
   var glide = window.CSS && CSS.supports('animation-timeline', 'scroll()') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Except the first words in Safari. About one load in five, it leaves them standing at full strength while the next words appear on top, although the page
+     itself says they've faded (Jamie's iPhone, 30 Dec 2026, and simulated iOS 26 and 27). They're on the screen as the page starts, which the others aren't. */
+  var safari = 'GestureEvent' in window;
   function ending() {
     var end = $('.end'), foot = $('.footer'), words = $('.final-cta'), on = touch && winH >= 480 && winH > winW, y;       // a phone on its side has no room for it
     [end, foot].forEach(function (e) { e.classList.toggle('stand', on); }); if (!on) return;
@@ -66,9 +69,9 @@
   }
   /* A phone's address bar changes the window's height dozens of times in one scroll, and nothing has to be laid out again for that. */
   var touch = matchMedia('(hover: none)').matches, winW = 0, winH = 0;
-  function resized() { if (touch && innerWidth === winW && Math.abs(innerHeight - winH) < 160) return; layout(); }
+  function resized() { if (touch && !inner && innerWidth === winW && Math.abs(innerHeight - winH) < 160) return; layout(); }
   function layout() {
-    if (!touch || innerWidth !== winW || Math.abs(innerHeight - winH) >= 160) { winW = innerWidth; winH = innerHeight; }
+    if (!touch || inner || innerWidth !== winW || Math.abs(innerHeight - winH) >= 160) { winW = innerWidth; winH = innerHeight; }
     var y = where(), h = winH, btn = $('.motion');
     parts.forEach(function (p) { p.was = ''; p.el.classList.toggle('held', p.el.offsetHeight <= h + 1); });   // too tall for the window (large text): let it scroll
     title.style.fontSize = '';                                               // long titles shrink until the swatches fit in the window too
@@ -76,7 +79,7 @@
     colours.style.setProperty('--stick', Math.min(0, h - colours.offsetHeight) + 'px');
     ending();
     parts.forEach(function (p) { var r = p.home.getBoundingClientRect(); p.y = r.top + y + r.height / 2;
-      p.el.classList.toggle('glide', glide && p.el.classList.contains('held')); p.el.style.setProperty('--a', Math.round(p.y - h) + 'px'); p.el.style.setProperty('--b', Math.round(p.y) + 'px'); });
+      p.glide = glide && p.el.classList.contains('held') && !(safari && p === parts[0]); p.el.classList.toggle('glide', p.glide); p.el.style.setProperty('--a', Math.round(p.y - h) + 'px'); p.el.style.setProperty('--b', Math.round(p.y) + 'px'); });
     covers.forEach(function (c) { c.a = down(c.el); c.b = c.a + c.el.offsetHeight; c.colour = getComputedStyle(c.el).backgroundColor; });
     if (btn) { btn = btn.getBoundingClientRect(); pauseAt = btn.top + btn.height / 2; }
     place();
@@ -85,8 +88,8 @@
     var y = where(), h = winH;
     parts.forEach(function (p, i) {
       var off = (p.y - y) / h - .5;
-      if (glide && p.el.classList.contains('held')) {                          // drawn a little before they're needed, so nothing is left to do as they appear
-        var far = Math.abs(off) > .95 ? 'gone' : off > .46 || off < (i ? -.46 : -.3) ? 'faded' : 'in'; if (far === p.was) return; p.was = far;
+      if (p.glide) {                          // drawn a little before they're needed, so nothing is left to do as they appear, and hidden outright once they've passed
+        var far = off > .95 || off < -.47 ? 'gone' : off > .46 || off < (i ? -.46 : -.3) ? 'faded' : 'in'; if (far === p.was) return; p.was = far;
         p.el.classList.toggle('gone', far === 'gone'); p.el.classList.toggle('faded', far === 'faded'); return;
       }
       var t = Math.min(1, Math.max(0, i ? (.46 - Math.abs(off)) / .24 : (.3 + off) / .24)), s = p.el.style, now = (t * t * (3 - 2 * t)).toFixed(3) + ' ' + Math.max(-.5, Math.min(.5, off)).toFixed(3);
@@ -101,7 +104,7 @@
   /* On an iPhone the page itself stays where it is, with its top edge behind the clock. Safari can run this before the styles arrive, and drops a scroll made
      before the page is first shown, so it's asked for again. A reload or the back button returns to the same place, which Safari only does for pages that scroll. */
   if (inner) {
-    var stay = function () { if (!tapped && Math.abs(scrollY - PORT) > .5) scrollTo(0, PORT); }, finger = 0, tapped = false, tries = 0, key = 'at ' + location.pathname, nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], old;
+    var stay = function () { if (tapped) return; if (Math.abs(scrollY - PORT) > .5) scrollTo(0, PORT); if (!finger) root.classList.toggle('up', scrollY > PORT - 1); }, finger = 0, tapped = false, tries = 0, key = 'at ' + location.pathname, nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], old;
     history.scrollRestoration = 'manual';
     (function again() { stay(); if (++tries < 12) setTimeout(again, 120); })();
     // a tap on the clock means "back to the top". Safari does that to the page, so when the page moves up and nobody has touched it or turned the phone, pass it on.

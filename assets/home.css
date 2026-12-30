@@ -19,7 +19,8 @@ body{background:var(--black)}
 @supports (-webkit-touch-callout:none) and (display:grid-lanes){
   :root{--port:70px;--line:--page}
   html:has(> body.home){overflow:hidden auto;overscroll-behavior:none}   /* it has to be able to scroll, or a tap on the clock never reaches the page */
-  body.home{position:relative;height:calc(100lvh + 140px);overflow:clip}
+  body.home{position:relative;top:calc(var(--port)*-1);height:calc(100lvh + 140px);overflow:clip}
+  .up body.home{top:0}   /* Safari shows the first moments unscrolled. Until site.js has scrolled it, the page is shifted by as much, so nothing jumps */
   .header{touch-action:none}
   #hall,.poster,.melt{position:absolute;height:100%}
   .roll{position:absolute;inset:0;z-index:1;overflow:hidden auto;overscroll-behavior:none;scroll-padding-top:var(--port);scroll-timeline-name:--page}
@@ -30,9 +31,12 @@ body{background:var(--black)}
    can't hand to the graphics chip. This is that something: a colour nobody sees. Measured on a simulated iPhone 18 Pro (26 Dec 2026): 12 a second without, 30 or more with. */
 .roll::after{content:'';position:absolute;top:0;width:1px;height:1px;outline:1px solid transparent;animation:tick linear both;animation-timeline:var(--line);pointer-events:none}
 @keyframes tick{from{outline-color:rgba(0,0,0,0)}to{outline-color:rgba(1,1,1,0)}}
-#hall{opacity:0;transition:opacity .5s}
+#hall{opacity:0;transition:opacity .7s}
 .hall-on #hall{opacity:1}
-.poster{object-fit:cover}
+/* the picture appears once hall.js has put its phone where the live one will be (or after a while without it), and stays until the hall has faded in over it */
+.poster{object-fit:cover;max-width:none;transform-origin:0 0;opacity:0;animation:late .3s 2.5s forwards}
+@keyframes late{to{opacity:1}}
+.placed .poster{opacity:1;animation:none;transition:opacity .3s,visibility 0s .8s}
 .hall-on .poster{visibility:hidden}
 html{scroll-behavior:auto;scroll-padding-top:0}
 main{position:relative;z-index:1}
@@ -240,7 +244,7 @@ main,.footer{transition:opacity .4s}
 .cookie{position:fixed;inset-inline-end:clamp(12px,2vw,24px);bottom:max(clamp(12px,2vw,24px),env(safe-area-inset-bottom));z-index:90;width:min(380px,100% - 24px);padding:20px;background:#000;color:#fff;border-radius:var(--r-out);box-shadow:var(--edge)}
 .cookie[hidden]{display:none}
 /* on a wide screen it stands in the empty arch, clear of the words and the store badge */
-@media(min-width:1100px) and (min-height:640px){.cookie{top:88px;inset-inline:clamp(12px,2vw,24px) auto;bottom:auto}}
+@media(min-width:1280px) and (min-height:790px){.cookie:not(:lang(ar),:lang(ja),:lang(ko),:lang(zh)){top:88px;inset-inline:clamp(12px,2vw,24px) auto;bottom:auto}}
 .cookie h2{margin:0;font-size:22px;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
 .cookie p{margin:8px 0 16px;font-size:15px;line-height:1.45;color:var(--soft)}
 .cookie p a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
@@ -250,5 +254,6 @@ main,.footer{transition:opacity .4s}
 .cookie button{min-height:var(--tap);padding:0 16px;border-radius:var(--r);background:var(--yellow);color:#000;font-weight:700}
 /* the longest languages still fit the smallest phones */
 @media(max-width:340px){.cookie{padding:16px}.cookie h2{font-size:20px}.cookie p{margin-bottom:12px;font-size:13.5px;line-height:1.4}.cookie img{width:118px}}
+@media(max-height:480px) and (min-width:561px){.cookie{width:min(520px,60vw);padding:16px}.cookie h2{font-size:19px}.cookie p{margin:6px 0 12px;font-size:13.5px;line-height:1.38}.cookie .joke{margin-bottom:0}.cookie img{width:104px;margin-top:-44px}}   /* sideways phones: wider and lower, clear of the menu */
 .cookie:is(:lang(ar),:lang(hi)) h2{letter-spacing:0;line-height:1.35}
 .cookie button:focus-visible{outline:3px solid #fff;outline-offset:3px}
