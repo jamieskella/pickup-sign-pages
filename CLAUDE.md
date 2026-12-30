@@ -109,6 +109,7 @@ All pages include `hreflang` tags; `x-default` → English. Each locale is self-
 - **The cookie banner** stands in the empty arch only on big windows. Shorter laptops, Arabic, Chinese, Japanese and Korean get it in the bottom corner, because their headlines reach higher. Sideways phones get a wider, lower one so it clears the menu.
 - **No graphics chip, no hall.** A computer that would draw it with its processor gets the picture (`chip` in `hall.js`). Google's PageSpeed and Lighthouse run on such machines, so their score is for that version. Test machines are the same: start checks with `NODE_OPTIONS="-r .../layout-checks/no-chip.js"` to see the live hall.
 - No WebGL (or no `crowd.bin`) shows a still picture of the hall. `node _tools/draw-posters.js` draws the two stills. Reduced motion stops the crowd and jumps between scenes.
+- **No pause button.** Jamie had it removed (30 Dec 2026). Don't add it back. The reduced motion setting still gives the still version.
 - **No em dashes anywhere.** Use periods, commas, pipes, or parentheses. (See Slop Cop below.)
 - **Copy perspective:** drivers displaying passenger names. Tagline "Their name. Your screen." Write from the driver's POV. Do not flip.
 - **No "Download" button in the header.** Removed deliberately — hero has store badges. Do not re-add.

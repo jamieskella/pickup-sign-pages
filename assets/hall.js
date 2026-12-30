@@ -524,7 +524,7 @@
   function beside(els, top, bottom, edge) { var x = lines(els), w = innerWidth; return rtl ? [edge, top, x[0] - 22, bottom] : [x[1] + 22, top, w - edge, bottom]; }
   function room(b) { return Math.min(b[2] - b[0], (b[3] - b[1]) * 2.1); }   // how wide a sign fits in there
   function measure() {
-    var w = innerWidth, h = tallness(), tall = w / h <= 1, head = 76, edge = w <= 760 && !tall ? 66 : 10;   // small phones on their side: stay clear of the pause button
+    var w = innerWidth, h = tallness(), tall = w / h <= 1, head = 76, edge = w <= 760 && !tall ? 66 : 10;   // small phones on their side: a smaller sign, or the last scene cuts it off
     beats.forEach(function (b, i) {
       var el = b.el, h1 = el.querySelector('h1'), words = [].slice.call(el.querySelectorAll('h1,h2,h3,p,.n,.app-badge')).filter(function (e) { return e.offsetParent; }), start = top(el.closest('.hold') || el), from = Math.min.apply(0, words.map(top)) + start - top(el);   // a section that's holding its place is measured where it started
       b.y = start + el.offsetHeight / 2; b.start = start; b.end = start + el.offsetHeight; b.top = from; b.stand = el.classList.contains('stand');
@@ -743,7 +743,6 @@
         far = Math.min(Math.max(near, far / clamp(fits, .5, 2)), 4.4); stand();       // never so far back that the building is out of sight
       }
       var slide = function (a, b, lo, hi) { return b > hi ? hi - b : a < lo ? lo - a : 0; }, sx = slide(edge[0], edge[2], roomy[0], roomy[2]), sy = slide(edge[1], edge[3], roomy[1], roomy[3]);
-      if (innerWidth <= 760 && innerWidth <= innerHeight && edge[2] + sx > innerWidth - 60) sy += clamp(136 - edge[1] - sy, 0, Math.max(0, roomy[3] - edge[3] - sy));   // phones: hang below the pause button when there's space
       if (sx || sy) { sh = [sh[0] + sx / innerWidth * 2, sh[1] - sy / vh * 2]; stand(); }
     }
     window.PickUpHall.sign = edge; if (aiming) return;

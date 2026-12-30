@@ -55,7 +55,7 @@
   // without the hall there's no phone to show the colours on, so this section holds up a plain sign of its own (home.css, plain-sign)
   var plain = document.createElement('div'), stage = document.getElementById('hall');
   plain.className = 'plain-sign'; plain.setAttribute('aria-hidden', 'true'); plain.appendChild(document.createElement('p')).textContent = stage ? stage.dataset.name2 : ''; $('.colours').prepend(plain);
-  var colours = $('.colours'), title = $('.colours h2'), pauseAt = 0, over;
+  var colours = $('.colours'), title = $('.colours h2'), over;
   function down(e) { for (var y = 0; e; e = e.offsetParent) y += e.offsetTop; return y - PORT; }
   /* Browsers that can fade and move the words along with the scroll themselves do (home.css, words). A script can only do it 60 times a second, on a phone that scrolls at 120. */
   var glide = window.CSS && CSS.supports('animation-timeline', 'scroll()') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -72,7 +72,7 @@
   function resized() { if (touch && !inner && innerWidth === winW && Math.abs(innerHeight - winH) < 160) return; layout(); }
   function layout() {
     if (!touch || inner || innerWidth !== winW || Math.abs(innerHeight - winH) >= 160) { winW = innerWidth; winH = innerHeight; }
-    var y = where(), h = winH, btn = $('.motion');
+    var y = where(), h = winH;
     parts.forEach(function (p) { p.was = ''; p.el.classList.toggle('held', p.el.offsetHeight <= h + 1); });   // too tall for the window (large text): let it scroll
     title.style.fontSize = '';                                               // long titles shrink until the swatches fit in the window too
     for (var size = parseFloat(getComputedStyle(title).fontSize), k = 1; colours.offsetHeight > h + 1 && k > .5; k -= .05) title.style.fontSize = size * (k - .05) + 'px';
@@ -81,7 +81,6 @@
     parts.forEach(function (p) { var r = p.home.getBoundingClientRect(); p.y = r.top + y + r.height / 2;
       p.glide = glide && p.el.classList.contains('held') && !(safari && p === parts[0]); p.el.classList.toggle('glide', p.glide); p.el.style.setProperty('--a', Math.round(p.y - h) + 'px'); p.el.style.setProperty('--b', Math.round(p.y) + 'px'); });
     covers.forEach(function (c) { c.a = down(c.el); c.b = c.a + c.el.offsetHeight; c.colour = getComputedStyle(c.el).backgroundColor; });
-    if (btn) { btn = btn.getBoundingClientRect(); pauseAt = btn.top + btn.height / 2; }
     place();
   }
   function place() {
@@ -97,9 +96,9 @@
       s.setProperty('--in', now.split(' ')[0]); s.setProperty('--off', now.split(' ')[1]);
       p.el.classList.toggle('gone', t === 0 && p.el.classList.contains('held'));
     });
-    var flat = covers.find(function (c) { return c.a <= y + pauseAt && c.b >= y + pauseAt; }); if (flat === over) return; over = flat;
+    var flat = covers.find(function (c) { return c.a <= y + 106 && c.b >= y + 106; }); if (flat === over) return; over = flat;
     if (flat) root.style.setProperty('--flat', flat.colour);
-    root.classList.toggle('covered', !!flat);   // nothing to pause where a flat section is
+    root.classList.toggle('covered', !!flat);   // on iPhones the page behind Safari's bars takes the section's colour (home.css)
   }
   /* On an iPhone the page itself stays where it is, with its top edge behind the clock. Safari can run this before the styles arrive, and drops a scroll made
      before the page is first shown, so it's asked for again. A reload or the back button returns to the same place, which Safari only does for pages that scroll. */
@@ -150,8 +149,4 @@
       e.preventDefault(); pick((i + to + dots.length) % dots.length, true);
     });
   });
-  var motion = $('.motion'), off = false;
-  if (motion && hall) {
-    motion.addEventListener('click', function () { off = !off; hall.pause(off); motion.setAttribute('aria-pressed', String(off)); motion.firstElementChild.firstElementChild.setAttribute('d', off ? 'M5 3l9 5-9 5z' : 'M4 3h3v10H4zM9 3h3v10H9z'); });
-  }
 })();
