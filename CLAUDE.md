@@ -114,7 +114,7 @@ All pages include `hreflang` tags; `x-default` → English. Each locale is self-
 - **Copy perspective:** drivers displaying passenger names. Tagline "Their name. Your screen." Write from the driver's POV. Do not flip.
 - **No "Download" button in the header.** Removed deliberately — hero has store badges. Do not re-add.
 - **Testimonials are intentionally rough** — missing apostrophes, lowercase, no punctuation. Do not correct them.
-- **Footer:** `footer__company` ("A Skella & Co Project") links to `https://skella.com.au/` in a new tab, colour inherited (not blue). `footer__copy` copyright line is NOT linked. These survive i18n regeneration — do not strip them.
+- **Footer:** `footer__company` ("A Skella & Co Project") links to `https://skella.com.au/` in a new tab, colour inherited (not blue). `footer__copy` copyright line is NOT linked. These survive i18n regeneration — do not strip them. The year is written by the page itself on every page, so `build-home.py` needs the same line as the guides, `document.write(new Date().getFullYear())`, never a typed year.
 
 ### Phone mockup name formats
 
